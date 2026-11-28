@@ -500,6 +500,7 @@ export const products = [
   {
     id: "herbagallus-cbd-kapljice-zivali-5",
     slug: "herbagallus-cbd-kapljice-zivali-5",
+    collection: "salmon",
     name: "HerbaGallus CBD olje 5 % — Lososovo olje",
     titleLines: ["HerbaGallus CBD olje 5 %", "Lososovo olje"],
     categoryLabel: "CBD OLJA · LOSOSOVO OLJE",

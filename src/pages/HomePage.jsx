@@ -8,6 +8,7 @@ import NewsletterForm from "../components/NewsletterForm.jsx";
 import PartnerApplicationModal from "../components/PartnerApplicationModal.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ReviewsSection from "../components/ReviewsSection.jsx";
+import SalmonOilSpotlight from "../components/SalmonOilSpotlight.jsx";
 import Seo from "../components/Seo.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { faqs } from "../data/faqs.js";
@@ -152,10 +153,15 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {products.filter((product) => product.featured).map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+            {products
+              .filter((product) => product.featured && product.collection !== "salmon")
+              .map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
           </div>
+          <SalmonOilSpotlight
+            product={products.find((product) => product.collection === "salmon")}
+          />
         </div>
       </section>
 

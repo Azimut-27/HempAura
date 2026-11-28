@@ -1,8 +1,14 @@
 import ProductCard from "../components/ProductCard.jsx";
+import SalmonOilSpotlight from "../components/SalmonOilSpotlight.jsx";
 import Seo from "../components/Seo.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import { activeProducts } from "../data/products.js";
 
 export default function ProductsPage() {
+  const { t } = useLanguage();
+  const coreProducts = activeProducts.filter((product) => product.collection !== "salmon");
+  const salmonProduct = activeProducts.find((product) => product.collection === "salmon");
+
   return (
     <>
       <Seo
@@ -12,25 +18,28 @@ export default function ProductsPage() {
       />
       <section className="bg-cream py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase text-clay">Katalog</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
+            {t("Katalog")}
+          </p>
           <h1 className="mt-3 font-display text-5xl font-semibold text-forest sm:text-6xl">
-            HerbaGallus izdelki
+            {t("HerbaGallus izdelki")}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-forest/70">
-            Izbrani izdelki HerbaGallus z jasno navedenimi sestavinami, količinami
-            učinkovin, opozorili, cenami in razpoložljivostjo.
+            {t("Izbrani izdelki HerbaGallus z jasno navedenimi sestavinami, količinami učinkovin, opozorili, cenami in razpoložljivostjo.")}
           </p>
-          {activeProducts.length ? (
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {activeProducts.map((product) => (
+          {coreProducts.length ? (
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {coreProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
-            <div className="mt-12 border border-forest/10 bg-white p-8 text-forest">
-              Trenutno ni objavljenih izdelkov.
+            <div className="mt-12 rounded-2xl border border-forest/10 bg-white p-8 text-forest">
+              {t("Trenutno ni objavljenih izdelkov.")}
             </div>
           )}
+
+          <SalmonOilSpotlight product={salmonProduct} />
         </div>
       </section>
     </>
