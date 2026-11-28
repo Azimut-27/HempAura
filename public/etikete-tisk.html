@@ -409,13 +409,13 @@
 
   <div class="grid">
 
-    <!-- LABEL 1: PET CBD CARE OIL 10ML WRAP -->
+    <!-- LABEL 1: CBD OIL 5% SALMON OIL 10ML WRAP -->
     <section class="card">
       <div class="card-top">
         <div>
-          <h2 class="card-title">1. CBD Care Oil 5% (Paw &amp; Coat) — 10 ml Dropper Bottle Wrap Label</h2>
+          <h2 class="card-title">1. CBD Oil 5% (Salmon Oil) — 10 ml Dropper Bottle Wrap Label</h2>
           <p class="card-sub">
-            EU / UVHVVR-compliant <strong>external botanical care</strong> bottle label matching your existing <strong>HerbaGallus CBD Oil 5%</strong>: cream/green split, official logo, <em>CBD CARE OIL / PAW &amp; COAT</em> + gold paw, dark-green <strong>5%</strong> badge, official gold hemp stalk, INCI ingredients, external use instructions &amp; writable LOT/EXP box (no feed/oral dosing claims).
+            Matches your existing <strong>HerbaGallus CBD Oil 5%</strong> bottle with <strong>93.4% cold-pressed salmon oil (Omega-3 &amp; 6)</strong>, your official stacked logo, refined gold <strong>dog &amp; cat illustration</strong> right on the front label, dark-green <strong>5%</strong> badge, exact official gold hemp stalk, clean storage/ingredients &amp; writable LOT/EXP box.
           </p>
         </div>
         <div class="controls">
@@ -430,8 +430,8 @@
             W <input type="number" id="petW" value="75" min="50" max="120" onchange="renderAll()" />
             × H <input type="number" id="petH" value="32" min="22" max="55" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pet', 'herbagallus-label-pet-care-oil-5pct-300dpi.png')">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('pet', 'herbagallus-label-pet-care-oil-5pct-vector.svg')">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pet', 'herbagallus-label-cbd-salmon-oil-5pct-300dpi.png')">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('pet', 'herbagallus-label-cbd-salmon-oil-5pct-vector.svg')">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -548,6 +548,7 @@
     let markImg = null;
     let markDataUrl = '';
     let hempImg = null;
+    let dogCatImg = null;
     let qrImg = null;
     let qrDataUrl = '';
 
@@ -1003,25 +1004,47 @@
         ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.042, logoW, logoH);
       }
 
-      // Left-aligned Product Title: CBD CARE OIL (dark green bold) + PAW & COAT (gold regular) + subtle gold paw
+      // Left-aligned Product Title: CBD OIL (dark green bold) + SALMON OIL (gold regular) + refined gold Dog & Cat emblem
       ctx.textAlign = 'left';
-      const titleSize = Math.round(Math.min(trimH * 0.072, centerW * 0.086));
+      const titleSize = Math.round(Math.min(trimH * 0.080, centerW * 0.094));
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
-      ctx.fillText('CBD CARE OIL', fx, trimY + trimH * 0.435);
+      const titleY = trimY + trimH * 0.435;
+      ctx.fillText('CBD OIL', fx, titleY);
 
-      const subSize = Math.round(Math.min(trimH * 0.056, centerW * 0.068));
+      const subSize = Math.round(Math.min(trimH * 0.052, centerW * 0.062));
       ctx.fillStyle = COLORS.gold;
       ctx.font = `500 ${subSize}px "Montserrat", sans-serif`;
-      const subY = trimY + trimH * 0.506;
-      ctx.fillText('PAW & COAT', fx, subY);
-      const subW = ctx.measureText('PAW & COAT').width;
-      drawGoldPaw(ctx, fx + subW + subSize * 0.62, subY - subSize * 0.33, subSize * 0.90, COLORS.gold);
+      const subY = trimY + trimH * 0.502;
+      ctx.fillText('SALMON OIL', fx, subY);
+
+      // Refined gold Dog & Cat line-art illustration sitting right beside CBD OIL / SALMON OIL & 5%
+      if (dogCatImg && dogCatImg.naturalWidth > 0) {
+        const textRight = Math.max(
+          fx + ctx.measureText('SALMON OIL').width,
+          fx + centerW * 0.37
+        );
+        const dcAspect = dogCatImg.naturalWidth / dogCatImg.naturalHeight;
+        let dcH = trimH * 0.175;
+        let dcW = dcH * dcAspect;
+        const maxDcW = (centerX + centerW * 0.72) - (textRight + mm(1.0));
+        if (dcW > maxDcW) {
+          dcW = Math.max(mm(4.5), maxDcW);
+          dcH = dcW / dcAspect;
+        }
+        const dcX = textRight + mm(1.1);
+        const dcY = splitY - dcH - mm(0.9);
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(dogCatImg, dcX, dcY, dcW, dcH);
+        ctx.restore();
+      }
 
       // Signature dark-green 5% badge sitting INSIDE the cream zone (exact match to official bottle!)
       const bW = Math.max(mm(5.4), trimH * 0.195);
       const bH = Math.max(mm(2.9), trimH * 0.095);
-      const bY = trimY + trimH * 0.532;
+      const bY = trimY + trimH * 0.530;
       roundRect(ctx, fx, bY, bW, bH, 4);
       ctx.fillStyle = COLORS.green;
       ctx.fill();
@@ -1044,10 +1067,10 @@
       ctx.fillRect(fx, splitY + greenH * 0.61, centerW * 0.38, 1.5);
 
       ctx.fillStyle = COLORS.cream;
-      ctx.font = `500 ${Math.round(specSize * 0.86)}px "Montserrat", sans-serif`;
-      ctx.fillText('10ML · EXTERNAL CARE', fx, splitY + greenH * 0.83);
+      ctx.font = `500 ${Math.round(specSize * 0.90)}px "Montserrat", sans-serif`;
+      ctx.fillText('10ML · SALMON OIL', fx, splitY + greenH * 0.83);
 
-      // === LEFT PANEL (INCI INGREDIENTS, STORAGE, ORIGIN & PRODUCER) ===
+      // === LEFT PANEL (INGREDIENTS, STORAGE, ORIGIN & PRODUCER) ===
       const lx = trimX + pad;
       const lw = leftW - pad * 1.85;
       const sideHead = Math.round(Math.min(trimH * 0.047, leftW * 0.066));
@@ -1055,22 +1078,22 @@
 
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${sideHead}px "Montserrat", sans-serif`;
-      ctx.fillText('INGREDIENTS (INCI)', lx, trimY + trimH * 0.115);
+      ctx.fillText('INGREDIENTS', lx, trimY + trimH * 0.115);
 
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${sideBody}px "Plus Jakarta Sans", sans-serif`;
       const ly = drawWrapped(
         ctx,
-        'Olea Europaea Fruit Oil (Organic 93.4%), Cannabis Sativa Leaf Extract (500 mg CBD). Natural, GMO free. THC\u00A0<\u00A00.2%.',
-        lx, trimY + trimH * 0.185, lw, sideBody * 1.30
+        'Cold-pressed salmon oil (93.4%, Omega-3 & 6), Cannabis sativa L. extract (500 mg CBD). Full spectrum, natural, GMO free. THC\u00A0<\u00A00.2%.',
+        lx, trimY + trimH * 0.185, lw, sideBody * 1.28
       );
 
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${Math.round(sideHead * 0.94)}px "Montserrat", sans-serif`;
-      ctx.fillText('STORAGE', lx, ly + trimH * 0.075);
+      ctx.fillText('STORAGE', lx, ly + trimH * 0.072);
       ctx.fillStyle = COLORS.ink;
-      ctx.font = `500 ${Math.round(sideBody * 0.96)}px "Plus Jakarta Sans", sans-serif`;
-      drawWrapped(ctx, 'Shake well. Store cool & dark.', lx, ly + trimH * 0.132, lw, sideBody * 1.26);
+      ctx.font = `500 ${Math.round(sideBody * 0.94)}px "Plus Jakarta Sans", sans-serif`;
+      drawWrapped(ctx, 'Shake well. Keep cool & dark.', lx, ly + trimH * 0.128, lw, sideBody * 1.24);
 
       // Left green footer: Origin + Manufacturer
       ctx.fillStyle = COLORS.goldLight;
@@ -1084,19 +1107,19 @@
         lx, splitY + greenH * 0.47, lw, sideBody * 1.24
       );
 
-      // === RIGHT PANEL (EXTERNAL USE ONLY & WRITABLE LOT/EXP BOX) ===
+      // === RIGHT PANEL (SALMON OIL CARE & WRITABLE LOT/EXP BOX) ===
       const rx = rightX + pad * 0.95;
       const rw = rightW - pad * 1.85;
 
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${sideHead}px "Montserrat", sans-serif`;
-      ctx.fillText('EXTERNAL USE ONLY', rx, trimY + trimH * 0.115);
+      ctx.fillText('PURE SALMON OIL · 5%', rx, trimY + trimH * 0.115);
 
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${sideBody}px "Plus Jakarta Sans", sans-serif`;
       const uy = drawWrapped(
         ctx,
-        'Gently massage 1–3 drops onto dry paws, nose, or coat for soft botanical care. Avoid eyes.',
+        'Rich in natural Omega-3 & 6 fatty acids. No essential oils, artificial aromas, dyes, or preservatives.',
         rx, trimY + trimH * 0.185, rw, sideBody * 1.30
       );
 
@@ -1104,7 +1127,7 @@
       ctx.font = `500 ${Math.round(sideBody * 0.92)}px "Plus Jakarta Sans", sans-serif`;
       drawWrapped(
         ctx,
-        'Botanical grooming oil. Do not ingest. Keep out of reach of children.',
+        'Natural care oil. Refrigerate after opening. Keep away from children.',
         rx, uy + trimH * 0.068, rw, sideBody * 1.26
       );
 
@@ -1725,7 +1748,7 @@
 
     function downloadAllPng() {
       const list = [
-        ['cv-pet', 'herbagallus-label-pet-care-oil-5pct-300dpi.png'],
+        ['cv-pet', 'herbagallus-label-cbd-salmon-oil-5pct-300dpi.png'],
         ['cv-pr-front', 'herbagallus-label-prerolls-front-75x95mm-300dpi.png'],
         ['cv-pr-back', 'herbagallus-label-prerolls-back-75x25mm-300dpi.png']
       ];
@@ -1734,7 +1757,7 @@
 
     function downloadAllSvg() {
       const list = [
-        ['pet', 'herbagallus-label-pet-care-oil-5pct-vector.svg'],
+        ['pet', 'herbagallus-label-cbd-salmon-oil-5pct-vector.svg'],
         ['prFront', 'herbagallus-label-prerolls-front-75x95mm-vector.svg'],
         ['prBack', 'herbagallus-label-prerolls-back-75x25mm-vector.svg']
       ];
@@ -1760,7 +1783,7 @@
           <strong>Finish &amp; Stock:</strong> Matte Waterproof PP (10 ml Bottle) / Matte Uncoated or Matte Vinyl (Matte Black Pouch) · <strong>Bleed:</strong> ${showBleed ? '2 mm + crop marks' : 'None'} · Print at <strong>100% Actual Size</strong> (do not scale to fit).
         </div>
         <div class="ps-section">
-          <div class="ps-title">1. HerbaGallus CBD Care Oil 5% (Paw &amp; Coat · External Care) — ${pet.w} × ${pet.h} mm (10 ml Bottle Wrap)</div>
+          <div class="ps-title">1. HerbaGallus CBD Oil 5% (Salmon Oil · Dog &amp; Cat) — ${pet.w} × ${pet.h} mm (10 ml Bottle Wrap)</div>
           <div class="ps-row">
             <img src="${petUrl}" style="width:${pet.w + padMm}mm;height:${pet.h + padMm}mm;" />
             <img src="${petUrl}" style="width:${pet.w + padMm}mm;height:${pet.h + padMm}mm;" />
@@ -1794,9 +1817,10 @@
     async function init() {
       await document.fonts.ready;
       const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=4&color=143428&bgcolor=ffffff&data=' + encodeURIComponent('https://herbagallus.com/lab-reports');
-      [markImg, hempImg, qrImg] = await Promise.all([
+      [markImg, hempImg, dogCatImg, qrImg] = await Promise.all([
         loadImage('/brand/herbagallus-logo-stacked.png'),
         loadImage('/brand/herbagallus-hemp-gold.png').catch(() => null),
+        loadImage('/brand/herbagallus-dog-cat.png').catch(() => null),
         loadImage(qrUrl).catch(() => null)
       ]);
       markDataUrl = imgToDataUrl(markImg);

@@ -113,7 +113,7 @@ export const serverProducts = [
   },
   {
     id: "herbagallus-cbd-kapljice-zivali-5",
-    name: "HerbaGallus CBD negovalno olje 5 % — Tačke & dlaka",
+    name: "HerbaGallus CBD olje 5 % — Lososovo olje",
     sku: "HA-CBD-PET-FS-500-10ML",
     active: true,
     priceCents: 3100,
