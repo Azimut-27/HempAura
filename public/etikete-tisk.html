@@ -1025,15 +1025,15 @@
           fx + centerW * 0.36
         );
         const dcAspect = dogCatImg.naturalWidth / dogCatImg.naturalHeight;
-        let dcH = trimH * 0.175;
+        let dcH = trimH * 0.195;
         let dcW = dcH * dcAspect;
-        const maxDcW = (centerX + centerW * 0.72) - (textRight + mm(1.0));
+        const maxDcW = (centerX + centerW * 0.72) - (textRight + mm(1.2));
         if (dcW > maxDcW) {
           dcW = Math.max(mm(4.5), maxDcW);
           dcH = dcW / dcAspect;
         }
-        const dcX = textRight + mm(1.1);
-        const dcY = splitY - dcH - mm(0.9);
+        const dcX = textRight + mm(1.4);
+        const dcY = splitY - dcH - mm(0.95);
         ctx.save();
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
@@ -1820,7 +1820,7 @@
       [markImg, hempImg, dogCatImg, qrImg] = await Promise.all([
         loadImage('/brand/herbagallus-logo-stacked.png'),
         loadImage('/brand/herbagallus-hemp-gold.png').catch(() => null),
-        loadImage('/brand/herbagallus-dog-cat.png').catch(() => null),
+        loadImage('/brand/herbagallus-dog-cat.png?v=2').catch(() => null),
         loadImage(qrUrl).catch(() => null)
       ]);
       markDataUrl = imgToDataUrl(markImg);
