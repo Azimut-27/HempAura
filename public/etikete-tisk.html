@@ -409,13 +409,13 @@
 
   <div class="grid">
 
-    <!-- LABEL 1: CBD OIL 5% SALMON OIL 10ML WRAP -->
+    <!-- LABEL 1: CBD OIL FOR PETS 5% SALMON OIL 10ML WRAP -->
     <section class="card">
       <div class="card-top">
         <div>
-          <h2 class="card-title">1. CBD Oil 5% (Salmon Oil) — 10 ml Dropper Bottle Wrap Label</h2>
+          <h2 class="card-title">1. CBD Oil for Pets 5% (Salmon Oil · External Use) — 10 ml Dropper Bottle Wrap</h2>
           <p class="card-sub">
-            Matches your existing <strong>HerbaGallus CBD Oil 5%</strong> bottle with <strong>93.4% cold-pressed salmon oil (Omega-3 &amp; 6)</strong>, your official stacked logo, refined gold <strong>dog &amp; cat illustration</strong> right on the front label, dark-green <strong>5%</strong> badge, exact official gold hemp stalk, clean storage/ingredients &amp; writable LOT/EXP box.
+            Matches your existing <strong>HerbaGallus CBD Oil 5%</strong> bottle with <strong>FOR PETS</strong>, refined gold <strong>dog &amp; cat illustration</strong>, <strong>93.4% cold-pressed salmon oil (Omega-3 &amp; 6)</strong>, exact official stacked logo &amp; gold hemp stalk, plus <strong>FOR EXTERNAL USE ONLY</strong> (no dosing claims) &amp; writable LOT/EXP box.
           </p>
         </div>
         <div class="controls">
@@ -430,8 +430,8 @@
             W <input type="number" id="petW" value="75" min="50" max="120" onchange="renderAll()" />
             × H <input type="number" id="petH" value="32" min="22" max="55" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pet', 'herbagallus-label-cbd-salmon-oil-5pct-300dpi.png')">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('pet', 'herbagallus-label-cbd-salmon-oil-5pct-vector.svg')">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-300dpi.png')">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-vector.svg')">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -1004,7 +1004,7 @@
         ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.042, logoW, logoH);
       }
 
-      // Left-aligned Product Title: CBD OIL (dark green bold) + SALMON OIL (gold regular) + refined gold Dog & Cat emblem
+      // Left-aligned Product Title: CBD OIL (dark green bold) + FOR PETS (gold regular) + refined gold Dog & Cat emblem
       ctx.textAlign = 'left';
       const titleSize = Math.round(Math.min(trimH * 0.080, centerW * 0.094));
       ctx.fillStyle = COLORS.green;
@@ -1012,17 +1012,17 @@
       const titleY = trimY + trimH * 0.435;
       ctx.fillText('CBD OIL', fx, titleY);
 
-      const subSize = Math.round(Math.min(trimH * 0.052, centerW * 0.062));
+      const subSize = Math.round(Math.min(trimH * 0.056, centerW * 0.066));
       ctx.fillStyle = COLORS.gold;
       ctx.font = `500 ${subSize}px "Montserrat", sans-serif`;
       const subY = trimY + trimH * 0.502;
-      ctx.fillText('SALMON OIL', fx, subY);
+      ctx.fillText('FOR PETS', fx, subY);
 
-      // Refined gold Dog & Cat line-art illustration sitting right beside CBD OIL / SALMON OIL & 5%
+      // Refined gold Dog & Cat line-art illustration sitting right beside CBD OIL / FOR PETS & 5%
       if (dogCatImg && dogCatImg.naturalWidth > 0) {
         const textRight = Math.max(
-          fx + ctx.measureText('SALMON OIL').width,
-          fx + centerW * 0.37
+          fx + ctx.measureText('FOR PETS').width,
+          fx + centerW * 0.36
         );
         const dcAspect = dogCatImg.naturalWidth / dogCatImg.naturalHeight;
         let dcH = trimH * 0.175;
@@ -1107,28 +1107,28 @@
         lx, splitY + greenH * 0.47, lw, sideBody * 1.24
       );
 
-      // === RIGHT PANEL (SALMON OIL CARE & WRITABLE LOT/EXP BOX) ===
+      // === RIGHT PANEL (EXTERNAL USE ONLY — NO DOSING + WRITABLE LOT/EXP BOX) ===
       const rx = rightX + pad * 0.95;
       const rw = rightW - pad * 1.85;
 
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${sideHead}px "Montserrat", sans-serif`;
-      ctx.fillText('PURE SALMON OIL · 5%', rx, trimY + trimH * 0.115);
+      ctx.fillText('EXTERNAL USE ONLY', rx, trimY + trimH * 0.115);
 
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${sideBody}px "Plus Jakarta Sans", sans-serif`;
       const uy = drawWrapped(
         ctx,
-        'Rich in natural Omega-3 & 6 fatty acids. No essential oils, artificial aromas, dyes, or preservatives.',
-        rx, trimY + trimH * 0.185, rw, sideBody * 1.30
+        'Cold-pressed salmon oil (Omega-3 & 6) with full-spectrum hemp extract. Free from essential oils, dyes, and preservatives.',
+        rx, trimY + trimH * 0.185, rw, sideBody * 1.28
       );
 
       ctx.fillStyle = COLORS.muted;
       ctx.font = `500 ${Math.round(sideBody * 0.92)}px "Plus Jakarta Sans", sans-serif`;
       drawWrapped(
         ctx,
-        'Natural care oil. Refrigerate after opening. Keep away from children.',
-        rx, uy + trimH * 0.068, rw, sideBody * 1.26
+        'For external use only. Do not ingest. Avoid eyes. Keep away from children.',
+        rx, uy + trimH * 0.068, rw, sideBody * 1.24
       );
 
       // Writable white LOT / EXP box inside green zone
@@ -1748,7 +1748,7 @@
 
     function downloadAllPng() {
       const list = [
-        ['cv-pet', 'herbagallus-label-cbd-salmon-oil-5pct-300dpi.png'],
+        ['cv-pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-300dpi.png'],
         ['cv-pr-front', 'herbagallus-label-prerolls-front-75x95mm-300dpi.png'],
         ['cv-pr-back', 'herbagallus-label-prerolls-back-75x25mm-300dpi.png']
       ];
@@ -1757,7 +1757,7 @@
 
     function downloadAllSvg() {
       const list = [
-        ['pet', 'herbagallus-label-cbd-salmon-oil-5pct-vector.svg'],
+        ['pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-vector.svg'],
         ['prFront', 'herbagallus-label-prerolls-front-75x95mm-vector.svg'],
         ['prBack', 'herbagallus-label-prerolls-back-75x25mm-vector.svg']
       ];
@@ -1783,7 +1783,7 @@
           <strong>Finish &amp; Stock:</strong> Matte Waterproof PP (10 ml Bottle) / Matte Uncoated or Matte Vinyl (Matte Black Pouch) · <strong>Bleed:</strong> ${showBleed ? '2 mm + crop marks' : 'None'} · Print at <strong>100% Actual Size</strong> (do not scale to fit).
         </div>
         <div class="ps-section">
-          <div class="ps-title">1. HerbaGallus CBD Oil 5% (Salmon Oil · Dog &amp; Cat) — ${pet.w} × ${pet.h} mm (10 ml Bottle Wrap)</div>
+          <div class="ps-title">1. HerbaGallus CBD Oil for Pets 5% (Salmon Oil · External Use Only) — ${pet.w} × ${pet.h} mm</div>
           <div class="ps-row">
             <img src="${petUrl}" style="width:${pet.w + padMm}mm;height:${pet.h + padMm}mm;" />
             <img src="${petUrl}" style="width:${pet.w + padMm}mm;height:${pet.h + padMm}mm;" />
