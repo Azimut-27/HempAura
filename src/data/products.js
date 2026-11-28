@@ -500,23 +500,23 @@ export const products = [
   {
     id: "herbagallus-cbd-kapljice-zivali-5",
     slug: "herbagallus-cbd-kapljice-zivali-5",
-    name: "HerbaGallus CBD kapljice za živali 5 %",
-    titleLines: ["HerbaGallus CBD kapljice", "za živali 5 %"],
-    categoryLabel: "ZA ŽIVALI · PETS",
+    name: "HerbaGallus CBD negovalno olje 5 % — Tačke & dlaka",
+    titleLines: ["HerbaGallus CBD negovalno olje", "tačke & dlaka 5 %"],
+    categoryLabel: "NEGA ŽIVALI · PAW & COAT",
     rating: 4.9,
     reviewCount: 64,
-    badgeTop: "ZA PSE IN MAČKE",
+    badgeTop: "NEGA TAČK IN DLAKE",
     sizeBadge: "10 ml",
-    subtitle: "500 mg CBD · bio ekstra deviško olivno olje · za pse in mačke",
+    subtitle: "500 mg CBD · bio ekstra deviško olivno olje · zunanja nega tačk in dlake",
     brand: "HerbaGallus",
     type: "oil",
     status: "active",
     shortDescription:
-      "Naravne 5 % polnospektralne CBD kapljice za pse, mačke in male živali v bio ekstra deviškem olivnem olju — za mirnejši vsakdan, potovanja in sprostitev.",
+      "Naravno 5 % polnospektralno CBD negovalno olje v bio ekstra deviškem olivnem olju za zunanjo nego suhih tačk, smrčka, kože in sijoče dlake.",
     description:
-      "HerbaGallus CBD kapljice za živali 5 % združujejo naš čist polnospektralni izvleček industrijske konoplje (500 mg CBD v 10 ml) z blagim bio ekstra deviškim olivnim oljem, brez dodanih eteričnih olj, barvil ali umetnih konzervansov. Zasnovane so kot naravna podpora za dobro počutje in mirnejši vsakdan psov, mačk ter drugih malih živali — zlasti ob stresnih situacijah (poki, nevihte, vožnja, obisk veterinarja) ali kot podpora vitalnosti starejših živali.",
+      "HerbaGallus CBD negovalno olje 5 % združuje čist polnospektralni izvleček industrijske konoplje (500 mg CBD v 10 ml) z blagim bio ekstra deviškim olivnim oljem — brez dodanih eteričnih olj, parfumov, barvil ali konzervansov. Zasnovano je izključno za zunanjo botanično nego suhih in razpokanih tačk, smrčka, občutljive kože ter za mehko in sijočo dlako vaših hišnih ljubljenčkov.",
     quote:
-      "»Čista naravna sestava v bio ekstra deviškem olivnem olju brez eteričnih olj — nežna podpora za mirnejši vsakdan vašega ljubljenčka.«",
+      "»Čista naravna sestava v bio ekstra deviškem olivnem olju brez eteričnih olj — nežna zunanja nega za tačke, kožo in sijočo dlako.«",
     spectrum: "Polni spekter",
     cbdPercentage: 5,
     cbdAmountMg: 500,
@@ -525,7 +525,7 @@ export const products = [
     sizeGrams: null,
     ingredients: [
       "OLEA EUROPAEA FRUIT OIL (93,4 % bio ekstra deviško olivno olje)",
-      "CANNABIS SATIVA L. EXTRACT (polnospektralni CO₂ izvleček, 500 mg CBD)",
+      "CANNABIS SATIVA LEAF EXTRACT (polnospektralni CO₂ izvleček, 500 mg CBD)",
       "Naravno prisotni kanabinoidi (CBD, CBG, CBC) in terpeni",
     ],
     compositionBreakdown: [
@@ -536,14 +536,14 @@ export const products = [
       { name: "THC (Skladno z EU zakonodajo)", percentage: "< 0.2 %", width: "8%" },
     ],
     specs: [
-      { icon: "Droplets", label: "Priporočeno odmerjanje", value: "<10 kg: 1–2 kap. · 10–25 kg: 2–4 kap. · >25 kg: 4–6 kap." },
-      { icon: "ShieldCheck", label: "Čista sestava za živali", value: "Bio olivno olje · brez eteričnih olj in konzervansov" },
+      { icon: "Droplets", label: "Način uporabe", value: "Zunanja nega: 1–3 kapljice nežno vmasirajte v tačke, smrček ali dlako" },
+      { icon: "ShieldCheck", label: "Čista sestava", value: "93,4 % bio olivno olje · brez eteričnih olj in parfumov" },
     ],
     usageText:
-      "Pred uporabo dobro pretresite. Kapljice vmešajte v obrok ali nanesite na priboljšek 1–2× dnevno glede na težo živali: pod 10 kg (1–2 kapljici), 10–25 kg (2–4 kapljice), nad 25 kg (4–6 kapljic). Začnite z manjšim odmerkom.",
+      "Pred uporabo dobro pretresite. 1–3 kapljice olja nežno vmasirajte v čiste suhe tačke, smrček, občutljive predele kože ali v kožuh za mehkobo in naraven sijaj. Izdelek je namenjen izključno zunanji negi.",
     warnings: [
-      "Dopolnilna krmna mešanica za pse, mačke in male živali. Ni veterinarsko zdravilo.",
-      "Če vaša žival prejema zdravila ali ima kronična obolenja, se pred uporabo posvetujte z veterinarjem.",
+      "Izključno za zunanjo nego živali (tačke, koža, dlaka). Izdelek ni krma, prehransko dopolnilo ali veterinarsko zdravilo in ni namenjen zaužitju.",
+      "Izogibajte se neposrednemu stiku z očmi in sluznicami. Ne nanašajte na odprte rane.",
       "Hranite v hladnem in temnem prostoru, nedosegljivo otrokom.",
     ],
     priceCents: 3100,
@@ -555,19 +555,19 @@ export const products = [
     imagesByLanguage: {
       sl: {
         src: "/products/herbagallus-cbd-pet-oil-premium.jpg",
-        alt: "HerbaGallus CBD kapljice za živali 5 % (10 ml) v jantarni steklenički",
+        alt: "HerbaGallus CBD negovalno olje 5 % (10 ml) za tačke in dlako z zlatim prinašalcem v ozadju",
         width: 1024,
         height: 1024,
       },
       en: {
         src: "/products/herbagallus-cbd-pet-oil-premium.jpg",
-        alt: "HerbaGallus CBD Oil for Pets 5% (10 ml) in amber dropper bottle",
+        alt: "HerbaGallus CBD Care Oil 5% Paw & Coat (10 ml) amber dropper bottle with golden retriever in background",
         width: 1024,
         height: 1024,
       },
       de: {
         src: "/products/herbagallus-cbd-pet-oil-premium.jpg",
-        alt: "HerbaGallus CBD Öl für Tiere 5 % (10 ml) in Braunglasflasche",
+        alt: "HerbaGallus CBD Pflegeöl 5 % Pfoten & Fell (10 ml) Braunglasflasche mit Golden Retriever im Hintergrund",
         width: 1024,
         height: 1024,
       },
@@ -584,7 +584,7 @@ export const products = [
         caption: "Ročna kontrola zrelosti",
       },
     ],
-    badge: "Za pse in mačke",
+    badge: "Zunanja nega · 100 % naravno",
     featured: true,
     labReports: [],
     processorPriceId: null,
