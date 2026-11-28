@@ -10,6 +10,10 @@ export const products = [
     badgeTop: "IZVIRNA RECEPTURA",
     badgePopular: "✨ NAJBOLJ PRILJUBLJENO",
     sizeBadge: "10 ml",
+    carrierHighlight: {
+      tone: "olive",
+      label: "Osnova: BIO ekstra deviško olivno olje",
+    },
     subtitle: "500 mg CBD · polni spekter · THC < 0,2 %",
     brand: "HerbaGallus",
     type: "oil",
@@ -508,6 +512,10 @@ export const products = [
     reviewCount: 64,
     badgeTop: "LOSOSOVO OLJE · 5 %",
     sizeBadge: "10 ml",
+    carrierHighlight: {
+      tone: "salmon",
+      label: "Osnova: 93,4 % lososovo olje · Omega-3 & 6",
+    },
     subtitle: "500 mg CBD · 93,4 % hladno stiskano lososovo olje · Omega-3 & 6",
     brand: "HerbaGallus",
     type: "oil",

@@ -1,13 +1,10 @@
 import ProductCard from "../components/ProductCard.jsx";
-import SalmonOilSpotlight from "../components/SalmonOilSpotlight.jsx";
 import Seo from "../components/Seo.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { activeProducts } from "../data/products.js";
 
 export default function ProductsPage() {
   const { t } = useLanguage();
-  const coreProducts = activeProducts.filter((product) => product.collection !== "salmon");
-  const salmonProduct = activeProducts.find((product) => product.collection === "salmon");
 
   return (
     <>
@@ -27,9 +24,9 @@ export default function ProductsPage() {
           <p className="mt-5 max-w-2xl text-lg leading-8 text-forest/70">
             {t("Izbrani izdelki HerbaGallus z jasno navedenimi sestavinami, količinami učinkovin, opozorili, cenami in razpoložljivostjo.")}
           </p>
-          {coreProducts.length ? (
+          {activeProducts.length ? (
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {coreProducts.map((product) => (
+              {activeProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
@@ -38,8 +35,6 @@ export default function ProductsPage() {
               {t("Trenutno ni objavljenih izdelkov.")}
             </div>
           )}
-
-          <SalmonOilSpotlight product={salmonProduct} />
         </div>
       </section>
     </>
