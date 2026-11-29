@@ -453,22 +453,23 @@
         <div>
           <h2 class="card-title">2. CBD Pre-Rolls (White Heaven · 3 pcs) — Front Pouch Label</h2>
           <p class="card-sub">
-            Tailored for your exact <strong>5 g stand-up pouch (100 × 150 × 60 mm)</strong> — default <strong>75 × 95 mm</strong> leaves a crisp 12.5 mm matte-black border per side and stays 5 mm clear of the 7.5 mm heat seals &amp; zipper track. Matches your CBD Flower packaging with the exact official gold hemp stalk.
+            Tailored for your pouch's <strong>90 × 100 mm flat zone</strong> — default <strong>80 × 90 mm</strong> leaves a clean 5 mm matte-black border around all edges so it never touches the heat seals or zipper track. Matches your CBD Flower packaging with the exact official gold hemp stalk.
           </p>
         </div>
         <div class="controls">
           <select id="prFrontPreset" class="size-select" onchange="applyPreset('prFront')">
-            <option value="75x95" selected>75 × 95 mm (5 g pouch 100×150 · Recommended)</option>
+            <option value="80x90" selected>80 × 90 mm (Default · 90×100 flat zone)</option>
+            <option value="75x90">75 × 90 mm (Classic slim frame)</option>
+            <option value="75x95">75 × 95 mm (5 g pouch 100×150)</option>
             <option value="80x100">80 × 100 mm (5 g pouch 100×150 · Bold)</option>
             <option value="70x90">70 × 90 mm (3 g pouch 90×140)</option>
-            <option value="80x115">80 × 115 mm (10 g pouch 120×180)</option>
           </select>
           <span class="mm-group">
-            W <input type="number" id="prFrontW" value="75" min="45" max="120" onchange="renderAll()" />
-            × H <input type="number" id="prFrontH" value="95" min="65" max="170" onchange="renderAll()" /> mm
+            W <input type="number" id="prFrontW" value="80" min="45" max="120" onchange="renderAll()" />
+            × H <input type="number" id="prFrontH" value="90" min="65" max="170" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pr-front', 'herbagallus-label-prerolls-front-75x95mm-300dpi.png')">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('prFront', 'herbagallus-label-prerolls-front-75x95mm-vector.svg')">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pr-front', 'herbagallus-label-prerolls-front-80x90mm-300dpi.png')">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('prFront', 'herbagallus-label-prerolls-front-80x90mm-vector.svg')">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -490,22 +491,22 @@
         <div>
           <h2 class="card-title">3. CBD Pre-Rolls — Back Window Compliance Strip</h2>
           <p class="card-sub">
-            Sized at <strong>75 × 25 mm</strong> to match the 75 mm front sticker width on your <strong>100 × 150 mm (5 g)</strong> matte black pouch right <strong>below the clear back window</strong>. Includes ingredients, THC &lt; 0.3%, EU aromatic notice, <strong>18+</strong> badge, writable <strong>LOT / EXP</strong> box, and scannable <strong>Lab Reports QR code</strong>.
+            Sized at <strong>80 × 25 mm</strong> to match the 80 mm front sticker width on your matte black pouch right <strong>below the clear back window</strong>. Includes ingredients, THC &lt; 0.3%, EU aromatic notice, <strong>18+</strong> badge, writable <strong>LOT / EXP</strong> box, and scannable <strong>Lab Reports QR code</strong>.
           </p>
         </div>
         <div class="controls">
           <select id="prBackPreset" class="size-select" onchange="applyPreset('prBack')">
-            <option value="75x25" selected>75 × 25 mm (5 g pouch · Matches 75 mm front)</option>
-            <option value="80x25">80 × 25 mm (5 g pouch · Matches 80 mm front)</option>
-            <option value="75x28">75 × 28 mm (5 g pouch · Tall strip)</option>
+            <option value="80x25" selected>80 × 25 mm (Default · Matches 80 mm front)</option>
+            <option value="75x25">75 × 25 mm (Matches 75 mm front)</option>
+            <option value="75x28">75 × 28 mm (Tall strip)</option>
             <option value="70x24">70 × 24 mm (3 g pouch 90×140)</option>
           </select>
           <span class="mm-group">
-            W <input type="number" id="prBackW" value="75" min="45" max="120" onchange="renderAll()" />
+            W <input type="number" id="prBackW" value="80" min="45" max="120" onchange="renderAll()" />
             × H <input type="number" id="prBackH" value="25" min="20" max="50" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', 'herbagallus-label-prerolls-back-75x25mm-300dpi.png')">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('prBack', 'herbagallus-label-prerolls-back-75x25mm-vector.svg')">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', 'herbagallus-label-prerolls-back-80x25mm-300dpi.png')">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('prBack', 'herbagallus-label-prerolls-back-80x25mm-vector.svg')">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -1093,7 +1094,7 @@
       ctx.fillText('STORAGE', lx, ly + trimH * 0.072);
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${Math.round(sideBody * 0.94)}px "Plus Jakarta Sans", sans-serif`;
-      drawWrapped(ctx, 'Shake well. Keep cool & dark.', lx, ly + trimH * 0.128, lw, sideBody * 1.24);
+      drawWrapped(ctx, 'Keep cool, dry & away from light.', lx, ly + trimH * 0.128, lw, sideBody * 1.24);
 
       // Left green footer: Origin + Manufacturer
       ctx.fillStyle = COLORS.goldLight;
@@ -1749,8 +1750,8 @@
     function downloadAllPng() {
       const list = [
         ['cv-pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-300dpi.png'],
-        ['cv-pr-front', 'herbagallus-label-prerolls-front-75x95mm-300dpi.png'],
-        ['cv-pr-back', 'herbagallus-label-prerolls-back-75x25mm-300dpi.png']
+        ['cv-pr-front', 'herbagallus-label-prerolls-front-80x90mm-300dpi.png'],
+        ['cv-pr-back', 'herbagallus-label-prerolls-back-80x25mm-300dpi.png']
       ];
       list.forEach(([id, name], i) => setTimeout(() => downloadLabel(id, name), i * 350));
     }
@@ -1758,8 +1759,8 @@
     function downloadAllSvg() {
       const list = [
         ['pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-vector.svg'],
-        ['prFront', 'herbagallus-label-prerolls-front-75x95mm-vector.svg'],
-        ['prBack', 'herbagallus-label-prerolls-back-75x25mm-vector.svg']
+        ['prFront', 'herbagallus-label-prerolls-front-80x90mm-vector.svg'],
+        ['prBack', 'herbagallus-label-prerolls-back-80x25mm-vector.svg']
       ];
       list.forEach(([kind, name], i) => setTimeout(() => downloadSvg(kind, name), i * 350));
     }
