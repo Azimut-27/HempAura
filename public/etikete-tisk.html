@@ -157,6 +157,31 @@
     }
     .ghost-btn:hover { background: rgba(198, 163, 85, 0.24); }
 
+    .lang-switch {
+      display: inline-flex;
+      background: #0b1611;
+      border: 1px solid rgba(198, 163, 85, 0.36);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #a9bbb0;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #dec079, #C6A355);
+      color: #0e1e16;
+    }
+
     .grid {
       display: flex;
       flex-direction: column;
@@ -394,6 +419,10 @@
   </div>
 
   <div class="toolbar">
+    <div class="lang-switch" role="group" aria-label="Label Language">
+      <button type="button" id="lang-en" class="lang-btn active" onclick="setLang('en')">🇬🇧 English (EN)</button>
+      <button type="button" id="lang-sl" class="lang-btn" onclick="setLang('sl')">🇸🇮 Slovenščina (SL)</button>
+    </div>
     <label>
       <input type="checkbox" id="toggleBleed" checked onchange="renderAll()" />
       2 mm Bleed + Crop Marks (Print Shop)
@@ -430,8 +459,8 @@
             W <input type="number" id="petW" value="75" min="50" max="120" onchange="renderAll()" />
             × H <input type="number" id="petH" value="32" min="22" max="55" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-300dpi.png')">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-vector.svg')">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-vector.svg`)">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -468,8 +497,8 @@
             W <input type="number" id="prFrontW" value="80" min="45" max="120" onchange="renderAll()" />
             × H <input type="number" id="prFrontH" value="90" min="65" max="170" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pr-front', 'herbagallus-label-prerolls-front-80x90mm-300dpi.png')">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('prFront', 'herbagallus-label-prerolls-front-80x90mm-vector.svg')">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pr-front', `herbagallus-label-prerolls-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('prFront', `herbagallus-label-prerolls-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-vector.svg`)">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -505,8 +534,8 @@
             W <input type="number" id="prBackW" value="80" min="45" max="120" onchange="renderAll()" />
             × H <input type="number" id="prBackH" value="25" min="20" max="50" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', 'herbagallus-label-prerolls-back-80x25mm-300dpi.png')">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('prBack', 'herbagallus-label-prerolls-back-80x25mm-vector.svg')">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${currentLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('prBack', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${currentLang}-vector.svg`)">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -545,6 +574,90 @@
     const PX_PER_MM = 300 / 25.4; // 11.8110236 px/mm (exact 300 DPI)
     const BLEED_MM = 2;
     const MARGIN_MM = 4;
+
+    let currentLang = 'en';
+
+    const LABELS_I18N = {
+      en: {
+        pet: {
+          title: 'CBD OIL',
+          sub: 'FOR PETS',
+          spec1: 'FULL SPECTRUM',
+          spec2: '500MG CBD',
+          spec3: '10ML · SALMON OIL',
+          ingHead: 'INGREDIENTS',
+          ingBody: 'Cold-pressed salmon oil (93.4%, Omega-3 & 6), Cannabis sativa L. extract (500 mg CBD). Full spectrum, natural, GMO free. THC\u00A0<\u00A00.2%.',
+          storHead: 'STORAGE',
+          storBody: 'Shake well. Keep cool, dry & away from light.',
+          origin: 'MADE IN SLOVENIA · EU',
+          producer: 'Herba Gallus, Stanislav Bregar s.p., Prvomajska c. 11, 8310 Šentjernej, SI · herbagallus.com',
+          rightHead: 'EXTERNAL USE ONLY',
+          rightBody1: 'Cold-pressed salmon oil (Omega-3 & 6) with full-spectrum hemp extract. Free from essential oils, dyes, and preservatives.',
+          rightBody2: 'For external use only. Do not ingest. Avoid eyes. Keep away from children.'
+        },
+        prFront: {
+          title: 'CBD PRE-ROLLS',
+          sub: 'WHITE HEAVEN · 3 PCS',
+          features: [
+            ['leaf',  '100% ORGANIC'],
+            ['sun',   'SUN GROWN'],
+            ['flask', 'LAB TESTED'],
+            ['drop',  '6–9% CBD · NO TOBACCO']
+          ],
+          netWt: 'NET WT. 2.1g  (3 × 0.7g)'
+        },
+        prBack: {
+          title: 'HERBAGALLUS CBD PRE-ROLLS · 3 PCS (2.1 g)',
+          ing: 'Ingredients: 100% EU-certified industrial hemp flower (Cannabis sativa L., White Heaven). Natural CBD 6–9%, THC\u00A0<\u00A00.3%. Tobacco & nicotine free.',
+          warn: 'Aromatic & collector product. Not intended for smoking, inhalation, or ingestion. Store cool & dry. Keep away from children.',
+          qrLabel: 'SCAN FOR LAB',
+          footer: 'Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej, Slovenia  ·  herbagallus.com'
+        }
+      },
+      sl: {
+        pet: {
+          title: 'CBD OLJE',
+          sub: 'ZA ŽIVALI',
+          spec1: 'POLNI SPEKTER',
+          spec2: '500MG CBD',
+          spec3: '10ML · LOSOSOVO OLJE',
+          ingHead: 'SESTAVINE',
+          ingBody: 'Hladno stiskano lososovo olje (93,4 %, Omega-3 & 6), izvleček konoplje Cannabis sativa L. (500 mg CBD). Naravno, brez GSO. THC\u00A0<\u00A00,2 %.',
+          storHead: 'SHRANJEVANJE',
+          storBody: 'Pred uporabo pretresite. Hraniti na hladnem, suhem in temnem.',
+          origin: 'IZDELANO V SLOVENIJI · EU',
+          producer: 'Herba Gallus, Stanislav Bregar s.p., Prvomajska c. 11, 8310 Šentjernej, SI · herbagallus.com',
+          rightHead: 'SAMO ZA ZUNANJO UPORABO',
+          rightBody1: 'Hladno stiskano lososovo olje (Omega-3 & 6) in polnospektralni konopljin izvleček. Brez eteričnih olj, barvil in konzervansov.',
+          rightBody2: 'Samo za zunanjo uporabo. Ni za zaužitje. Izogibajte se očem. Hraniti izven dosega otrok.'
+        },
+        prFront: {
+          title: 'CBD PRE-ROLLS',
+          sub: 'WHITE HEAVEN · 3 KOSI',
+          features: [
+            ['leaf',  '100 % NARAVNO'],
+            ['sun',   'PRIDELANO NA SONCU'],
+            ['flask', 'LAB TESTIRANO'],
+            ['drop',  '6–9 % CBD · BREZ TOBAKA']
+          ],
+          netWt: 'NETO TEŽA 2,1 g  (3 × 0,7 g)'
+        },
+        prBack: {
+          title: 'HERBAGALLUS CBD PRE-ROLLS · 3 KOSI (2,1 g)',
+          ing: 'Sestavine: 100 % cvet industrijske konoplje EU (Cannabis sativa L., White Heaven). Naravni CBD 6–9 %, THC\u00A0<\u00A00,3 %. Brez tobaka in nikotina.',
+          warn: 'Aromatični in zbirateljski izdelek. Ni namenjen kajenju, inhaliranju ali zaužitju. Hraniti na hladnem in suhem, izven dosega otrok.',
+          qrLabel: 'LAB ANALIZA',
+          footer: 'Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej, Slovenija  ·  herbagallus.com'
+        }
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-sl').classList.toggle('active', lang === 'sl');
+      renderAll();
+    }
 
     let markImg = null;
     let markDataUrl = '';
@@ -1005,24 +1118,26 @@
         ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.042, logoW, logoH);
       }
 
-      // Left-aligned Product Title: CBD OIL (dark green bold) + FOR PETS (gold regular) + refined gold Dog & Cat emblem
+      const L = LABELS_I18N[currentLang].pet;
+
+      // Left-aligned Product Title: CBD OIL / CBD OLJE + FOR PETS / ZA ŽIVALI + refined gold Dog & Cat emblem
       ctx.textAlign = 'left';
       const titleSize = Math.round(Math.min(trimH * 0.080, centerW * 0.094));
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
       const titleY = trimY + trimH * 0.435;
-      ctx.fillText('CBD OIL', fx, titleY);
+      ctx.fillText(L.title, fx, titleY);
 
       const subSize = Math.round(Math.min(trimH * 0.056, centerW * 0.066));
       ctx.fillStyle = COLORS.gold;
       ctx.font = `500 ${subSize}px "Montserrat", sans-serif`;
       const subY = trimY + trimH * 0.502;
-      ctx.fillText('FOR PETS', fx, subY);
+      ctx.fillText(L.sub, fx, subY);
 
-      // Refined gold Dog & Cat line-art illustration sitting right beside CBD OIL / FOR PETS & 5%
+      // Refined gold Dog & Cat line-art illustration sitting right beside title / subtitle & 5%
       if (dogCatImg && dogCatImg.naturalWidth > 0) {
         const textRight = Math.max(
-          fx + ctx.measureText('FOR PETS').width,
+          fx + ctx.measureText(L.sub).width,
           fx + centerW * 0.36
         );
         const dcAspect = dogCatImg.naturalWidth / dogCatImg.naturalHeight;
@@ -1060,51 +1175,52 @@
       const specSize = Math.round(Math.min(greenH * 0.155, centerW * 0.054));
       ctx.fillStyle = COLORS.cream;
       ctx.font = `500 ${specSize}px "Montserrat", sans-serif`;
-      ctx.fillText('FULL SPECTRUM', fx, splitY + greenH * 0.27);
-      ctx.fillText('500MG CBD', fx, splitY + greenH * 0.49);
+      ctx.fillText(L.spec1, fx, splitY + greenH * 0.27);
+      ctx.fillText(L.spec2, fx, splitY + greenH * 0.49);
 
       // Signature thin white horizontal divider line
       ctx.fillStyle = 'rgba(251, 247, 238, 0.68)';
       ctx.fillRect(fx, splitY + greenH * 0.61, centerW * 0.38, 1.5);
 
       ctx.fillStyle = COLORS.cream;
-      ctx.font = `500 ${Math.round(specSize * 0.90)}px "Montserrat", sans-serif`;
-      ctx.fillText('10ML · SALMON OIL', fx, splitY + greenH * 0.83);
+      const spec3Size = Math.round(specSize * (currentLang === 'sl' ? 0.84 : 0.90));
+      ctx.font = `500 ${spec3Size}px "Montserrat", sans-serif`;
+      ctx.fillText(L.spec3, fx, splitY + greenH * 0.83);
 
       // === LEFT PANEL (INGREDIENTS, STORAGE, ORIGIN & PRODUCER) ===
       const lx = trimX + pad;
       const lw = leftW - pad * 1.85;
       const sideHead = Math.round(Math.min(trimH * 0.047, leftW * 0.066));
-      const sideBody = Math.round(Math.min(trimH * 0.038, leftW * 0.054));
+      const sideBody = Math.round(Math.min(trimH * 0.036, leftW * 0.052));
 
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${sideHead}px "Montserrat", sans-serif`;
-      ctx.fillText('INGREDIENTS', lx, trimY + trimH * 0.115);
+      ctx.fillText(L.ingHead, lx, trimY + trimH * 0.112);
 
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${sideBody}px "Plus Jakarta Sans", sans-serif`;
       const ly = drawWrapped(
         ctx,
-        'Cold-pressed salmon oil (93.4%, Omega-3 & 6), Cannabis sativa L. extract (500 mg CBD). Full spectrum, natural, GMO free. THC\u00A0<\u00A00.2%.',
-        lx, trimY + trimH * 0.185, lw, sideBody * 1.28
+        L.ingBody,
+        lx, trimY + trimH * 0.178, lw, sideBody * 1.24
       );
 
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${Math.round(sideHead * 0.94)}px "Montserrat", sans-serif`;
-      ctx.fillText('STORAGE', lx, ly + trimH * 0.072);
+      ctx.fillText(L.storHead, lx, ly + trimH * 0.068);
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${Math.round(sideBody * 0.94)}px "Plus Jakarta Sans", sans-serif`;
-      drawWrapped(ctx, 'Keep cool, dry & away from light.', lx, ly + trimH * 0.128, lw, sideBody * 1.24);
+      drawWrapped(ctx, L.storBody, lx, ly + trimH * 0.122, lw, sideBody * 1.20);
 
       // Left green footer: Origin + Manufacturer
       ctx.fillStyle = COLORS.goldLight;
-      ctx.font = `700 ${Math.round(sideHead * 0.90)}px "Montserrat", sans-serif`;
-      ctx.fillText('MADE IN SLOVENIA · EU', lx, splitY + greenH * 0.27);
+      ctx.font = `700 ${Math.round(sideHead * 0.86)}px "Montserrat", sans-serif`;
+      ctx.fillText(L.origin, lx, splitY + greenH * 0.27);
       ctx.fillStyle = 'rgba(251, 247, 238, 0.86)';
-      ctx.font = `500 ${Math.round(sideBody * 0.90)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.font = `500 ${Math.round(sideBody * 0.92)}px "Plus Jakarta Sans", sans-serif`;
       drawWrapped(
         ctx,
-        'Herba Gallus, Stanislav Bregar s.p., Prvomajska c. 11, 8310 Šentjernej, SI · herbagallus.com',
+        L.producer,
         lx, splitY + greenH * 0.47, lw, sideBody * 1.24
       );
 
@@ -1112,24 +1228,30 @@
       const rx = rightX + pad * 0.95;
       const rw = rightW - pad * 1.85;
 
+      // Auto-fit right heading so Slovenian "SAMO ZA ZUNANJO UPORABO" fits cleanly on 1 line
+      let rHeadSize = sideHead;
+      ctx.font = `700 ${rHeadSize}px "Montserrat", sans-serif`;
+      while (ctx.measureText(L.rightHead).width > rw && rHeadSize > 9) {
+        rHeadSize -= 0.5;
+        ctx.font = `700 ${rHeadSize}px "Montserrat", sans-serif`;
+      }
       ctx.fillStyle = COLORS.green;
-      ctx.font = `700 ${sideHead}px "Montserrat", sans-serif`;
-      ctx.fillText('EXTERNAL USE ONLY', rx, trimY + trimH * 0.115);
+      ctx.fillText(L.rightHead, rx, trimY + trimH * 0.112);
 
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${sideBody}px "Plus Jakarta Sans", sans-serif`;
       const uy = drawWrapped(
         ctx,
-        'Cold-pressed salmon oil (Omega-3 & 6) with full-spectrum hemp extract. Free from essential oils, dyes, and preservatives.',
-        rx, trimY + trimH * 0.185, rw, sideBody * 1.28
+        L.rightBody1,
+        rx, trimY + trimH * 0.178, rw, sideBody * 1.24
       );
 
       ctx.fillStyle = COLORS.muted;
       ctx.font = `500 ${Math.round(sideBody * 0.92)}px "Plus Jakarta Sans", sans-serif`;
       drawWrapped(
         ctx,
-        'For external use only. Do not ingest. Avoid eyes. Keep away from children.',
-        rx, uy + trimH * 0.068, rw, sideBody * 1.24
+        L.rightBody2,
+        rx, uy + trimH * 0.062, rw, sideBody * 1.20
       );
 
       // Writable white LOT / EXP box inside green zone
@@ -1313,28 +1435,25 @@
         ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.085, logoW, logoH);
       }
 
+      const L = LABELS_I18N[currentLang].prFront;
+
       // Left-aligned Product Title (matching CBD FLOWER / PREMIUM HEMP on 111.png!)
       ctx.textAlign = 'left';
       const titleSize = Math.round(Math.min(trimW * 0.072, trimH * 0.052));
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
-      ctx.fillText('CBD PRE-ROLLS', fx, trimY + trimH * 0.452);
+      ctx.fillText(L.title, fx, trimY + trimH * 0.452);
 
       const subSize = Math.round(Math.min(trimW * 0.043, trimH * 0.032));
       ctx.fillStyle = COLORS.gold;
       ctx.font = `500 ${subSize}px "Montserrat", sans-serif`;
-      ctx.fillText('WHITE HEAVEN · 3 PCS', fx, trimY + trimH * 0.506);
+      ctx.fillText(L.sub, fx, trimY + trimH * 0.506);
 
       // Lower Green Band — 4 Minimalist Gold Line-Art Icons + White Uppercase Labels (exact match to 111.png!)
       const greenH = trimH - (splitY - trimY);
-      const features = [
-        ['leaf',  '100% ORGANIC'],
-        ['sun',   'SUN GROWN'],
-        ['flask', 'LAB TESTED'],
-        ['drop',  '6–9% CBD · NO TOBACCO']
-      ];
+      const features = L.features;
       const iconSize = Math.min(trimW * 0.068, greenH * 0.115);
-      const featFont = Math.round(Math.min(trimW * 0.034, greenH * 0.062));
+      const featFont = Math.round(Math.min(trimW * (currentLang === 'sl' ? 0.031 : 0.034), greenH * 0.060));
       let fy = splitY + greenH * 0.165;
       const rowStep = greenH * 0.155;
 
@@ -1348,8 +1467,8 @@
 
       // Bottom Left Gold Net Weight (matching "NET WT. 3g" on 111.png!)
       ctx.fillStyle = COLORS.gold;
-      ctx.font = `600 ${Math.round(Math.min(trimW * 0.039, greenH * 0.070))}px "Montserrat", sans-serif`;
-      ctx.fillText('NET WT. 2.1g  (3 × 0.7g)', fx, trimY + trimH * 0.925);
+      ctx.font = `600 ${Math.round(Math.min(trimW * 0.038, greenH * 0.068))}px "Montserrat", sans-serif`;
+      ctx.fillText(L.netWt, fx, trimY + trimH * 0.925);
 
       if (showBleed) drawCropMarks(ctx, trimX, trimY, trimW, trimH);
 
@@ -1475,25 +1594,27 @@
       const bodyFont = Math.round(Math.min(bodyH * 0.070, maxTW * 0.034));
       const warnFont = Math.round(Math.min(bodyH * 0.063, maxTW * 0.031));
 
+      const L = LABELS_I18N[currentLang].prBack;
+
       ctx.textAlign = 'left';
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${headFont}px "Montserrat", sans-serif`;
-      ctx.fillText('HERBAGALLUS CBD PRE-ROLLS · 3 PCS (2.1 g)', tx, trimY + bodyH * 0.185);
+      ctx.fillText(L.title, tx, trimY + bodyH * 0.185);
 
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${bodyFont}px "Plus Jakarta Sans", sans-serif`;
       const cy = drawWrapped(
         ctx,
-        'Ingredients: 100% EU-certified industrial hemp flower (Cannabis sativa L., White Heaven). Natural CBD 6–9%, THC\u00A0<\u00A00.3%. Tobacco & nicotine free.',
-        tx, trimY + bodyH * 0.315, maxTW, bodyFont * 1.32
+        L.ing,
+        tx, trimY + bodyH * 0.315, maxTW, bodyFont * 1.30
       );
 
       ctx.fillStyle = COLORS.muted;
       ctx.font = `500 ${warnFont}px "Plus Jakarta Sans", sans-serif`;
       drawWrapped(
         ctx,
-        'Aromatic & collector product. Not intended for smoking, inhalation, or ingestion. Store cool & dry. Keep away from children.',
-        tx, cy + bodyH * 0.105, maxTW, warnFont * 1.28
+        L.warn,
+        tx, cy + bodyH * 0.10, maxTW, warnFont * 1.25
       );
 
       // 18+ badge + LOT/EXP writable strip
@@ -1539,13 +1660,13 @@
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${Math.round(Math.min(bodyH * 0.056, qrSize * 0.135))}px "Montserrat", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('SCAN FOR LAB', qrX + qrSize / 2, qrY + qrSize + qPad + mm(1.8));
+      ctx.fillText(L.qrLabel, qrX + qrSize / 2, qrY + qrSize + qPad + mm(1.8));
 
       // Footer bar
       ctx.fillStyle = COLORS.cream;
       ctx.font = `500 ${Math.round(Math.min(footH * 0.34, trimW * 0.019))}px "Montserrat", sans-serif`;
       ctx.fillText(
-        'Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej, Slovenia  ·  herbagallus.com',
+        L.footer,
         trimX + trimW / 2,
         footY + footH * 0.64
       );
@@ -1748,19 +1869,23 @@
     }
 
     function downloadAllPng() {
+      const prF = getSize('prFront');
+      const prB = getSize('prBack');
       const list = [
-        ['cv-pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-300dpi.png'],
-        ['cv-pr-front', 'herbagallus-label-prerolls-front-80x90mm-300dpi.png'],
-        ['cv-pr-back', 'herbagallus-label-prerolls-back-80x25mm-300dpi.png']
+        ['cv-pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-300dpi.png`],
+        ['cv-pr-front', `herbagallus-label-prerolls-front-${prF.w}x${prF.h}mm-${currentLang}-300dpi.png`],
+        ['cv-pr-back', `herbagallus-label-prerolls-back-${prB.w}x${prB.h}mm-${currentLang}-300dpi.png`]
       ];
       list.forEach(([id, name], i) => setTimeout(() => downloadLabel(id, name), i * 350));
     }
 
     function downloadAllSvg() {
+      const prF = getSize('prFront');
+      const prB = getSize('prBack');
       const list = [
-        ['pet', 'herbagallus-label-cbd-for-pets-salmon-5pct-vector.svg'],
-        ['prFront', 'herbagallus-label-prerolls-front-80x90mm-vector.svg'],
-        ['prBack', 'herbagallus-label-prerolls-back-80x25mm-vector.svg']
+        ['pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-vector.svg`],
+        ['prFront', `herbagallus-label-prerolls-front-${prF.w}x${prF.h}mm-${currentLang}-vector.svg`],
+        ['prBack', `herbagallus-label-prerolls-back-${prB.w}x${prB.h}mm-${currentLang}-vector.svg`]
       ];
       list.forEach(([kind, name], i) => setTimeout(() => downloadSvg(kind, name), i * 350));
     }
