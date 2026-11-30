@@ -562,15 +562,16 @@
         </div>
         <div class="controls">
           <select id="anisePreset" class="size-select" onchange="applyPreset('anise')">
-            <option value="40x40" selected>40 × 40 mm (Square · Default)</option>
-            <option value="45x45">45 × 45 mm (Large Square)</option>
+            <option value="32x32" selected>32 × 32 mm (Square · Default)</option>
             <option value="35x35">35 × 35 mm (Compact Square)</option>
+            <option value="40x40">40 × 40 mm (Medium Square)</option>
+            <option value="45x45">45 × 45 mm (Large Square)</option>
             <option value="50x50">50 × 50 mm (Box Back Square)</option>
             <option value="32x65">32 × 65 mm (Box Side Tall Strip)</option>
           </select>
           <span class="mm-group">
-            W <input type="number" id="aniseW" value="40" min="25" max="100" onchange="renderAll()" />
-            × H <input type="number" id="aniseH" value="40" min="25" max="120" onchange="renderAll()" /> mm
+            W <input type="number" id="aniseW" value="32" min="25" max="100" onchange="renderAll()" />
+            × H <input type="number" id="aniseH" value="32" min="25" max="120" onchange="renderAll()" /> mm
           </span>
           <span class="mm-group">
             Serija <input type="text" id="aniseBatch" value="1220261" style="width:74px;" oninput="renderAll()" />
@@ -778,7 +779,7 @@
     }
 
     function getSize(key) {
-      const w = Math.max(30, Math.min(200, Number(document.getElementById(key + 'W').value) || 70));
+      const w = Math.max(24, Math.min(200, Number(document.getElementById(key + 'W').value) || 70));
       const h = Math.max(18, Math.min(220, Number(document.getElementById(key + 'H').value) || 30));
       return { w, h };
     }
@@ -1919,7 +1920,7 @@
       ctx.fillRect(bx, splitY - ruleH / 2, bw, ruleH);
 
       // Ultra-subtle inset gold frame on cream upper zone (echoes refined apothecary finish without clunky border)
-      const inset = Math.max(mm(1.5), Math.min(trimW, trimH) * 0.038);
+      const inset = Math.max(mm(1.2), Math.min(trimW, trimH) * 0.036);
       ctx.strokeStyle = 'rgba(198, 163, 85, 0.34)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -1930,7 +1931,7 @@
       ctx.stroke();
 
       const cx = trimX + trimW / 2;
-      const padX = Math.max(mm(3.0), trimW * 0.075);
+      const padX = Math.max(mm(2.3), trimW * 0.074);
       const contentW = trimW - padX * 2;
       const minDim = Math.min(trimW, trimH);
 
