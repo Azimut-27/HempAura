@@ -557,7 +557,7 @@
         <div>
           <h2 class="card-title">4. CBD olje 5 % z eteričnim oljem janeža — Deklaracijska nalepka (Option A)</h2>
           <p class="card-sub">
-            Redesigned in your signature <strong>Two-Tone HerbaGallus Apothecary Style</strong> (aligned 1:1 with your first side box label): warm cream top, official stacked logo, italic serif subtitle, delicate <em>——— • ———</em> side-box dividers, 3-column gold spec bar, and forest-green traceability footer with editable <strong>Serija</strong> &amp; <strong>Uporabno do</strong>.
+            Redesigned in your signature <strong>Two-Tone HerbaGallus Apothecary Style</strong> (aligned 1:1 with your first side box label): logo-free text-focused layout for maximum <strong>32 × 32 mm</strong> legibility — warm cream top, tracked gold <em>HERBA GALLUS</em> eyebrow, italic serif subtitle, delicate <em>——— • ———</em> dividers, 3-column gold spec bar, and forest-green traceability footer with editable <strong>Serija</strong> &amp; <strong>Uporabno do</strong>.
           </p>
         </div>
         <div class="controls">
@@ -1897,6 +1897,20 @@
       ctx.restore();
     }
 
+    function drawTrackedText(ctx, text, cx, y, tracking) {
+      const chars = Array.from(text);
+      const widths = chars.map(ch => ctx.measureText(ch).width);
+      const totalW = widths.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
+      let x = cx - totalW / 2;
+      ctx.save();
+      ctx.textAlign = 'left';
+      chars.forEach((ch, i) => {
+        ctx.fillText(ch, x, y);
+        x += widths[i] + tracking;
+      });
+      ctx.restore();
+    }
+
     function renderAniseLabel(showBleed) {
       const { w, h } = getSize('anise');
       const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setupCanvas('cv-anise', w, h, showBleed);
@@ -1907,8 +1921,8 @@
       const bx = trimX - bleedPx, by = trimY - bleedPx;
       const bw = trimW + bleedPx * 2, bh = trimH + bleedPx * 2;
 
-      // Option A Two-Tone Split: Upper 75% Warm Cream (#FBF7EE) + Lower 25% Forest Green (#143428)
-      const splitY = trimY + trimH * 0.755;
+      // Option A + Option 1 (Text-focused): Upper 74.5% Warm Cream (#FBF7EE) + Lower 25.5% Forest Green (#143428)
+      const splitY = trimY + trimH * 0.745;
       ctx.fillStyle = COLORS.cream;
       ctx.fillRect(bx, by, bw, splitY - by);
       ctx.fillStyle = COLORS.green;
@@ -1919,8 +1933,8 @@
       ctx.fillStyle = COLORS.gold;
       ctx.fillRect(bx, splitY - ruleH / 2, bw, ruleH);
 
-      // Ultra-subtle inset gold frame on cream upper zone (echoes refined apothecary finish without clunky border)
-      const inset = Math.max(mm(1.2), Math.min(trimW, trimH) * 0.036);
+      // Ultra-subtle inset gold frame on cream upper zone
+      const inset = Math.max(mm(1.1), Math.min(trimW, trimH) * 0.034);
       ctx.strokeStyle = 'rgba(198, 163, 85, 0.34)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -1931,54 +1945,47 @@
       ctx.stroke();
 
       const cx = trimX + trimW / 2;
-      const padX = Math.max(mm(2.3), trimW * 0.074);
+      const padX = Math.max(mm(2.2), trimW * 0.072);
       const contentW = trimW - padX * 2;
-      const minDim = Math.min(trimW, trimH);
 
-      // 1. Official stacked HerbaGallus logo centered cleanly at top
-      if (markImg) {
-        const aspect = markImg.width / markImg.height;
-        let logoH = trimH * 0.165;
-        let logoW = logoH * aspect;
-        if (logoW > contentW * 0.62) {
-          logoW = contentW * 0.62;
-          logoH = logoW / aspect;
-        }
-        ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.042, logoW, logoH);
-      }
+      // 1. Tracked champagne-gold eyebrow "HERBA GALLUS" (replaces logo for crisp 32×32 mm text focus)
+      const eyebrowSize = Math.round(Math.min(trimH * 0.031, contentW * 0.048));
+      ctx.fillStyle = COLORS.goldDark;
+      ctx.font = `700 ${eyebrowSize}px "Montserrat", sans-serif`;
+      drawTrackedText(ctx, 'HERBA GALLUS', cx, trimY + trimH * 0.105, eyebrowSize * 0.34);
 
-      // 2. Title + Italic Serif Subtitle (aligned with Boxside design.png typography)
+      // 2. Bold Title + Italic Serif Subtitle (aligned with Boxside design.png typography)
       ctx.textAlign = 'center';
-      const titleSize = Math.round(Math.min(trimH * 0.064, contentW * 0.115));
+      const titleSize = Math.round(Math.min(trimH * 0.076, contentW * 0.132));
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
-      ctx.fillText(L.title, cx, trimY + trimH * 0.278);
+      ctx.fillText(L.title, cx, trimY + trimH * 0.194);
 
-      const subSize = Math.round(Math.min(trimH * 0.046, contentW * 0.084));
+      const subSize = Math.round(Math.min(trimH * 0.056, contentW * 0.098));
       ctx.fillStyle = COLORS.goldDark;
       ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText(L.sub, cx, trimY + trimH * 0.330);
+      ctx.fillText(L.sub, cx, trimY + trimH * 0.256);
 
       // 3. Signature "——— • ———" ornamental divider from Sideview.png
-      drawSideBoxOrnament(ctx, cx, trimY + trimH * 0.365, contentW * 0.24, COLORS.gold);
+      drawSideBoxOrnament(ctx, cx, trimY + trimH * 0.296, contentW * 0.26, COLORS.gold);
 
-      // 4. Ingredients block (centered apothecary typography)
-      const ingSize = Math.round(Math.min(trimH * 0.029, contentW * 0.046));
+      // 4. Larger, highly legible Ingredients block (centered apothecary typography)
+      const ingSize = Math.round(Math.min(trimH * 0.036, contentW * 0.050));
       ctx.fillStyle = COLORS.ink;
       ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
-      drawWrapped(
+      const ingEndY = drawWrapped(
         ctx,
         L.ingLabel + L.ingBody,
         cx,
-        trimY + trimH * 0.415,
+        trimY + trimH * 0.348,
         contentW,
-        ingSize * 1.32,
+        ingSize * 1.30,
         'center'
       );
 
       // 5. Crisp 3-Column Gold-Ruled Spec Bar (5 % CBD | THC < 0,2 % | 10 ml)
-      const barTop = trimY + trimH * 0.545;
-      const barH = trimH * 0.092;
+      const barTop = Math.max(trimY + trimH * 0.515, ingEndY + trimH * 0.030);
+      const barH = trimH * 0.102;
       const barBot = barTop + barH;
 
       ctx.strokeStyle = 'rgba(198, 163, 85, 0.58)';
@@ -2001,8 +2008,8 @@
         [L.spec2Top, L.spec2Sub],
         [L.spec3Top, L.spec3Sub]
       ];
-      const specTopFont = Math.round(Math.min(barH * 0.36, colW * 0.155));
-      const specSubFont = Math.round(Math.min(barH * 0.25, colW * 0.115));
+      const specTopFont = Math.round(Math.min(barH * 0.37, colW * 0.165));
+      const specSubFont = Math.round(Math.min(barH * 0.26, colW * 0.122));
       specs.forEach(([topTxt, subTxt], i) => {
         const scx = trimX + padX + colW * (i + 0.5);
         ctx.textAlign = 'center';
@@ -2014,24 +2021,25 @@
         ctx.fillText(subTxt, scx, barTop + barH * 0.80);
       });
 
-      // 6. Storage notice neatly centered above forest-green split
-      const storSize = Math.round(Math.min(trimH * 0.0265, contentW * 0.043));
+      // 6. Storage notice vertically centered between spec bar and forest-green split
+      const storSize = Math.round(Math.min(trimH * 0.031, contentW * 0.045));
+      const storLineH = storSize * 1.28;
       ctx.fillStyle = COLORS.muted;
       ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
-      drawWrapped(
-        ctx,
-        L.storage,
-        cx,
-        barBot + trimH * 0.042,
-        contentW * 0.96,
-        storSize * 1.32,
-        'center'
-      );
+      const storLines = wrapLines(ctx, L.storage, contentW * 0.98);
+      const storBlockH = storLines.length * storLineH;
+      const storZoneTop = barBot;
+      const storZoneH = splitY - storZoneTop;
+      const storStartY = storZoneTop + (storZoneH - storBlockH) / 2 + storSize * 0.86;
+      ctx.textAlign = 'center';
+      storLines.forEach((line, idx) => {
+        ctx.fillText(line, cx, storStartY + idx * storLineH);
+      });
 
       // 7. Lower Forest Green Band (#143428): Batch + Expiry in champagne gold, Producer in warm cream
       const greenH = (trimY + trimH) - splitY;
       const batchLine = `${L.batchLabel.toUpperCase()}: ${batchVal}   ·   ${L.expLabel.toUpperCase()}: ${expVal}`;
-      let batchFont = Math.round(Math.min(greenH * 0.155, contentW * 0.043));
+      let batchFont = Math.round(Math.min(greenH * 0.165, contentW * 0.046));
       ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
       while (ctx.measureText(batchLine).width > contentW && batchFont > 9) {
         batchFont -= 0.5;
@@ -2045,7 +2053,7 @@
       drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.50, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
 
       // Producer address in warm cream + herbagallus.com on clean dedicated line (no orphan bullet)
-      let prodFont = Math.round(Math.min(greenH * 0.125, contentW * 0.036));
+      let prodFont = Math.round(Math.min(greenH * 0.132, contentW * 0.038));
       ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
       while (ctx.measureText(L.producer).width > contentW && prodFont > 8.5) {
         prodFont -= 0.5;
