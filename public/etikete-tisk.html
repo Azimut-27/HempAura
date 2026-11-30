@@ -333,6 +333,127 @@
     }
     .spec-line strong { color: #ebd08c; }
 
+    /* Label #4 — 5-Style Side-by-Side Comparison Gallery */
+    .style-gallery-wrap {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(198, 163, 85, 0.22);
+    }
+    .style-gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .style-gallery-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--hg-cream);
+    }
+    .style-gallery-hint {
+      font-size: 12px;
+      color: #9cb2a6;
+    }
+    .style-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+    .style-tile {
+      background: #09130e;
+      border: 1.5px solid rgba(198, 163, 85, 0.20);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .style-tile:hover {
+      border-color: rgba(198, 163, 85, 0.62);
+      transform: translateY(-2px);
+    }
+    .style-tile.active {
+      border-color: #dec079;
+      background: #0d1c15;
+      box-shadow: 0 0 0 1px rgba(222, 192, 121, 0.35), 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+    .style-tile-top {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 30px;
+    }
+    .style-tile-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--hg-cream);
+      line-height: 1.25;
+    }
+    .style-tile-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(198, 163, 85, 0.18);
+      color: #ebd08c;
+      border: 1px solid rgba(198, 163, 85, 0.35);
+      white-space: nowrap;
+    }
+    .style-tile-badge.new {
+      background: linear-gradient(135deg, #dec079, #C6A355);
+      color: #0e1e16;
+      border: none;
+    }
+    .style-tile canvas {
+      width: 100%;
+      max-width: 196px;
+      height: auto;
+      border-radius: 3px;
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+    .style-tile-desc {
+      font-size: 11px;
+      color: #8fa699;
+      text-align: center;
+      line-height: 1.35;
+      min-height: 30px;
+    }
+    .style-tile-actions {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+    .mini-btn {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 163, 85, 0.32);
+      background: #12231b;
+      color: #ebd08c;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-btn:hover { background: #1a3327; }
+    .mini-btn.primary {
+      background: linear-gradient(135deg, #dec079, #C6A355);
+      color: #0e1e16;
+      border: none;
+    }
+
     /* Print sheet (hidden on screen, shown on Ctrl+P) */
     #print-sheet { display: none; }
 
@@ -551,16 +672,23 @@
       <div class="spec-line" id="spec-pr-back"></div>
     </section>
 
-    <!-- LABEL 4: CBD OIL 5% WITH ANISE ESSENTIAL OIL — BACK / SIDE DECLARATION (OPTION A) -->
+    <!-- LABEL 4: CBD OIL 5% WITH ANISE ESSENTIAL OIL — BACK / SIDE DECLARATION (5 STYLES) -->
     <section class="card">
       <div class="card-top">
         <div>
-          <h2 class="card-title">4. CBD olje 5 % z eteričnim oljem janeža — Deklaracijska nalepka (Option A)</h2>
+          <h2 class="card-title">4. CBD olje 5 % z eteričnim oljem janeža — Deklaracijska nalepka (5 slogov)</h2>
           <p class="card-sub">
-            Redesigned in your signature <strong>Two-Tone HerbaGallus Apothecary Style</strong> (aligned 1:1 with your first side box label): logo-free text-focused layout for maximum <strong>32 × 32 mm</strong> legibility — warm cream top, tracked gold <em>HERBA GALLUS</em> eyebrow, italic serif subtitle, delicate <em>——— • ———</em> dividers, 3-column gold spec bar, and forest-green traceability footer with editable <strong>Serija</strong> &amp; <strong>Uporabno do</strong>.
+            Compare all <strong>5 HerbaGallus designs</strong> matched 1:1 to your official drops palette (Forest Green <code>#143428</code>, Gold <code>#C6A355</code>, Warm Cream <code>#FBF7EE</code>) — including your 2 two-tone favorites plus <strong>3 brand-new unique layouts</strong>. Click any tile below to preview it on the carton or download PNG/SVG directly.
           </p>
         </div>
         <div class="controls">
+          <select id="aniseStyleSelect" class="size-select" onchange="setAniseStyle(this.value)">
+            <option value="opt1" selected>1. Text-Focused Two-Tone (No Logo)</option>
+            <option value="opt2">2. Signature Crest Two-Tone (With Logo)</option>
+            <option value="opt3">3. Midnight Forest Gold (NEW · Inverted)</option>
+            <option value="opt4">4. Botanical Stalk &amp; Header (NEW · Gold Hemp)</option>
+            <option value="opt5">5. Heritage Serif &amp; Ribbon (NEW · Framed)</option>
+          </select>
           <select id="anisePreset" class="size-select" onchange="applyPreset('anise')">
             <option value="32x32" selected>32 × 32 mm (Square · Default)</option>
             <option value="35x35">35 × 35 mm (Compact Square)</option>
@@ -577,13 +705,13 @@
             Serija <input type="text" id="aniseBatch" value="1220261" style="width:74px;" oninput="renderAll()" />
             · Rok <input type="text" id="aniseExp" value="01.07.2028" style="width:82px;" oninput="renderAll()" />
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-anise', `herbagallus-label-cbd-5pct-janez-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('anise', `herbagallus-label-cbd-5pct-janez-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
         <div class="preview-stage">
-          <span class="stage-tag">Flat Die-Cut Print Proof · 300 DPI</span>
+          <span class="stage-tag" id="anise-active-tag">Flat Die-Cut Print Proof · 300 DPI · Style 1</span>
           <canvas id="cv-anise" style="max-height:480px;"></canvas>
         </div>
         <div class="mockup-stage" data-mockup>
@@ -592,6 +720,80 @@
         </div>
       </div>
       <div class="spec-line" id="spec-anise"></div>
+
+      <!-- Compare all 5 styles side-by-side -->
+      <div class="style-gallery-wrap">
+        <div class="style-gallery-head">
+          <div class="style-gallery-title">Compare All 5 Designs Side-by-Side (300 DPI Live Proofs)</div>
+          <div class="style-gallery-hint">Click any card to preview it large &amp; on the HerbaGallus box, or download directly.</div>
+        </div>
+        <div class="style-gallery" id="anise-gallery">
+          <div class="style-tile active" data-style="opt1" onclick="setAniseStyle('opt1')">
+            <div class="style-tile-top">
+              <span class="style-tile-name">1. Text-Focused Two-Tone</span>
+              <span class="style-tile-badge">Active</span>
+            </div>
+            <canvas id="cv-anise-opt1"></canvas>
+            <div class="style-tile-desc">Tracked gold eyebrow, max text readability, forest-green footer.</div>
+            <div class="style-tile-actions" onclick="event.stopPropagation()">
+              <button class="mini-btn primary" onclick="downloadLabel('cv-anise-opt1', `herbagallus-cbd-janez-opt1-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}.png`)">⬇️ PNG</button>
+              <button class="mini-btn" onclick="downloadAniseStyleSvg('opt1')">📐 SVG</button>
+            </div>
+          </div>
+
+          <div class="style-tile" data-style="opt2" onclick="setAniseStyle('opt2')">
+            <div class="style-tile-top">
+              <span class="style-tile-name">2. Signature Crest Two-Tone</span>
+              <span class="style-tile-badge">With Logo</span>
+            </div>
+            <canvas id="cv-anise-opt2"></canvas>
+            <div class="style-tile-desc">Official stacked rooster-hemp crest + classic two-tone split.</div>
+            <div class="style-tile-actions" onclick="event.stopPropagation()">
+              <button class="mini-btn primary" onclick="downloadLabel('cv-anise-opt2', `herbagallus-cbd-janez-opt2-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}.png`)">⬇️ PNG</button>
+              <button class="mini-btn" onclick="downloadAniseStyleSvg('opt2')">📐 SVG</button>
+            </div>
+          </div>
+
+          <div class="style-tile" data-style="opt3" onclick="setAniseStyle('opt3')">
+            <div class="style-tile-top">
+              <span class="style-tile-name">3. Midnight Forest Gold</span>
+              <span class="style-tile-badge new">NEW</span>
+            </div>
+            <canvas id="cv-anise-opt3"></canvas>
+            <div class="style-tile-desc">Inverted full #143428 green, double gold frame &amp; cream spec pill.</div>
+            <div class="style-tile-actions" onclick="event.stopPropagation()">
+              <button class="mini-btn primary" onclick="downloadLabel('cv-anise-opt3', `herbagallus-cbd-janez-opt3-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}.png`)">⬇️ PNG</button>
+              <button class="mini-btn" onclick="downloadAniseStyleSvg('opt3')">📐 SVG</button>
+            </div>
+          </div>
+
+          <div class="style-tile" data-style="opt4" onclick="setAniseStyle('opt4')">
+            <div class="style-tile-top">
+              <span class="style-tile-name">4. Botanical Stalk &amp; Header</span>
+              <span class="style-tile-badge new">NEW</span>
+            </div>
+            <canvas id="cv-anise-opt4"></canvas>
+            <div class="style-tile-desc">Green top banner, editorial pharmacy layout &amp; gold hemp stalk.</div>
+            <div class="style-tile-actions" onclick="event.stopPropagation()">
+              <button class="mini-btn primary" onclick="downloadLabel('cv-anise-opt4', `herbagallus-cbd-janez-opt4-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}.png`)">⬇️ PNG</button>
+              <button class="mini-btn" onclick="downloadAniseStyleSvg('opt4')">📐 SVG</button>
+            </div>
+          </div>
+
+          <div class="style-tile" data-style="opt5" onclick="setAniseStyle('opt5')">
+            <div class="style-tile-top">
+              <span class="style-tile-name">5. Heritage Serif &amp; Ribbon</span>
+              <span class="style-tile-badge new">NEW</span>
+            </div>
+            <canvas id="cv-anise-opt5"></canvas>
+            <div class="style-tile-desc">Double border, serif wordmark, green spec ribbon &amp; LOT box.</div>
+            <div class="style-tile-actions" onclick="event.stopPropagation()">
+              <button class="mini-btn primary" onclick="downloadLabel('cv-anise-opt5', `herbagallus-cbd-janez-opt5-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}.png`)">⬇️ PNG</button>
+              <button class="mini-btn" onclick="downloadAniseStyleSvg('opt5')">📐 SVG</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
   </div>
@@ -1911,171 +2113,693 @@
       ctx.restore();
     }
 
-    function renderAniseLabel(showBleed) {
+    let aniseStyle = 'opt1';
+    const ANISE_STYLE_META = {
+      opt1: { label: '1. Text-Focused Two-Tone', desc: 'Logo-free Pantone two-tone split' },
+      opt2: { label: '2. Signature Crest Two-Tone', desc: 'Official stacked crest + two-tone split' },
+      opt3: { label: '3. Midnight Forest Gold', desc: 'Inverted Pantone 5535 C green & gold foil' },
+      opt4: { label: '4. Botanical Stalk & Header', desc: 'Forest header + gold hemp stalk editorial' },
+      opt5: { label: '5. Heritage Serif & Ribbon', desc: 'Double border + center green spec ribbon' }
+    };
+
+    function setAniseStyle(styleKey) {
+      aniseStyle = ANISE_STYLE_META[styleKey] ? styleKey : 'opt1';
+      const sel = document.getElementById('aniseStyleSelect');
+      if (sel) sel.value = aniseStyle;
+      document.querySelectorAll('#anise-gallery .style-tile').forEach(tile => {
+        const isActive = tile.dataset.style === aniseStyle;
+        tile.classList.toggle('active', isActive);
+        const badge = tile.querySelector('.style-tile-badge');
+        if (badge && !badge.classList.contains('new')) {
+          badge.textContent = isActive ? 'Active' : (tile.dataset.style === 'opt2' ? 'With Logo' : 'Classic');
+        }
+      });
+      renderAniseLabel(document.getElementById('toggleBleed').checked);
+    }
+
+    function fitSingleLineFont(ctx, text, maxW, startSize, minSize, fontPrefix) {
+      let sz = startSize;
+      ctx.font = `${fontPrefix} ${sz}px`;
+      while (ctx.measureText(text).width > maxW && sz > minSize) {
+        sz -= 0.5;
+        ctx.font = `${fontPrefix} ${sz}px`;
+      }
+      return sz;
+    }
+
+    function renderAniseToCanvas(canvasId, styleKey, showBleed) {
       const { w, h } = getSize('anise');
-      const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setupCanvas('cv-anise', w, h, showBleed);
+      const setup = setupCanvas(canvasId, w, h, showBleed);
+      const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setup;
       const L = LABELS_I18N[aniseLang].anise;
       const batchVal = (document.getElementById('aniseBatch')?.value || '1220261').trim();
       const expVal = (document.getElementById('aniseExp')?.value || '01.07.2028').trim();
 
       const bx = trimX - bleedPx, by = trimY - bleedPx;
       const bw = trimW + bleedPx * 2, bh = trimH + bleedPx * 2;
-
-      // Option A + Option 1 (Text-focused): Upper 74.5% Warm Cream (#FBF7EE) + Lower 25.5% Forest Green (#143428)
-      const splitY = trimY + trimH * 0.745;
-      ctx.fillStyle = COLORS.cream;
-      ctx.fillRect(bx, by, bw, splitY - by);
-      ctx.fillStyle = COLORS.green;
-      ctx.fillRect(bx, splitY, bw, by + bh - splitY);
-
-      // Signature Pantone 871 C Gold split rule
-      const ruleH = Math.max(2.2, trimH * 0.0065);
-      ctx.fillStyle = COLORS.gold;
-      ctx.fillRect(bx, splitY - ruleH / 2, bw, ruleH);
-
-      // Ultra-subtle inset gold frame on cream upper zone
-      const inset = Math.max(mm(1.1), Math.min(trimW, trimH) * 0.034);
-      ctx.strokeStyle = 'rgba(198, 163, 85, 0.34)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(trimX + inset, splitY - inset * 0.4);
-      ctx.lineTo(trimX + inset, trimY + inset);
-      ctx.lineTo(trimX + trimW - inset, trimY + inset);
-      ctx.lineTo(trimX + trimW - inset, splitY - inset * 0.4);
-      ctx.stroke();
-
       const cx = trimX + trimW / 2;
-      const padX = Math.max(mm(2.2), trimW * 0.072);
-      const contentW = trimW - padX * 2;
-
-      // 1. Tracked champagne-gold eyebrow "HERBA GALLUS" (replaces logo for crisp 32×32 mm text focus)
-      const eyebrowSize = Math.round(Math.min(trimH * 0.031, contentW * 0.048));
-      ctx.fillStyle = COLORS.goldDark;
-      ctx.font = `700 ${eyebrowSize}px "Montserrat", sans-serif`;
-      drawTrackedText(ctx, 'HERBA GALLUS', cx, trimY + trimH * 0.105, eyebrowSize * 0.34);
-
-      // 2. Bold Title + Italic Serif Subtitle (aligned with Boxside design.png typography)
-      ctx.textAlign = 'center';
-      const titleSize = Math.round(Math.min(trimH * 0.076, contentW * 0.132));
-      ctx.fillStyle = COLORS.green;
-      ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
-      ctx.fillText(L.title, cx, trimY + trimH * 0.194);
-
-      const subSize = Math.round(Math.min(trimH * 0.056, contentW * 0.098));
-      ctx.fillStyle = COLORS.goldDark;
-      ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText(L.sub, cx, trimY + trimH * 0.256);
-
-      // 3. Signature "——— • ———" ornamental divider from Sideview.png
-      drawSideBoxOrnament(ctx, cx, trimY + trimH * 0.296, contentW * 0.26, COLORS.gold);
-
-      // 4. Larger, highly legible Ingredients block (centered apothecary typography)
-      const ingSize = Math.round(Math.min(trimH * 0.036, contentW * 0.050));
-      ctx.fillStyle = COLORS.ink;
-      ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
-      const ingEndY = drawWrapped(
-        ctx,
-        L.ingLabel + L.ingBody,
-        cx,
-        trimY + trimH * 0.348,
-        contentW,
-        ingSize * 1.30,
-        'center'
-      );
-
-      // 5. Crisp 3-Column Gold-Ruled Spec Bar (5 % CBD | THC < 0,2 % | 10 ml)
-      const barTop = Math.max(trimY + trimH * 0.515, ingEndY + trimH * 0.030);
-      const barH = trimH * 0.102;
-      const barBot = barTop + barH;
-
-      ctx.strokeStyle = 'rgba(198, 163, 85, 0.58)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(trimX + padX, barTop);
-      ctx.lineTo(trimX + trimW - padX, barTop);
-      ctx.moveTo(trimX + padX, barBot);
-      ctx.lineTo(trimX + trimW - padX, barBot);
-      // 2 vertical dividers
-      const colW = contentW / 3;
-      ctx.moveTo(trimX + padX + colW, barTop + barH * 0.18);
-      ctx.lineTo(trimX + padX + colW, barBot - barH * 0.18);
-      ctx.moveTo(trimX + padX + colW * 2, barTop + barH * 0.18);
-      ctx.lineTo(trimX + padX + colW * 2, barBot - barH * 0.18);
-      ctx.stroke();
-
-      const specs = [
-        [L.spec1Top, L.spec1Sub],
-        [L.spec2Top, L.spec2Sub],
-        [L.spec3Top, L.spec3Sub]
-      ];
-      const specTopFont = Math.round(Math.min(barH * 0.37, colW * 0.165));
-      const specSubFont = Math.round(Math.min(barH * 0.26, colW * 0.122));
-      specs.forEach(([topTxt, subTxt], i) => {
-        const scx = trimX + padX + colW * (i + 0.5);
-        ctx.textAlign = 'center';
-        ctx.fillStyle = COLORS.green;
-        ctx.font = `700 ${specTopFont}px "Montserrat", sans-serif`;
-        ctx.fillText(topTxt, scx, barTop + barH * 0.46);
-        ctx.fillStyle = COLORS.muted;
-        ctx.font = `500 ${specSubFont}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText(subTxt, scx, barTop + barH * 0.80);
-      });
-
-      // 6. Storage notice vertically centered between spec bar and forest-green split
-      const storSize = Math.round(Math.min(trimH * 0.031, contentW * 0.045));
-      const storLineH = storSize * 1.28;
-      ctx.fillStyle = COLORS.muted;
-      ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
-      const storLines = wrapLines(ctx, L.storage, contentW * 0.98);
-      const storBlockH = storLines.length * storLineH;
-      const storZoneTop = barBot;
-      const storZoneH = splitY - storZoneTop;
-      const storStartY = storZoneTop + (storZoneH - storBlockH) / 2 + storSize * 0.86;
-      ctx.textAlign = 'center';
-      storLines.forEach((line, idx) => {
-        ctx.fillText(line, cx, storStartY + idx * storLineH);
-      });
-
-      // 7. Lower Forest Green Band (#143428): Batch + Expiry in champagne gold, Producer in warm cream
-      const greenH = (trimY + trimH) - splitY;
       const batchLine = `${L.batchLabel.toUpperCase()}: ${batchVal}   ·   ${L.expLabel.toUpperCase()}: ${expVal}`;
-      let batchFont = Math.round(Math.min(greenH * 0.165, contentW * 0.046));
-      ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
-      while (ctx.measureText(batchLine).width > contentW && batchFont > 9) {
-        batchFont -= 0.5;
+
+      // -----------------------------------------------------------------------
+      // STYLE 1: TEXT-FOCUSED TWO-TONE (No Logo · Tracked Gold Eyebrow)
+      // -----------------------------------------------------------------------
+      if (styleKey === 'opt1') {
+        const splitY = trimY + trimH * 0.745;
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillRect(bx, by, bw, splitY - by);
+        ctx.fillStyle = COLORS.green;
+        ctx.fillRect(bx, splitY, bw, by + bh - splitY);
+
+        const ruleH = Math.max(2.2, trimH * 0.0065);
+        ctx.fillStyle = COLORS.gold;
+        ctx.fillRect(bx, splitY - ruleH / 2, bw, ruleH);
+
+        const inset = Math.max(mm(1.1), Math.min(trimW, trimH) * 0.034);
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.34)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(trimX + inset, splitY - inset * 0.4);
+        ctx.lineTo(trimX + inset, trimY + inset);
+        ctx.lineTo(trimX + trimW - inset, trimY + inset);
+        ctx.lineTo(trimX + trimW - inset, splitY - inset * 0.4);
+        ctx.stroke();
+
+        const padX = Math.max(mm(2.2), trimW * 0.072);
+        const contentW = trimW - padX * 2;
+
+        const eyebrowSize = Math.round(Math.min(trimH * 0.031, contentW * 0.048));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `700 ${eyebrowSize}px "Montserrat", sans-serif`;
+        drawTrackedText(ctx, 'HERBA GALLUS', cx, trimY + trimH * 0.105, eyebrowSize * 0.34);
+
+        ctx.textAlign = 'center';
+        const titleSize = Math.round(Math.min(trimH * 0.076, contentW * 0.132));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
+        ctx.fillText(L.title, cx, trimY + trimH * 0.194);
+
+        const subSize = Math.round(Math.min(trimH * 0.056, contentW * 0.098));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(L.sub, cx, trimY + trimH * 0.256);
+
+        drawSideBoxOrnament(ctx, cx, trimY + trimH * 0.296, contentW * 0.26, COLORS.gold);
+
+        const ingSize = Math.round(Math.min(trimH * 0.036, contentW * 0.050));
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, cx, trimY + trimH * 0.348, contentW, ingSize * 1.30, 'center');
+
+        const barTop = Math.max(trimY + trimH * 0.515, ingEndY + trimH * 0.030);
+        const barH = trimH * 0.102;
+        const barBot = barTop + barH;
+
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.58)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(trimX + padX, barTop); ctx.lineTo(trimX + trimW - padX, barTop);
+        ctx.moveTo(trimX + padX, barBot); ctx.lineTo(trimX + trimW - padX, barBot);
+        const colW = contentW / 3;
+        ctx.moveTo(trimX + padX + colW, barTop + barH * 0.18); ctx.lineTo(trimX + padX + colW, barBot - barH * 0.18);
+        ctx.moveTo(trimX + padX + colW * 2, barTop + barH * 0.18); ctx.lineTo(trimX + padX + colW * 2, barBot - barH * 0.18);
+        ctx.stroke();
+
+        const specs = [[L.spec1Top, L.spec1Sub], [L.spec2Top, L.spec2Sub], [L.spec3Top, L.spec3Sub]];
+        const specTopFont = Math.round(Math.min(barH * 0.37, colW * 0.165));
+        const specSubFont = Math.round(Math.min(barH * 0.26, colW * 0.122));
+        specs.forEach(([topTxt, subTxt], i) => {
+          const scx = trimX + padX + colW * (i + 0.5);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = COLORS.green;
+          ctx.font = `700 ${specTopFont}px "Montserrat", sans-serif`;
+          ctx.fillText(topTxt, scx, barTop + barH * 0.46);
+          ctx.fillStyle = COLORS.muted;
+          ctx.font = `500 ${specSubFont}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(subTxt, scx, barTop + barH * 0.80);
+        });
+
+        const storSize = Math.round(Math.min(trimH * 0.031, contentW * 0.045));
+        const storLineH = storSize * 1.28;
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        const storLines = wrapLines(ctx, L.storage, contentW * 0.98);
+        const storStartY = barBot + ((splitY - barBot) - storLines.length * storLineH) / 2 + storSize * 0.86;
+        ctx.textAlign = 'center';
+        storLines.forEach((line, idx) => ctx.fillText(line, cx, storStartY + idx * storLineH));
+
+        const greenH = (trimY + trimH) - splitY;
+        let batchFont = Math.round(Math.min(greenH * 0.165, contentW * 0.046));
         ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
-      }
-      ctx.textAlign = 'center';
-      ctx.fillStyle = COLORS.goldLight;
-      ctx.fillText(batchLine, cx, splitY + greenH * 0.34);
+        while (ctx.measureText(batchLine).width > contentW && batchFont > 8.5) {
+          batchFont -= 0.5;
+          ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.fillText(batchLine, cx, splitY + greenH * 0.34);
+        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.50, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
 
-      // Subtle mini gold dot rule inside green band
-      drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.50, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
-
-      // Producer address in warm cream + herbagallus.com on clean dedicated line (no orphan bullet)
-      let prodFont = Math.round(Math.min(greenH * 0.132, contentW * 0.038));
-      ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-      while (ctx.measureText(L.producer).width > contentW && prodFont > 8.5) {
-        prodFont -= 0.5;
+        let prodFont = Math.round(Math.min(greenH * 0.132, contentW * 0.038));
         ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-      }
-      ctx.fillStyle = COLORS.cream;
-      ctx.fillText(L.producer, cx, splitY + greenH * 0.70);
+        while (ctx.measureText(L.producer).width > contentW && prodFont > 8) {
+          prodFont -= 0.5;
+          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillText(L.producer, cx, splitY + greenH * 0.70);
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `600 ${Math.round(prodFont * 1.04)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, cx, splitY + greenH * 0.87);
+        ctx.textAlign = 'left';
 
-      ctx.fillStyle = COLORS.goldLight;
-      ctx.font = `600 ${Math.round(prodFont * 1.04)}px "Montserrat", sans-serif`;
-      ctx.fillText(L.site, cx, splitY + greenH * 0.87);
-      ctx.textAlign = 'left';
+      // -----------------------------------------------------------------------
+      // STYLE 2: SIGNATURE CREST TWO-TONE (With Official Stacked Logo)
+      // -----------------------------------------------------------------------
+      } else if (styleKey === 'opt2') {
+        const splitY = trimY + trimH * 0.755;
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillRect(bx, by, bw, splitY - by);
+        ctx.fillStyle = COLORS.green;
+        ctx.fillRect(bx, splitY, bw, by + bh - splitY);
+
+        const ruleH = Math.max(2.2, trimH * 0.0065);
+        ctx.fillStyle = COLORS.gold;
+        ctx.fillRect(bx, splitY - ruleH / 2, bw, ruleH);
+
+        const inset = Math.max(mm(1.2), Math.min(trimW, trimH) * 0.036);
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.34)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(trimX + inset, splitY - inset * 0.4);
+        ctx.lineTo(trimX + inset, trimY + inset);
+        ctx.lineTo(trimX + trimW - inset, trimY + inset);
+        ctx.lineTo(trimX + trimW - inset, splitY - inset * 0.4);
+        ctx.stroke();
+
+        const padX = Math.max(mm(2.3), trimW * 0.074);
+        const contentW = trimW - padX * 2;
+
+        if (markImg) {
+          const aspect = markImg.width / markImg.height;
+          let logoH = trimH * 0.165;
+          let logoW = logoH * aspect;
+          if (logoW > contentW * 0.62) { logoW = contentW * 0.62; logoH = logoW / aspect; }
+          ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.042, logoW, logoH);
+        }
+
+        ctx.textAlign = 'center';
+        const titleSize = Math.round(Math.min(trimH * 0.064, contentW * 0.115));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
+        ctx.fillText(L.title, cx, trimY + trimH * 0.278);
+
+        const subSize = Math.round(Math.min(trimH * 0.046, contentW * 0.084));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(L.sub, cx, trimY + trimH * 0.330);
+
+        drawSideBoxOrnament(ctx, cx, trimY + trimH * 0.365, contentW * 0.24, COLORS.gold);
+
+        const ingSize = Math.round(Math.min(trimH * 0.029, contentW * 0.046));
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        drawWrapped(ctx, L.ingLabel + L.ingBody, cx, trimY + trimH * 0.415, contentW, ingSize * 1.32, 'center');
+
+        const barTop = trimY + trimH * 0.545;
+        const barH = trimH * 0.092;
+        const barBot = barTop + barH;
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.58)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(trimX + padX, barTop); ctx.lineTo(trimX + trimW - padX, barTop);
+        ctx.moveTo(trimX + padX, barBot); ctx.lineTo(trimX + trimW - padX, barBot);
+        const colW = contentW / 3;
+        ctx.moveTo(trimX + padX + colW, barTop + barH * 0.18); ctx.lineTo(trimX + padX + colW, barBot - barH * 0.18);
+        ctx.moveTo(trimX + padX + colW * 2, barTop + barH * 0.18); ctx.lineTo(trimX + padX + colW * 2, barBot - barH * 0.18);
+        ctx.stroke();
+
+        const specs = [[L.spec1Top, L.spec1Sub], [L.spec2Top, L.spec2Sub], [L.spec3Top, L.spec3Sub]];
+        const specTopFont = Math.round(Math.min(barH * 0.36, colW * 0.155));
+        const specSubFont = Math.round(Math.min(barH * 0.25, colW * 0.115));
+        specs.forEach(([topTxt, subTxt], i) => {
+          const scx = trimX + padX + colW * (i + 0.5);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = COLORS.green;
+          ctx.font = `700 ${specTopFont}px "Montserrat", sans-serif`;
+          ctx.fillText(topTxt, scx, barTop + barH * 0.46);
+          ctx.fillStyle = COLORS.muted;
+          ctx.font = `500 ${specSubFont}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(subTxt, scx, barTop + barH * 0.80);
+        });
+
+        const storSize = Math.round(Math.min(trimH * 0.0265, contentW * 0.043));
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        drawWrapped(ctx, L.storage, cx, barBot + trimH * 0.042, contentW * 0.96, storSize * 1.32, 'center');
+
+        const greenH = (trimY + trimH) - splitY;
+        let batchFont = Math.round(Math.min(greenH * 0.155, contentW * 0.043));
+        ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        while (ctx.measureText(batchLine).width > contentW && batchFont > 8.5) {
+          batchFont -= 0.5;
+          ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.fillText(batchLine, cx, splitY + greenH * 0.34);
+        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.50, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
+
+        let prodFont = Math.round(Math.min(greenH * 0.125, contentW * 0.036));
+        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        while (ctx.measureText(L.producer).width > contentW && prodFont > 8) {
+          prodFont -= 0.5;
+          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillText(L.producer, cx, splitY + greenH * 0.70);
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `600 ${Math.round(prodFont * 1.04)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, cx, splitY + greenH * 0.87);
+        ctx.textAlign = 'left';
+
+      // -----------------------------------------------------------------------
+      // STYLE 3 (NEW): MIDNIGHT FOREST GOLD (Inverted Full #143428 + Gold Foil)
+      // -----------------------------------------------------------------------
+      } else if (styleKey === 'opt3') {
+        ctx.fillStyle = COLORS.green;
+        ctx.fillRect(bx, by, bw, bh);
+
+        // Luxury double metallic-gold border with subtle corner diamonds
+        const in1 = Math.max(mm(1.1), Math.min(trimW, trimH) * 0.034);
+        const in2 = in1 + Math.max(mm(0.75), Math.min(trimW, trimH) * 0.020);
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.82)';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(trimX + in1, trimY + in1, trimW - in1 * 2, trimH - in1 * 2);
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.30)';
+        ctx.lineWidth = 0.9;
+        ctx.strokeRect(trimX + in2, trimY + in2, trimW - in2 * 2, trimH - in2 * 2);
+
+        // Corner gold accent dots
+        ctx.fillStyle = COLORS.gold;
+        [[trimX + in2, trimY + in2], [trimX + trimW - in2, trimY + in2], [trimX + in2, trimY + trimH - in2], [trimX + trimW - in2, trimY + trimH - in2]].forEach(([dx, dy]) => {
+          ctx.beginPath(); ctx.arc(dx, dy, 2.2, 0, Math.PI * 2); ctx.fill();
+        });
+
+        const padX = Math.max(mm(2.7), trimW * 0.086);
+        const contentW = trimW - padX * 2;
+
+        // Tracked gold eyebrow
+        const eyebrowSize = Math.round(Math.min(trimH * 0.030, contentW * 0.047));
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${eyebrowSize}px "Montserrat", sans-serif`;
+        drawTrackedText(ctx, 'HERBA GALLUS', cx, trimY + trimH * 0.118, eyebrowSize * 0.34);
+
+        // Warm cream title + champagne gold italic subtitle
+        ctx.textAlign = 'center';
+        const titleSize = Math.round(Math.min(trimH * 0.072, contentW * 0.128));
+        ctx.fillStyle = COLORS.cream;
+        ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
+        ctx.fillText(L.title, cx, trimY + trimH * 0.205);
+
+        const subSize = Math.round(Math.min(trimH * 0.054, contentW * 0.095));
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(L.sub, cx, trimY + trimH * 0.264);
+
+        drawSideBoxOrnament(ctx, cx, trimY + trimH * 0.302, contentW * 0.26, COLORS.gold);
+
+        // Cream ingredients block
+        const ingSize = Math.round(Math.min(trimH * 0.0335, contentW * 0.048));
+        ctx.fillStyle = 'rgba(251, 247, 238, 0.94)';
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, cx, trimY + trimH * 0.352, contentW, ingSize * 1.30, 'center');
+
+        // High-contrast Warm Cream Gold-Trimmed Spec Pill (focal anchor on dark green)
+        const pillTop = Math.max(trimY + trimH * 0.515, ingEndY + trimH * 0.028);
+        const pillH = trimH * 0.098;
+        const pillBot = pillTop + pillH;
+        roundRect(ctx, trimX + padX, pillTop, contentW, pillH, 5);
+        ctx.fillStyle = COLORS.cream;
+        ctx.fill();
+        ctx.strokeStyle = COLORS.gold;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        const colW = contentW / 3;
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.55)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(trimX + padX + colW, pillTop + pillH * 0.18); ctx.lineTo(trimX + padX + colW, pillBot - pillH * 0.18);
+        ctx.moveTo(trimX + padX + colW * 2, pillTop + pillH * 0.18); ctx.lineTo(trimX + padX + colW * 2, pillBot - pillH * 0.18);
+        ctx.stroke();
+
+        const specs = [[L.spec1Top, L.spec1Sub], [L.spec2Top, L.spec2Sub], [L.spec3Top, L.spec3Sub]];
+        const specTopFont = Math.round(Math.min(pillH * 0.37, colW * 0.165));
+        const specSubFont = Math.round(Math.min(pillH * 0.25, colW * 0.118));
+        specs.forEach(([topTxt, subTxt], i) => {
+          const scx = trimX + padX + colW * (i + 0.5);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = COLORS.green;
+          ctx.font = `700 ${specTopFont}px "Montserrat", sans-serif`;
+          ctx.fillText(topTxt, scx, pillTop + pillH * 0.46);
+          ctx.fillStyle = COLORS.muted;
+          ctx.font = `500 ${specSubFont}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(subTxt, scx, pillTop + pillH * 0.80);
+        });
+
+        // Storage notice vertically centered between pill and bottom gold rule
+        const footRuleY = trimY + trimH * 0.742;
+        const storSize = Math.round(Math.min(trimH * 0.0295, contentW * 0.043));
+        const storLineH = storSize * 1.28;
+        ctx.fillStyle = 'rgba(251, 247, 238, 0.82)';
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        const storLines = wrapLines(ctx, L.storage, contentW * 0.98);
+        const storStartY = pillBot + ((footRuleY - pillBot) - storLines.length * storLineH) / 2 + storSize * 0.85;
+        ctx.textAlign = 'center';
+        storLines.forEach((line, idx) => ctx.fillText(line, cx, storStartY + idx * storLineH));
+
+        // Bottom gold divider & traceability info inside double frame
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.55)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(trimX + padX, footRuleY);
+        ctx.lineTo(trimX + trimW - padX, footRuleY);
+        ctx.stroke();
+
+        const footZoneH = (trimY + trimH - in2) - footRuleY;
+        let batchFont = Math.round(Math.min(footZoneH * 0.19, contentW * 0.044));
+        ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        while (ctx.measureText(batchLine).width > contentW && batchFont > 8.5) {
+          batchFont -= 0.5;
+          ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.fillText(batchLine, cx, footRuleY + footZoneH * 0.30);
+
+        let prodFont = Math.round(Math.min(footZoneH * 0.155, contentW * 0.036));
+        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        while (ctx.measureText(L.producer).width > contentW && prodFont > 7.8) {
+          prodFont -= 0.5;
+          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillText(L.producer, cx, footRuleY + footZoneH * 0.61);
+
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `600 ${Math.round(prodFont * 1.06)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, cx, footRuleY + footZoneH * 0.85);
+        ctx.textAlign = 'left';
+
+      // -----------------------------------------------------------------------
+      // STYLE 4 (NEW): BOTANICAL STALK & GREEN HEADER (Left-Aligned Editorial + Gold Hemp Stalk)
+      // -----------------------------------------------------------------------
+      } else if (styleKey === 'opt4') {
+        const headerH = trimH * 0.245;
+        const headerBot = trimY + headerH;
+
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.fillStyle = COLORS.green;
+        ctx.fillRect(bx, by, bw, headerBot - by);
+
+        // Gold hairline below green header
+        const ruleH = Math.max(2.2, trimH * 0.0065);
+        ctx.fillStyle = COLORS.gold;
+        ctx.fillRect(bx, headerBot - ruleH / 2, bw, ruleH);
+
+        const padL = Math.max(mm(2.4), trimW * 0.075);
+        const contentW = trimW - padL * 2;
+
+        // Top Green Banner Header
+        const eyebrowSize = Math.round(Math.min(headerH * 0.125, contentW * 0.044));
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${eyebrowSize}px "Montserrat", sans-serif`;
+        drawTrackedText(ctx, 'HERBA GALLUS', cx, trimY + headerH * 0.28, eyebrowSize * 0.34);
+
+        ctx.textAlign = 'center';
+        const titleSize = Math.round(Math.min(headerH * 0.30, contentW * 0.128));
+        ctx.fillStyle = COLORS.cream;
+        ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
+        ctx.fillText(L.title, cx, trimY + headerH * 0.62);
+
+        const subSize = Math.round(Math.min(headerH * 0.215, contentW * 0.092));
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(L.sub, cx, trimY + headerH * 0.87);
+
+        // Right-edge official metallic-gold botanical hemp stalk (sibling to front drops label)
+        const footRuleY = trimY + trimH * 0.778;
+        if (hempImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(trimX, headerBot + ruleH / 2, trimW + bleedPx, footRuleY - headerBot - ruleH / 2);
+          ctx.clip();
+          const stalkH = (footRuleY - headerBot) * 0.96;
+          const stalkW = stalkH * (hempImg.width / hempImg.height);
+          ctx.globalAlpha = 0.88;
+          ctx.drawImage(hempImg, trimX + trimW - stalkW * 0.78, headerBot + (footRuleY - headerBot) * 0.04, stalkW, stalkH);
+          ctx.restore();
+        }
+
+        // Left-aligned Swiss-apothecary declaration column (clear of hemp stalk on right)
+        const leftX = trimX + padL;
+        const leftW = trimW * 0.695;
+        ctx.textAlign = 'left';
+
+        // Compact forest-green & gold spec badges at top of cream area
+        const badgeY = headerBot + trimH * 0.044;
+        const badgeH = trimH * 0.064;
+        const badgeFont = Math.round(Math.min(badgeH * 0.56, leftW * 0.056));
+        ctx.font = `700 ${badgeFont}px "Montserrat", sans-serif`;
+        const b1Txt = `${L.spec1Top} · ${L.spec3Top}`;
+        const b1W = ctx.measureText(b1Txt).width + badgeH * 0.72;
+        roundRect(ctx, leftX, badgeY, b1W, badgeH, 4);
+        ctx.fillStyle = COLORS.green;
+        ctx.fill();
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillText(b1Txt, leftX + badgeH * 0.36, badgeY + badgeH * 0.69);
+
+        const b2Txt = L.spec2Top;
+        const b2X = leftX + b1W + mm(1.1);
+        const b2W = ctx.measureText(b2Txt).width + badgeH * 0.62;
+        if (b2X + b2W <= leftX + leftW + mm(2.0)) {
+          roundRect(ctx, b2X, badgeY, b2W, badgeH, 4);
+          ctx.fillStyle = 'rgba(198, 163, 85, 0.18)';
+          ctx.fill();
+          ctx.strokeStyle = COLORS.gold;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.fillStyle = COLORS.green;
+          ctx.fillText(b2Txt, b2X + badgeH * 0.31, badgeY + badgeH * 0.69);
+        }
+
+        // Sub-spec line (500 mg / 10 ml)
+        const subSpecSize = Math.round(Math.min(trimH * 0.027, leftW * 0.044));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `700 ${subSpecSize}px "Montserrat", sans-serif`;
+        ctx.fillText(`${L.spec1Sub}  ·  ${L.spec3Sub}: ${L.spec3Top}`, leftX, badgeY + badgeH + trimH * 0.040);
+
+        // Ingredients left-aligned
+        const ingSize = Math.round(Math.min(trimH * 0.032, leftW * 0.049));
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        const ingStartY = badgeY + badgeH + trimH * 0.088;
+        const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, leftX, ingStartY, leftW, ingSize * 1.30, 'left');
+
+        // Subtle short gold rule separating Sestava and Shranjevati, then Storage centered in remaining space
+        const midRuleY = ingEndY + trimH * 0.030;
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.55)';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(leftX, midRuleY);
+        ctx.lineTo(leftX + leftW * 0.42, midRuleY);
+        ctx.stroke();
+
+        const storSize = Math.round(Math.min(trimH * 0.0285, leftW * 0.045));
+        const storLineH = storSize * 1.28;
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        const storLines = wrapLines(ctx, L.storage, leftW);
+        const storStartY = midRuleY + ((footRuleY - midRuleY) - storLines.length * storLineH) / 2 + storSize * 0.85;
+        ctx.textAlign = 'left';
+        storLines.forEach((line, idx) => ctx.fillText(line, leftX, storStartY + idx * storLineH));
+
+        // Full-width gold rule & clean cream traceability footer
+        ctx.strokeStyle = COLORS.gold;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(leftX, footRuleY);
+        ctx.lineTo(trimX + trimW - padL, footRuleY);
+        ctx.stroke();
+
+        const footH = (trimY + trimH) - footRuleY;
+        ctx.textAlign = 'center';
+        let batchFont = Math.round(Math.min(footH * 0.175, contentW * 0.044));
+        ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        while (ctx.measureText(batchLine).width > contentW && batchFont > 8.5) {
+          batchFont -= 0.5;
+          ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.green;
+        ctx.fillText(batchLine, cx, footRuleY + footH * 0.30);
+
+        let prodFont = Math.round(Math.min(footH * 0.14, contentW * 0.035));
+        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        while (ctx.measureText(L.producer).width > contentW && prodFont > 7.8) {
+          prodFont -= 0.5;
+          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.muted;
+        ctx.fillText(L.producer, cx, footRuleY + footH * 0.58);
+
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `700 ${Math.round(prodFont * 1.05)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, cx, footRuleY + footH * 0.82);
+        ctx.textAlign = 'left';
+
+      // -----------------------------------------------------------------------
+      // STYLE 5 (NEW): HERITAGE SERIF & CENTER RIBBON (Double Border + Serif + Ribbon + LOT Box)
+      // -----------------------------------------------------------------------
+      } else if (styleKey === 'opt5') {
+        ctx.fillStyle = COLORS.cream;
+        ctx.fillRect(bx, by, bw, bh);
+
+        // Double heritage frame: outer forest green + inner metallic gold
+        const in1 = Math.max(mm(1.0), Math.min(trimW, trimH) * 0.030);
+        const in2 = in1 + Math.max(mm(0.75), Math.min(trimW, trimH) * 0.020);
+        ctx.strokeStyle = 'rgba(20, 52, 40, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(trimX + in1, trimY + in1, trimW - in1 * 2, trimH - in1 * 2);
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.78)';
+        ctx.lineWidth = 1.0;
+        ctx.strokeRect(trimX + in2, trimY + in2, trimW - in2 * 2, trimH - in2 * 2);
+
+        const padX = Math.max(mm(2.7), trimW * 0.086);
+        const contentW = trimW - padX * 2;
+
+        // Classic green serif wordmark (honors original PDF heritage typography)
+        ctx.textAlign = 'center';
+        const brandSize = Math.round(Math.min(trimH * 0.068, contentW * 0.132));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${brandSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText('HerbaGallus', cx, trimY + trimH * 0.140);
+
+        const titleSize = Math.round(Math.min(trimH * 0.062, contentW * 0.115));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
+        ctx.fillText(L.title, cx, trimY + trimH * 0.214);
+
+        const subSize = Math.round(Math.min(trimH * 0.048, contentW * 0.088));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(L.sub, cx, trimY + trimH * 0.270);
+
+        // Signature Center Forest-Green Ribbon spanning inner frame width
+        const ribY = trimY + trimH * 0.305;
+        const ribH = trimH * 0.086;
+        const ribX = trimX + in2;
+        const ribW = trimW - in2 * 2;
+        ctx.fillStyle = COLORS.green;
+        ctx.fillRect(ribX, ribY, ribW, ribH);
+        ctx.fillStyle = COLORS.gold;
+        ctx.fillRect(ribX, ribY - 1, ribW, 1.8);
+        ctx.fillRect(ribX, ribY + ribH - 0.8, ribW, 1.8);
+
+        const ribText = `${L.spec1Top} (${L.spec1Sub.split('/')[0].trim()})  •  ${L.spec2Top}  •  ${L.spec3Top}`;
+        let ribFont = Math.round(Math.min(ribH * 0.44, (ribW - mm(2)) * 0.044));
+        ctx.font = `700 ${ribFont}px "Montserrat", sans-serif`;
+        while (ctx.measureText(ribText).width > ribW - mm(2.6) && ribFont > 8.5) {
+          ribFont -= 0.5;
+          ctx.font = `700 ${ribFont}px "Montserrat", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.fillText(ribText, cx, ribY + ribH * 0.66);
+
+        // Centered Sestava block
+        const ingSize = Math.round(Math.min(trimH * 0.033, contentW * 0.047));
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, cx, ribY + ribH + trimH * 0.048, contentW, ingSize * 1.28, 'center');
+
+        // Delicate gold divider + centered Storage notice
+        const divY = Math.max(trimY + trimH * 0.578, ingEndY + trimH * 0.025);
+        drawSideBoxOrnament(ctx, cx, divY, contentW * 0.22, COLORS.gold);
+
+        const boxTop = trimY + trimH * 0.728;
+        const storSize = Math.round(Math.min(trimH * 0.029, contentW * 0.043));
+        const storLineH = storSize * 1.26;
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        const storLines = wrapLines(ctx, L.storage, contentW * 0.96);
+        const storStartY = divY + ((boxTop - divY) - storLines.length * storLineH) / 2 + storSize * 0.85;
+        ctx.textAlign = 'center';
+        storLines.forEach((line, idx) => ctx.fillText(line, cx, storStartY + idx * storLineH));
+
+        // Crisp White & Gold Traceability Pill Box (echoes bottle/pouch LOT/EXP box)
+        const boxH = trimH * 0.082;
+        roundRect(ctx, trimX + padX, boxTop, contentW, boxH, 4);
+        ctx.fillStyle = COLORS.white;
+        ctx.fill();
+        ctx.strokeStyle = COLORS.gold;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        let batchFont = Math.round(Math.min(boxH * 0.44, contentW * 0.042));
+        ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        while (ctx.measureText(batchLine).width > contentW - mm(2.4) && batchFont > 8) {
+          batchFont -= 0.5;
+          ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.green;
+        ctx.fillText(batchLine, cx, boxTop + boxH * 0.66);
+
+        // Producer address & website cleanly centered above inner bottom frame
+        const botZoneTop = boxTop + boxH;
+        const botZoneH = (trimY + trimH - in2) - botZoneTop;
+        let prodFont = Math.round(Math.min(botZoneH * 0.25, contentW * 0.035));
+        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        while (ctx.measureText(L.producer).width > contentW && prodFont > 7.8) {
+          prodFont -= 0.5;
+          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        }
+        ctx.fillStyle = COLORS.ink;
+        ctx.fillText(L.producer, cx, botZoneTop + botZoneH * 0.44);
+
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `700 ${Math.round(prodFont * 1.05)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, cx, botZoneTop + botZoneH * 0.80);
+        ctx.textAlign = 'left';
+      }
 
       if (showBleed) drawCropMarks(ctx, trimX, trimY, trimW, trimH);
+      return setup;
+    }
+
+    function renderAniseLabel(showBleed) {
+      const { w, h } = getSize('anise');
+      const batchVal = (document.getElementById('aniseBatch')?.value || '1220261').trim();
+      const expVal = (document.getElementById('aniseExp')?.value || '01.07.2028').trim();
+      const meta = ANISE_STYLE_META[aniseStyle] || ANISE_STYLE_META.opt1;
+
+      // Render active selection into large proof canvas + 3D box preview
+      const main = renderAniseToCanvas('cv-anise', aniseStyle, showBleed);
+
+      // Render all 5 gallery tiles live at 300 DPI for side-by-side comparison
+      ['opt1', 'opt2', 'opt3', 'opt4', 'opt5'].forEach(key => {
+        if (document.getElementById('cv-anise-' + key)) {
+          renderAniseToCanvas('cv-anise-' + key, key, showBleed);
+        }
+      });
+
+      const activeTag = document.getElementById('anise-active-tag');
+      if (activeTag) activeTag.textContent = `Flat Die-Cut Print Proof · 300 DPI · ${meta.label}`;
 
       document.getElementById('spec-anise').innerHTML =
         `<span>Trim: <strong>${w} × ${h} mm</strong></span>` +
-        `<span>300 DPI: <strong>${Math.round(trimW)} × ${Math.round(trimH)} px</strong></span>` +
+        `<span>300 DPI: <strong>${Math.round(main.trimW)} × ${Math.round(main.trimH)} px</strong></span>` +
         `<span>Batch / Exp: <strong>${batchVal} · ${expVal}</strong></span>` +
-        `<span>Style: <strong>Option A Two-Tone Split (Pantone 5535 C / 871 C / 7527 C)</strong></span>`;
+        `<span>Selected Style: <strong>${meta.label} — ${meta.desc}</strong></span>`;
 
-      renderAniseBoxMockup(c, trimX, trimY, trimW, trimH, w, h);
+      renderAniseBoxMockup(main.c, main.trimX, main.trimY, main.trimW, main.trimH, w, h);
     }
 
     // HerbaGallus Box Back/Side Context Preview for Label #4
@@ -2178,7 +2902,7 @@
       return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-family="${opts.font || 'Montserrat, sans-serif'}" font-size="${(opts.size || 3).toFixed(2)}" font-weight="${opts.weight || 500}" fill="${opts.fill || COLORS.green}" text-anchor="${opts.anchor || 'start'}">${esc}</text>`;
     }
 
-    function buildVectorSvg(kind) {
+    function buildVectorSvg(kind, overrideCanvasId) {
       const showBleed = document.getElementById('toggleBleed').checked;
       const { w, h } = getSize(kind);
       const pad = showBleed ? (BLEED_MM + MARGIN_MM) : 0;
@@ -2188,7 +2912,7 @@
 
       // Embed the rendered 300 DPI artwork inside an exact-mm SVG wrapper PLUS print-shop Pantone metadata & crisp vector crop marks
       const canvasMap = { pet: 'cv-pet', prFront: 'cv-pr-front', prBack: 'cv-pr-back', anise: 'cv-anise' };
-      const canvasId = canvasMap[kind] || 'cv-pet';
+      const canvasId = overrideCanvasId || canvasMap[kind] || 'cv-pet';
       const pngData = document.getElementById(canvasId).toDataURL('image/png');
 
       return `<?xml version="1.0" encoding="UTF-8"?>
@@ -2211,8 +2935,8 @@
 </svg>`;
     }
 
-    function downloadSvg(kind, filename) {
-      const svg = buildVectorSvg(kind);
+    function downloadSvg(kind, filename, overrideCanvasId) {
+      const svg = buildVectorSvg(kind, overrideCanvasId);
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2220,6 +2944,11 @@
       a.href = url;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadAniseStyleSvg(styleKey) {
+      const { w, h } = getSize('anise');
+      downloadSvg('anise', `herbagallus-cbd-janez-${styleKey}-${w}x${h}mm-${aniseLang}-vector.svg`, 'cv-anise-' + styleKey);
     }
 
     function downloadLabel(canvasId, filename) {
