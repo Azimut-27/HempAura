@@ -731,8 +731,14 @@
       <!-- Compare all 6 styles side-by-side -->
       <div class="style-gallery-wrap">
         <div class="style-gallery-head">
-          <div class="style-gallery-title">Compare All 6 Designs Side-by-Side (300 DPI Live Proofs)</div>
-          <div class="style-gallery-hint">Click any card to preview it large &amp; on the HerbaGallus box, or download directly.</div>
+          <div>
+            <div class="style-gallery-title">Compare All 6 Designs Side-by-Side (300 DPI Live Proofs)</div>
+            <div class="style-gallery-hint">Click any card to preview it large &amp; on the HerbaGallus box, or download/print all 6 at exact scale.</div>
+          </div>
+          <div class="controls">
+            <button class="gold-btn" onclick="printAllAniseStyles()">🖨️ Print All 6 on A4 (Exact Scale)</button>
+            <button class="ghost-btn" onclick="downloadAllAnisePng()">⬇️ All 6 PNG</button>
+          </div>
         </div>
         <div class="style-gallery" id="anise-gallery">
           <div class="style-tile active" data-style="opt1" onclick="setAniseStyle('opt1')">
@@ -3557,6 +3563,48 @@
       list.forEach(([kind, name], i) => setTimeout(() => downloadSvg(kind, name), i * 350));
     }
 
+    function downloadAllAnisePng() {
+      const an = getSize('anise');
+      ['opt1', 'opt2', 'opt3', 'opt4', 'opt5', 'opt6'].forEach((key, i) => {
+        setTimeout(() => {
+          downloadLabel('cv-anise-' + key, `herbagallus-cbd-janez-${key}-${an.w}x${an.h}mm-${aniseLang}-300dpi.png`);
+        }, i * 320);
+      });
+    }
+
+    function buildAniseAll6Html(an, padMm) {
+      const styles = ['opt1', 'opt2', 'opt3', 'opt4', 'opt5', 'opt6'];
+      return styles.map(key => {
+        const el = document.getElementById('cv-anise-' + key);
+        const url = el ? el.toDataURL('image/png') : '';
+        const lbl = ANISE_STYLE_META[key]?.label || key;
+        return `<div style="display:flex;flex-direction:column;align-items:center;gap:2mm;">` +
+          `<img src="${url}" style="width:${an.w + padMm}mm;height:${an.h + padMm}mm;" />` +
+          `<span style="font-size:8pt;font-weight:700;color:#143428;">${lbl}</span>` +
+          `</div>`;
+      }).join('');
+    }
+
+    function printAllAniseStyles() {
+      const showBleed = document.getElementById('toggleBleed').checked;
+      const padMm = showBleed ? (BLEED_MM + MARGIN_MM) * 2 : 0;
+      const an = getSize('anise');
+      const sheet = document.getElementById('print-sheet');
+      sheet.innerHTML = `
+        <div class="ps-header">
+          <strong>HERBAGALLUS — CBD OLJE 5 % Z ETERIČNIM OLJEM JANEŽA (ALL 6 DESIGNS · EXACT 1:1 SCALE)</strong><br/>
+          <strong>Size:</strong> ${an.w} × ${an.h} mm (${showBleed ? 'with 2 mm bleed + crop marks' : 'trim only'}) · <strong>Resolution:</strong> 300 DPI · Print at <strong>100% Actual Size</strong> (do not scale to fit).
+        </div>
+        <div class="ps-section">
+          <div class="ps-title">Compare All 6 Designs Side-by-Side (${an.w} × ${an.h} mm)</div>
+          <div class="ps-row" style="gap:6mm;align-items:flex-start;">
+            ${buildAniseAll6Html(an, padMm)}
+          </div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 200);
+    }
+
     function prepareAndPrint() {
       const showBleed = document.getElementById('toggleBleed').checked;
       const padMm = showBleed ? (BLEED_MM + MARGIN_MM) * 2 : 0;
@@ -3569,7 +3617,6 @@
       const petUrl = document.getElementById('cv-pet').toDataURL('image/png');
       const prFUrl = document.getElementById('cv-pr-front').toDataURL('image/png');
       const prBUrl = document.getElementById('cv-pr-back').toDataURL('image/png');
-      const anUrl = document.getElementById('cv-anise').toDataURL('image/png');
       const bsUrl = document.getElementById('cv-box-strip').toDataURL('image/png');
 
       const sheet = document.getElementById('print-sheet');
@@ -3601,10 +3648,9 @@
           </div>
         </div>
         <div class="ps-section">
-          <div class="ps-title">4. HerbaGallus CBD olje 5 % z eteričnim oljem janeža (${aniseStyle}) — ${an.w} × ${an.h} mm</div>
-          <div class="ps-row">
-            <img src="${anUrl}" style="width:${an.w + padMm}mm;height:${an.h + padMm}mm;" />
-            <img src="${anUrl}" style="width:${an.w + padMm}mm;height:${an.h + padMm}mm;" />
+          <div class="ps-title">4. HerbaGallus CBD olje 5 % z eteričnim oljem janeža (All 6 Designs) — ${an.w} × ${an.h} mm</div>
+          <div class="ps-row" style="gap:5mm;align-items:flex-start;">
+            ${buildAniseAll6Html(an, padMm)}
           </div>
         </div>
         <div class="ps-section">
