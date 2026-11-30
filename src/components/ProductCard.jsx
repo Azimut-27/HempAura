@@ -54,29 +54,15 @@ export default function ProductCard({ product }) {
     setIsQuickViewOpen(true);
   };
 
-  const isSalmonLine = product.collection === "salmon";
-
   return (
     <>
-      <article
-        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-porcelain transition-all duration-300 hover:-translate-y-1 ${
-          isSalmonLine
-            ? "border-gold/45 ring-1 ring-gold/18 shadow-[0_8px_28px_rgba(198,163,85,0.12)] hover:border-gold/70 hover:shadow-[0_18px_42px_rgba(198,163,85,0.2)]"
-            : "border-forest/10 shadow-[0_6px_24px_rgba(23,56,44,0.04)] hover:border-forest/18 hover:shadow-[0_18px_40px_rgba(23,56,44,0.09)]"
-        }`}
-      >
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-forest/10 bg-porcelain shadow-[0_6px_24px_rgba(23,56,44,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-forest/18 hover:shadow-[0_18px_40px_rgba(23,56,44,0.09)]">
         {/* Top Image Section */}
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream/40">
           {/* Single Quiet Top-Left Badge */}
           {product.badgeTop && (
             <div className="absolute left-3.5 top-3.5 z-10">
-              <span
-                className={`inline-block rounded-md border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-sm ${
-                  isSalmonLine
-                    ? "border-gold/55 bg-[#fbf1da]/95 text-forest shadow-sm"
-                    : "border-forest/10 bg-porcelain/90 text-forest"
-                }`}
-              >
+              <span className="inline-block rounded-md border border-forest/10 bg-porcelain/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-forest backdrop-blur-sm">
                 {t(product.badgeTop)}
               </span>
             </div>
