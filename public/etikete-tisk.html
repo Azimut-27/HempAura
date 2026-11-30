@@ -796,6 +796,53 @@
       </div>
     </section>
 
+    <!-- LABEL 5: EXTERNAL BOX VERTICAL STRIP (25 × 50 mm — 1:1 TWIN OF REAL 10 ML CARTON) -->
+    <section class="card">
+      <div class="card-top">
+        <div>
+          <h2 class="card-title">5. External Box Packaging Strip — 25 × 50 mm (1:1 Carton Twin)</h2>
+          <p class="card-sub">
+            Purpose-built at <strong>25 × 50 mm</strong> for the narrow external face of your <strong>HerbaGallus 10 ml carton</strong>. Follows the physical box layout 1:1: <strong>65% warm cream</strong> upper panel with the signature dark-green <strong>5% pill</strong> &amp; metallic-gold hemp stalk, and <strong>35% forest-green</strong> lower band with horizontal rule, stacked <strong>Serija / Uporabno do</strong>, and full Slovenian producer details.
+          </p>
+        </div>
+        <div class="controls">
+          <select id="boxStripStyle" class="size-select" onchange="renderAll()">
+            <option value="boxTwin" selected>A. Box Twin (Gold Stalk &amp; 5% Pill · No Crest)</option>
+            <option value="boxCrest">B. Box Twin With Crest Logo (Full Front Match)</option>
+            <option value="boxCentered">C. Side-Box Apothecary (Centered &amp; Framed)</option>
+          </select>
+          <select id="boxStripPreset" class="size-select" onchange="applyPreset('boxStrip')">
+            <option value="25x50" selected>25 × 50 mm (Default · External Box Strip)</option>
+            <option value="25x55">25 × 55 mm (Tall Box Side)</option>
+            <option value="25x60">25 × 60 mm (Extra-Tall Strip)</option>
+            <option value="24x50">24 × 50 mm (Narrow Side Panel)</option>
+            <option value="28x56">28 × 56 mm (Full Panel Width)</option>
+          </select>
+          <span class="mm-group">
+            W <input type="number" id="boxStripW" value="25" min="18" max="80" onchange="renderAll()" />
+            × H <input type="number" id="boxStripH" value="50" min="30" max="120" onchange="renderAll()" /> mm
+          </span>
+          <span class="mm-group">
+            Serija <input type="text" id="boxStripBatch" value="1220261" style="width:74px;" oninput="renderAll()" />
+            · Rok <input type="text" id="boxStripExp" value="01.07.2028" style="width:82px;" oninput="renderAll()" />
+          </span>
+          <button class="gold-btn" onclick="downloadLabel('cv-box-strip', `herbagallus-external-box-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('boxStrip', `herbagallus-external-box-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
+        </div>
+      </div>
+      <div class="stage-wrap with-mockup" data-stage-wrap>
+        <div class="preview-stage">
+          <span class="stage-tag" id="boxstrip-active-tag">Flat Die-Cut Print Proof · 300 DPI · 25 × 50 mm</span>
+          <canvas id="cv-box-strip" style="max-height:520px;"></canvas>
+        </div>
+        <div class="mockup-stage" data-mockup>
+          <span class="stage-tag">HerbaGallus 10 ml Carton Side Preview</span>
+          <canvas id="mk-box-strip" width="420" height="520"></canvas>
+        </div>
+      </div>
+      <div class="spec-line" id="spec-box-strip"></div>
+    </section>
+
   </div>
 
   <!-- Exact-scale A4 Print Sheet -->
@@ -981,7 +1028,7 @@
     }
 
     function getSize(key) {
-      const w = Math.max(24, Math.min(200, Number(document.getElementById(key + 'W').value) || 70));
+      const w = Math.max(18, Math.min(200, Number(document.getElementById(key + 'W').value) || 70));
       const h = Math.max(18, Math.min(220, Number(document.getElementById(key + 'H').value) || 30));
       return { w, h };
     }
@@ -2881,6 +2928,408 @@
     }
 
     // =========================================================================
+    // 5. EXTERNAL BOX PACKAGING STRIP (25 × 50 mm — 1:1 TWIN OF REAL 10 ML CARTON)
+    // =========================================================================
+    function renderBoxStripLabel(showBleed) {
+      const { w, h } = getSize('boxStrip');
+      const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setupCanvas('cv-box-strip', w, h, showBleed);
+      const style = document.getElementById('boxStripStyle')?.value || 'boxTwin';
+      const L = LABELS_I18N[aniseLang].anise;
+      const isSl = aniseLang === 'sl';
+      const batchVal = (document.getElementById('boxStripBatch')?.value || '1220261').trim();
+      const expVal = (document.getElementById('boxStripExp')?.value || '01.07.2028').trim();
+      const producerHeading = isSl ? 'PRIDELUJE IN PROIZVAJA:' : 'PRODUCED BY:';
+      const netInline = isSl ? `THC < 0,2 %  ·  Neto: 10 ml` : `THC < 0.2%  ·  Net: 10 ml`;
+      const mainProdTitle = isSl ? 'CBD OLJE' : 'CBD OIL';
+
+      const bx = trimX - bleedPx, by = trimY - bleedPx;
+      const bw = trimW + bleedPx * 2, bh = trimH + bleedPx * 2;
+      const cx = trimX + trimW / 2;
+
+      // Exact 65.5% Cream / 34.5% Forest Green split matching physical 10 ml HerbaGallus carton
+      const splitY = trimY + trimH * 0.655;
+      ctx.fillStyle = COLORS.cream;
+      ctx.fillRect(bx, by, bw, splitY - by);
+      ctx.fillStyle = COLORS.green;
+      ctx.fillRect(bx, splitY, bw, by + bh - splitY);
+
+      // Signature Pantone 871 C Gold split rule
+      const ruleH = Math.max(2.2, trimH * 0.0045);
+      ctx.fillStyle = COLORS.gold;
+      ctx.fillRect(bx, splitY - ruleH / 2, bw, ruleH);
+
+      const padX = Math.max(mm(2.0), trimW * 0.082);
+      const leftX = trimX + padX;
+      const contentW = trimW - padX * 2;
+      const greenH = (trimY + trimH) - splitY;
+
+      if (style === 'boxCentered') {
+        // ---------------------------------------------------------------------
+        // STYLE C: SIDE-BOX APOTHECARY (Centered & Framed · Matches Sideview.png)
+        // ---------------------------------------------------------------------
+        const inset = Math.max(mm(1.1), Math.min(trimW, trimH) * 0.042);
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.38)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(trimX + inset, splitY - inset * 0.4);
+        ctx.lineTo(trimX + inset, trimY + inset);
+        ctx.lineTo(trimX + trimW - inset, trimY + inset);
+        ctx.lineTo(trimX + trimW - inset, splitY - inset * 0.4);
+        ctx.stroke();
+
+        const eyebrowSize = Math.round(Math.min(trimH * 0.020, contentW * 0.047));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `700 ${eyebrowSize}px "Montserrat", sans-serif`;
+        drawTrackedText(ctx, 'HERBA GALLUS', cx, trimY + trimH * 0.068, eyebrowSize * 0.30);
+
+        ctx.textAlign = 'center';
+        const titleSize = Math.round(Math.min(trimH * 0.042, contentW * 0.118));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
+        ctx.fillText(L.title, cx, trimY + trimH * 0.125);
+
+        const subSize = Math.round(Math.min(trimH * 0.032, contentW * 0.088));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(L.sub, cx, trimY + trimH * 0.165);
+
+        // Signature centered dark-green 5% pill
+        const pillH = Math.round(trimH * 0.046);
+        const pillW = Math.round(contentW * 0.62);
+        const pillY = trimY + trimH * 0.190;
+        roundRect(ctx, cx - pillW / 2, pillY, pillW, pillH, 5);
+        ctx.fillStyle = COLORS.green;
+        ctx.fill();
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${Math.round(pillH * 0.48)}px "Montserrat", sans-serif`;
+        ctx.fillText(`${L.spec1Top} · ${L.spec3Top}`, cx, pillY + pillH * 0.68);
+
+        drawSideBoxOrnament(ctx, cx, pillY + pillH + trimH * 0.028, contentW * 0.28, COLORS.gold);
+
+        // Ingredients
+        const ingSize = Math.round(Math.min(trimH * 0.0225, contentW * 0.056));
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, cx, pillY + pillH + trimH * 0.062, contentW * 0.96, ingSize * 1.32, 'center');
+
+        // Compact spec strip
+        const specY = Math.max(ingEndY + trimH * 0.034, trimY + trimH * 0.470);
+        const specFont = Math.round(Math.min(trimH * 0.0215, contentW * 0.052));
+        ctx.textAlign = 'center';
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${specFont}px "Montserrat", sans-serif`;
+        ctx.fillText(`${L.spec1Sub}  ·  ${L.spec2Top}`, cx, specY);
+
+        drawSideBoxOrnament(ctx, cx, specY + trimH * 0.022, contentW * 0.22, 'rgba(198, 163, 85, 0.72)');
+
+        // Storage notice vertically centered between spec ornament and split line
+        const storTop = specY + trimH * 0.034;
+        const storSize = Math.round(Math.min(trimH * 0.0205, contentW * 0.051));
+        const storLineH = storSize * 1.30;
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        const storLines = wrapLines(ctx, L.storage, contentW * 0.96);
+        const storStartY = storTop + ((splitY - storTop) - storLines.length * storLineH) / 2 + storSize * 0.85;
+        ctx.textAlign = 'center';
+        storLines.forEach((line, idx) => ctx.fillText(line, cx, storStartY + idx * storLineH));
+
+        // Centered Forest Green Traceability Footer
+        const bLblFont = Math.round(Math.min(greenH * 0.068, contentW * 0.050));
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${bLblFont}px "Montserrat", sans-serif`;
+        ctx.fillText(`${L.batchLabel.toUpperCase()}: ${batchVal}`, cx, splitY + greenH * 0.16);
+        ctx.fillText(`${L.expLabel.toUpperCase()}: ${expVal}`, cx, splitY + greenH * 0.29);
+
+        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.40, contentW * 0.26, 'rgba(198, 163, 85, 0.58)');
+
+        const pHeadFont = Math.round(Math.min(greenH * 0.052, contentW * 0.040));
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${pHeadFont}px "Montserrat", sans-serif`;
+        ctx.fillText(producerHeading, cx, splitY + greenH * 0.53);
+
+        const prodFont = Math.round(Math.min(greenH * 0.058, contentW * 0.046));
+        ctx.fillStyle = COLORS.cream;
+        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        drawWrapped(ctx, L.producer, cx, splitY + greenH * 0.65, contentW, prodFont * 1.28, 'center');
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${Math.round(prodFont * 1.06)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, cx, splitY + greenH * 0.91);
+        ctx.textAlign = 'left';
+
+      } else {
+        // ---------------------------------------------------------------------
+        // STYLE A (boxTwin) & STYLE B (boxCrest): 1:1 TWIN OF REAL 10 ML CARTON
+        // ---------------------------------------------------------------------
+        const withCrest = style === 'boxCrest';
+        const divY = trimY + trimH * (withCrest ? 0.345 : 0.295);
+
+        // Right-edge official metallic-gold hemp stalk in upper header zone (exact physical box twin)
+        if (hempImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(trimX, trimY, trimW + bleedPx, divY - trimY);
+          ctx.clip();
+          const stalkTop = withCrest ? trimY + trimH * 0.135 : trimY + trimH * 0.025;
+          const stalkH = (divY - stalkTop) * 1.04;
+          const stalkW = stalkH * (hempImg.width / hempImg.height);
+          ctx.globalAlpha = 0.90;
+          ctx.drawImage(hempImg, trimX + trimW - stalkW * 0.72, stalkTop, stalkW, stalkH);
+          ctx.restore();
+        }
+
+        if (withCrest && markImg) {
+          // Stacked HerbaGallus crest centered at very top (exact match to box front)
+          const aspect = markImg.width / markImg.height;
+          let logoH = trimH * 0.128;
+          let logoW = logoH * aspect;
+          if (logoW > contentW * 0.68) { logoW = contentW * 0.68; logoH = logoW / aspect; }
+          ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.026, logoW, logoH);
+        } else {
+          // Tracked gold eyebrow left-aligned
+          const eyebrowSize = Math.round(Math.min(trimH * 0.019, contentW * 0.045));
+          ctx.fillStyle = COLORS.goldDark;
+          ctx.font = `700 ${eyebrowSize}px "Montserrat", sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText('H E R B A   G A L L U S', leftX, trimY + trimH * 0.068);
+        }
+
+        // Left-aligned header block beside gold hemp stalk (mirrors real carton front!)
+        const headW = contentW * 0.74;
+        const headBaseY = trimY + trimH * (withCrest ? 0.205 : 0.122);
+        ctx.textAlign = 'left';
+
+        const titleSize = Math.round(Math.min(trimH * 0.041, headW * 0.145));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
+        ctx.fillText(mainProdTitle, leftX, headBaseY);
+
+        const subSize = Math.round(Math.min(trimH * 0.029, headW * 0.104));
+        ctx.fillStyle = COLORS.goldDark;
+        ctx.font = `italic 600 ${subSize}px "Cormorant Garamond", Georgia, serif`;
+        const subEndY = drawWrapped(ctx, L.sub, leftX, headBaseY + trimH * 0.036, headW, subSize * 1.12, 'left');
+
+        // Signature dark forest-green rounded "5%" pill + 500 mg / 10 ml beside it
+        const pillH = Math.round(trimH * 0.048);
+        const pillW = Math.round(pillH * 1.95);
+        const pillY = Math.min(divY - pillH - trimH * 0.018, subEndY + trimH * 0.018);
+        roundRect(ctx, leftX, pillY, pillW, pillH, 5);
+        ctx.fillStyle = COLORS.green;
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = COLORS.cream;
+        ctx.font = `700 ${Math.round(pillH * 0.56)}px "Montserrat", sans-serif`;
+        ctx.fillText('5 %', leftX + pillW / 2, pillY + pillH * 0.70);
+
+        ctx.textAlign = 'left';
+        const pillMetaX = leftX + pillW + mm(1.4);
+        const pillMetaFont = Math.round(Math.min(pillH * 0.34, contentW * 0.043));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${pillMetaFont}px "Montserrat", sans-serif`;
+        ctx.fillText('500 mg CBD', pillMetaX, pillY + pillH * 0.43);
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `600 ${Math.round(pillMetaFont * 0.92)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(isSl ? '10 ml · polni spekter' : '10 ml · full spectrum', pillMetaX, pillY + pillH * 0.84);
+
+        // Crisp full-width gold divider separating header from unobstructed declaration copy
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.72)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(leftX, divY);
+        ctx.lineTo(trimX + trimW - padX, divY);
+        ctx.stroke();
+
+        // Unobstructed full-width Sestava block
+        const ingSize = Math.round(Math.min(trimH * (withCrest ? 0.021 : 0.023), contentW * 0.056));
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        const ingStartY = divY + trimH * 0.038;
+        const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, leftX, ingStartY, contentW, ingSize * 1.30, 'left');
+
+        // Crisp THC & Net volume highlight row
+        const specY = ingEndY + trimH * 0.036;
+        const specFont = Math.round(Math.min(trimH * 0.0215, contentW * 0.053));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${specFont}px "Montserrat", sans-serif`;
+        ctx.fillText(netInline, leftX, specY);
+
+        // Short gold separator + Storage notice vertically centered above green split
+        const miniRuleY = specY + trimH * 0.018;
+        ctx.strokeStyle = 'rgba(198, 163, 85, 0.55)';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(leftX, miniRuleY);
+        ctx.lineTo(leftX + contentW * 0.45, miniRuleY);
+        ctx.stroke();
+
+        const storSize = Math.round(Math.min(trimH * (withCrest ? 0.0195 : 0.021), contentW * 0.051));
+        const storLineH = storSize * 1.28;
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        const storLines = wrapLines(ctx, L.storage, contentW);
+        const storStartY = miniRuleY + ((splitY - miniRuleY) - storLines.length * storLineH) / 2 + storSize * 0.85;
+        ctx.textAlign = 'left';
+        storLines.forEach((line, idx) => ctx.fillText(line, leftX, storStartY + idx * storLineH));
+
+        // Lower 34.5% Deep Forest Green Band (left-aligned exact twin of real box!)
+        const metaLblFont = Math.round(Math.min(greenH * 0.054, contentW * 0.042));
+        const metaValFont = Math.round(Math.min(greenH * 0.070, contentW * 0.055));
+
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${metaLblFont}px "Montserrat", sans-serif`;
+        const bLbl = `${L.batchLabel.toUpperCase()}:`;
+        ctx.fillText(bLbl, leftX, splitY + greenH * 0.16);
+        const bLblW = ctx.measureText(bLbl).width;
+        ctx.fillStyle = COLORS.cream;
+        ctx.font = `700 ${metaValFont}px "Montserrat", sans-serif`;
+        ctx.fillText(batchVal, leftX + bLblW + mm(1.0), splitY + greenH * 0.16);
+
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${metaLblFont}px "Montserrat", sans-serif`;
+        const eLbl = `${L.expLabel.toUpperCase()}:`;
+        ctx.fillText(eLbl, leftX, splitY + greenH * 0.29);
+        const eLblW = ctx.measureText(eLbl).width;
+        const expValX = leftX + eLblW + mm(1.0);
+        ctx.fillStyle = COLORS.cream;
+        let expSz = metaValFont;
+        ctx.font = `700 ${expSz}px "Montserrat", sans-serif`;
+        while (ctx.measureText(expVal).width > (trimX + trimW - padX - expValX) && expSz > 9) {
+          expSz -= 0.5;
+          ctx.font = `700 ${expSz}px "Montserrat", sans-serif`;
+        }
+        ctx.fillText(expVal, expValX, splitY + greenH * 0.29);
+
+        // Signature thin horizontal rule (exact twin of hairline above "10 ML" on physical box!)
+        ctx.strokeStyle = 'rgba(251, 247, 238, 0.42)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(leftX, splitY + greenH * 0.395);
+        ctx.lineTo(leftX + contentW * 0.56, splitY + greenH * 0.395);
+        ctx.stroke();
+
+        // Producer block in warm cream + champagne gold website
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${Math.round(metaLblFont * 0.96)}px "Montserrat", sans-serif`;
+        ctx.fillText(producerHeading, leftX, splitY + greenH * 0.525);
+
+        const prodFont = Math.round(Math.min(greenH * 0.058, contentW * 0.048));
+        ctx.fillStyle = COLORS.cream;
+        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
+        drawWrapped(ctx, L.producer, leftX, splitY + greenH * 0.645, contentW, prodFont * 1.28, 'left');
+
+        ctx.fillStyle = COLORS.goldLight;
+        ctx.font = `700 ${Math.round(prodFont * 1.06)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, leftX, splitY + greenH * 0.905);
+      }
+
+      if (showBleed) drawCropMarks(ctx, trimX, trimY, trimW, trimH);
+
+      const styleNames = {
+        boxTwin: 'A. Box Twin (Gold Stalk & 5% Pill)',
+        boxCrest: 'B. Box Twin With Crest Logo',
+        boxCentered: 'C. Side-Box Apothecary (Centered)'
+      };
+      const tag = document.getElementById('boxstrip-active-tag');
+      if (tag) tag.textContent = `Flat Die-Cut Print Proof · 300 DPI · ${w} × ${h} mm`;
+
+      document.getElementById('spec-box-strip').innerHTML =
+        `<span>Trim: <strong>${w} × ${h} mm</strong></span>` +
+        `<span>300 DPI: <strong>${Math.round(trimW)} × ${Math.round(trimH)} px</strong></span>` +
+        `<span>Batch / Exp: <strong>${batchVal} · ${expVal}</strong></span>` +
+        `<span>Style: <strong>${styleNames[style] || style}</strong></span>`;
+
+      renderBoxStripMockup(c, trimX, trimY, trimW, trimH, w, h);
+    }
+
+    // Slender 10 ml HerbaGallus Carton Mockup (matching real box photo proportions!)
+    function renderBoxStripMockup(labelCanvas, trimX, trimY, trimW, trimH, wMm, hMm) {
+      const mk = document.getElementById('mk-box-strip');
+      const ctx = mk.getContext('2d');
+      const W = mk.width, H = mk.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#2a241d');
+      bg.addColorStop(0.78, '#1a1612');
+      bg.addColorStop(1, '#312920');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft shadow beneath narrow 10 ml carton
+      ctx.fillStyle = 'rgba(0,0,0,0.50)';
+      ctx.beginPath();
+      ctx.ellipse(W / 2, 470, 88, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Slender 10 ml carton body (~29 × 88 mm ratio => 148 × 412 px)
+      const bx = 138, by = 48, bw = 148, bh = 412;
+      const bSplit = by + bh * 0.655;
+
+      // Left 3D perspective bevel
+      ctx.fillStyle = '#ddd3be';
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx - 16, by + 10);
+      ctx.lineTo(bx - 16, bSplit + 6);
+      ctx.lineTo(bx, bSplit);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#0c2119';
+      ctx.beginPath();
+      ctx.moveTo(bx, bSplit);
+      ctx.lineTo(bx - 16, bSplit + 6);
+      ctx.lineTo(bx - 16, by + bh - 8);
+      ctx.lineTo(bx, by + bh);
+      ctx.closePath();
+      ctx.fill();
+
+      // Carton face (65.5% matte cream / 34.5% matte forest green)
+      const cGrad = ctx.createLinearGradient(bx, by, bx + bw, by);
+      cGrad.addColorStop(0, '#f4ede0');
+      cGrad.addColorStop(0.5, '#fbf7ee');
+      cGrad.addColorStop(1, '#ebe2d0');
+      ctx.fillStyle = cGrad;
+      ctx.fillRect(bx, by, bw, bSplit - by);
+
+      const gGrad = ctx.createLinearGradient(bx, bSplit, bx + bw, bSplit);
+      gGrad.addColorStop(0, '#112c22');
+      gGrad.addColorStop(0.5, '#173b2d');
+      gGrad.addColorStop(1, '#0e241b');
+      ctx.fillStyle = gGrad;
+      ctx.fillRect(bx, bSplit, bw, by + bh - bSplit);
+
+      // Subtle tuck-flap crease line near top (matching physical box photo)
+      ctx.strokeStyle = 'rgba(20, 52, 40, 0.10)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(bx, by + 34);
+      ctx.lineTo(bx + bw, by + 34);
+      ctx.stroke();
+
+      // Paste live 25×50 mm sticker centered cleanly on carton face (aligning its green split!)
+      const ratio = wMm / hMm;
+      let lw = bw * 0.86;
+      let lh = lw / ratio;
+      if (lh > bh * 0.78) {
+        lh = bh * 0.78;
+        lw = lh * ratio;
+      }
+      const lx = bx + (bw - lw) / 2;
+      // Align sticker's 65.5% green split seamlessly with the carton's 65.5% green split
+      const ly = Math.max(by + 44, Math.min(by + bh - lh - 12, bSplit - lh * 0.655));
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.26)';
+      ctx.shadowBlur = 9;
+      ctx.shadowOffsetY = 3;
+      roundRect(ctx, lx, ly, lw, lh, 2);
+      ctx.clip();
+      ctx.drawImage(labelCanvas, trimX, trimY, trimW, trimH, lx, ly, lw, lh);
+      ctx.restore();
+    }
+
+    // =========================================================================
     // PRINT-SHOP VECTOR SVG GENERATOR (exact millimeter dimensions)
     // =========================================================================
     function svgCropMarks(ox, oy, w, h) {
@@ -2911,7 +3360,7 @@
       const bleed = showBleed ? BLEED_MM : 0;
 
       // Embed the rendered 300 DPI artwork inside an exact-mm SVG wrapper PLUS print-shop Pantone metadata & crisp vector crop marks
-      const canvasMap = { pet: 'cv-pet', prFront: 'cv-pr-front', prBack: 'cv-pr-back', anise: 'cv-anise' };
+      const canvasMap = { pet: 'cv-pet', prFront: 'cv-pr-front', prBack: 'cv-pr-back', anise: 'cv-anise', boxStrip: 'cv-box-strip' };
       const canvasId = overrideCanvasId || canvasMap[kind] || 'cv-pet';
       const pngData = document.getElementById(canvasId).toDataURL('image/png');
 
@@ -2963,11 +3412,13 @@
       const prF = getSize('prFront');
       const prB = getSize('prBack');
       const an = getSize('anise');
+      const bs = getSize('boxStrip');
       const list = [
         ['cv-pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-300dpi.png`],
         ['cv-pr-front', `herbagallus-label-prerolls-front-${prF.w}x${prF.h}mm-${currentLang}-300dpi.png`],
         ['cv-pr-back', `herbagallus-label-prerolls-back-${prB.w}x${prB.h}mm-${currentLang}-300dpi.png`],
-        ['cv-anise', `herbagallus-label-cbd-5pct-janez-${an.w}x${an.h}mm-${aniseLang}-300dpi.png`]
+        ['cv-anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${an.w}x${an.h}mm-${aniseLang}-300dpi.png`],
+        ['cv-box-strip', `herbagallus-external-box-${bs.w}x${bs.h}mm-${aniseLang}-300dpi.png`]
       ];
       list.forEach(([id, name], i) => setTimeout(() => downloadLabel(id, name), i * 350));
     }
@@ -2976,11 +3427,13 @@
       const prF = getSize('prFront');
       const prB = getSize('prBack');
       const an = getSize('anise');
+      const bs = getSize('boxStrip');
       const list = [
         ['pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-vector.svg`],
         ['prFront', `herbagallus-label-prerolls-front-${prF.w}x${prF.h}mm-${currentLang}-vector.svg`],
         ['prBack', `herbagallus-label-prerolls-back-${prB.w}x${prB.h}mm-${currentLang}-vector.svg`],
-        ['anise', `herbagallus-label-cbd-5pct-janez-${an.w}x${an.h}mm-${aniseLang}-vector.svg`]
+        ['anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${an.w}x${an.h}mm-${aniseLang}-vector.svg`],
+        ['boxStrip', `herbagallus-external-box-${bs.w}x${bs.h}mm-${aniseLang}-vector.svg`]
       ];
       list.forEach(([kind, name], i) => setTimeout(() => downloadSvg(kind, name), i * 350));
     }
@@ -2992,11 +3445,13 @@
       const prF = getSize('prFront');
       const prB = getSize('prBack');
       const an = getSize('anise');
+      const bs = getSize('boxStrip');
 
       const petUrl = document.getElementById('cv-pet').toDataURL('image/png');
       const prFUrl = document.getElementById('cv-pr-front').toDataURL('image/png');
       const prBUrl = document.getElementById('cv-pr-back').toDataURL('image/png');
       const anUrl = document.getElementById('cv-anise').toDataURL('image/png');
+      const bsUrl = document.getElementById('cv-box-strip').toDataURL('image/png');
 
       const sheet = document.getElementById('print-sheet');
       sheet.innerHTML = `
@@ -3027,10 +3482,18 @@
           </div>
         </div>
         <div class="ps-section">
-          <div class="ps-title">4. HerbaGallus CBD olje 5 % z eteričnim oljem janeža (Option A) — ${an.w} × ${an.h} mm</div>
+          <div class="ps-title">4. HerbaGallus CBD olje 5 % z eteričnim oljem janeža (${aniseStyle}) — ${an.w} × ${an.h} mm</div>
           <div class="ps-row">
             <img src="${anUrl}" style="width:${an.w + padMm}mm;height:${an.h + padMm}mm;" />
             <img src="${anUrl}" style="width:${an.w + padMm}mm;height:${an.h + padMm}mm;" />
+          </div>
+        </div>
+        <div class="ps-section">
+          <div class="ps-title">5. HerbaGallus External Box Packaging Strip — ${bs.w} × ${bs.h} mm</div>
+          <div class="ps-row">
+            <img src="${bsUrl}" style="width:${bs.w + padMm}mm;height:${bs.h + padMm}mm;" />
+            <img src="${bsUrl}" style="width:${bs.w + padMm}mm;height:${bs.h + padMm}mm;" />
+            <img src="${bsUrl}" style="width:${bs.w + padMm}mm;height:${bs.h + padMm}mm;" />
           </div>
         </div>
       `;
@@ -3043,6 +3506,7 @@
       renderPreRollsFront(showBleed);
       renderPreRollsBack(showBleed);
       renderAniseLabel(showBleed);
+      renderBoxStripLabel(showBleed);
     }
 
     async function init() {
