@@ -224,7 +224,7 @@ export const products = [
         freeShipping: true,
         bestValue: true,
         sku: "HA-CBD-WH-69-25G",
-        stock: 0,
+        stock: 20,
         cbdAmountMg: 1875,
         cbdAmountLabel: "6–9 % CBD",
         shippingWeightGrams: 40,
