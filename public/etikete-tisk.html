@@ -359,8 +359,14 @@
     }
     .style-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .style-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .style-gallery { grid-template-columns: 1fr; }
     }
     .style-tile {
       background: #09130e;
@@ -672,13 +678,13 @@
       <div class="spec-line" id="spec-pr-back"></div>
     </section>
 
-    <!-- LABEL 4: CBD OIL 5% WITH ANISE ESSENTIAL OIL — BACK / SIDE DECLARATION (5 STYLES) -->
+    <!-- LABEL 4: CBD OIL 5% WITH ANISE ESSENTIAL OIL — BACK / SIDE DECLARATION (6 STYLES) -->
     <section class="card">
       <div class="card-top">
         <div>
-          <h2 class="card-title">4. CBD olje 5 % z eteričnim oljem janeža — Deklaracijska nalepka (5 slogov)</h2>
+          <h2 class="card-title">4. CBD olje 5 % z eteričnim oljem janeža — Deklaracijska nalepka (6 slogov)</h2>
           <p class="card-sub">
-            Compare all <strong>5 HerbaGallus designs</strong> matched 1:1 to your official drops palette (Forest Green <code>#143428</code>, Gold <code>#C6A355</code>, Warm Cream <code>#FBF7EE</code>) — including your 2 two-tone favorites plus <strong>3 brand-new unique layouts</strong>. Click any tile below to preview it on the carton or download PNG/SVG directly.
+            Compare all <strong>6 HerbaGallus designs</strong> (5 designs matched 1:1 to your official drops palette + your original Classic White PDF) — all featuring <em>Prideluje in proizvaja: Herba Gallus</em>. Click any tile below to preview it on the carton or download PNG/SVG directly.
           </p>
         </div>
         <div class="controls">
@@ -688,6 +694,7 @@
             <option value="opt3">3. Midnight Forest Gold (NEW · Inverted)</option>
             <option value="opt4">4. Botanical Stalk &amp; Header (NEW · Gold Hemp)</option>
             <option value="opt5">5. Heritage Serif &amp; Ribbon (NEW · Framed)</option>
+            <option value="opt6">6. Classic White PDF (Original Minimal)</option>
           </select>
           <select id="anisePreset" class="size-select" onchange="applyPreset('anise')">
             <option value="32x32" selected>32 × 32 mm (Square · Default)</option>
@@ -721,10 +728,10 @@
       </div>
       <div class="spec-line" id="spec-anise"></div>
 
-      <!-- Compare all 5 styles side-by-side -->
+      <!-- Compare all 6 styles side-by-side -->
       <div class="style-gallery-wrap">
         <div class="style-gallery-head">
-          <div class="style-gallery-title">Compare All 5 Designs Side-by-Side (300 DPI Live Proofs)</div>
+          <div class="style-gallery-title">Compare All 6 Designs Side-by-Side (300 DPI Live Proofs)</div>
           <div class="style-gallery-hint">Click any card to preview it large &amp; on the HerbaGallus box, or download directly.</div>
         </div>
         <div class="style-gallery" id="anise-gallery">
@@ -790,6 +797,19 @@
             <div class="style-tile-actions" onclick="event.stopPropagation()">
               <button class="mini-btn primary" onclick="downloadLabel('cv-anise-opt5', `herbagallus-cbd-janez-opt5-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}.png`)">⬇️ PNG</button>
               <button class="mini-btn" onclick="downloadAniseStyleSvg('opt5')">📐 SVG</button>
+            </div>
+          </div>
+
+          <div class="style-tile" data-style="opt6" onclick="setAniseStyle('opt6')">
+            <div class="style-tile-top">
+              <span class="style-tile-name">6. Classic White PDF</span>
+              <span class="style-tile-badge">Original</span>
+            </div>
+            <canvas id="cv-anise-opt6"></canvas>
+            <div class="style-tile-desc">Pure white background, green serif wordmark &amp; bold 10 ml hero.</div>
+            <div class="style-tile-actions" onclick="event.stopPropagation()">
+              <button class="mini-btn primary" onclick="downloadLabel('cv-anise-opt6', `herbagallus-cbd-janez-opt6-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}.png`)">⬇️ PNG</button>
+              <button class="mini-btn" onclick="downloadAniseStyleSvg('opt6')">📐 SVG</button>
             </div>
           </div>
         </div>
@@ -886,7 +906,11 @@
           storage: 'Store in a dark and cool place, tightly closed. Keep out of reach of children.',
           batchLabel: 'Batch',
           expLabel: 'Best before',
+          producerPrefix: 'Produced by: ',
+          producerLine1: 'Produced by: Herba Gallus,',
+          producerLine2: 'Prvomajska cesta 11, 8310 Šentjernej, Slovenia',
           producer: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenia',
+          producerFull: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenia · herbagallus.com',
           site: 'herbagallus.com'
         },
         pet: {
@@ -939,7 +963,11 @@
           storage: 'Shranjevati v temnem in hladnem prostoru, dobro zaprto. Hraniti izven dosega otrok.',
           batchLabel: 'Serija',
           expLabel: 'Uporabno do',
+          producerPrefix: 'Prideluje in proizvaja: ',
+          producerLine1: 'Prideluje in proizvaja: Herba Gallus,',
+          producerLine2: 'Prvomajska cesta 11, 8310 Šentjernej, Slovenija',
           producer: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija',
+          producerFull: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija · herbagallus.com',
           site: 'herbagallus.com'
         },
         pet: {
@@ -953,7 +981,7 @@
           storHead: 'SHRANJEVANJE',
           storBody: 'Pred uporabo pretresite. Hraniti na hladnem, suhem in temnem.',
           origin: 'IZDELANO V SLOVENIJI · EU',
-          producer: 'Herba Gallus, Stanislav Bregar s.p., Prvomajska c. 11, 8310 Šentjernej, SI · herbagallus.com',
+          producer: 'Prideluje in proizvaja: Herba Gallus, Stanislav Bregar s.p., Prvomajska c. 11, 8310 Šentjernej, SI · herbagallus.com',
           rightHead: 'SAMO ZA ZUNANJO UPORABO',
           rightBody1: 'Hladno stiskano lososovo olje (Omega-3 & 6) in polnospektralni konopljin izvleček. Brez eteričnih olj, barvil in konzervansov.',
           rightBody2: 'Samo za zunanjo uporabo. Ni za zaužitje. Izogibajte se očem. Hraniti izven dosega otrok.'
@@ -974,7 +1002,7 @@
           ing: 'Sestavine: 100 % cvet industrijske konoplje EU (Cannabis sativa L., White Heaven). Naravni CBD 6–9 %, THC\u00A0<\u00A00,3 %. Brez tobaka in nikotina.',
           warn: 'Aromatični in zbirateljski izdelek. Ni namenjen kajenju, inhaliranju ali zaužitju. Hraniti na hladnem in suhem, izven dosega otrok.',
           qrLabel: 'LAB ANALIZA',
-          footer: 'Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej, Slovenija  ·  herbagallus.com'
+          footer: 'Prideluje in proizvaja: Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej, Slovenija  ·  herbagallus.com'
         }
       }
     };
@@ -2166,7 +2194,8 @@
       opt2: { label: '2. Signature Crest Two-Tone', desc: 'Official stacked crest + two-tone split' },
       opt3: { label: '3. Midnight Forest Gold', desc: 'Inverted Pantone 5535 C green & gold foil' },
       opt4: { label: '4. Botanical Stalk & Header', desc: 'Forest header + gold hemp stalk editorial' },
-      opt5: { label: '5. Heritage Serif & Ribbon', desc: 'Double border + center green spec ribbon' }
+      opt5: { label: '5. Heritage Serif & Ribbon', desc: 'Double border + center green spec ribbon' },
+      opt6: { label: '6. Classic White PDF', desc: 'Original white apothecary declaration' }
     };
 
     function setAniseStyle(styleKey) {
@@ -2178,10 +2207,29 @@
         tile.classList.toggle('active', isActive);
         const badge = tile.querySelector('.style-tile-badge');
         if (badge && !badge.classList.contains('new')) {
-          badge.textContent = isActive ? 'Active' : (tile.dataset.style === 'opt2' ? 'With Logo' : 'Classic');
+          badge.textContent = isActive
+            ? 'Active'
+            : (tile.dataset.style === 'opt2' ? 'With Logo' : (tile.dataset.style === 'opt6' ? 'Original' : 'Classic'));
         }
       });
       renderAniseLabel(document.getElementById('toggleBleed').checked);
+    }
+
+    function drawAniseProducerStack(ctx, L, cx, y1, y2, y3, maxW, startFont, textColor, siteColor) {
+      let sz = startFont;
+      ctx.font = `500 ${sz}px "Plus Jakarta Sans", sans-serif`;
+      while ((ctx.measureText(L.producerLine1).width > maxW || ctx.measureText(L.producerLine2).width > maxW) && sz > 7.5) {
+        sz -= 0.5;
+        ctx.font = `500 ${sz}px "Plus Jakarta Sans", sans-serif`;
+      }
+      ctx.textAlign = 'center';
+      ctx.fillStyle = textColor;
+      ctx.fillText(L.producerLine1, cx, y1);
+      ctx.fillText(L.producerLine2, cx, y2);
+      ctx.fillStyle = siteColor;
+      ctx.font = `700 ${Math.round(sz * 1.04)}px "Montserrat", sans-serif`;
+      ctx.fillText(L.site, cx, y3);
+      ctx.textAlign = 'left';
     }
 
     function fitSingleLineFont(ctx, text, maxW, startSize, minSize, fontPrefix) {
@@ -2302,21 +2350,19 @@
           ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
         }
         ctx.fillStyle = COLORS.goldLight;
-        ctx.fillText(batchLine, cx, splitY + greenH * 0.34);
-        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.50, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
+        ctx.fillText(batchLine, cx, splitY + greenH * 0.26);
+        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.40, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
 
-        let prodFont = Math.round(Math.min(greenH * 0.132, contentW * 0.038));
-        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        while (ctx.measureText(L.producer).width > contentW && prodFont > 8) {
-          prodFont -= 0.5;
-          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        }
-        ctx.fillStyle = COLORS.cream;
-        ctx.fillText(L.producer, cx, splitY + greenH * 0.70);
-        ctx.fillStyle = COLORS.goldLight;
-        ctx.font = `600 ${Math.round(prodFont * 1.04)}px "Montserrat", sans-serif`;
-        ctx.fillText(L.site, cx, splitY + greenH * 0.87);
-        ctx.textAlign = 'left';
+        drawAniseProducerStack(
+          ctx, L, cx,
+          splitY + greenH * 0.57,
+          splitY + greenH * 0.73,
+          splitY + greenH * 0.90,
+          contentW,
+          Math.round(Math.min(greenH * 0.122, contentW * 0.036)),
+          COLORS.cream,
+          COLORS.goldLight
+        );
 
       // -----------------------------------------------------------------------
       // STYLE 2: SIGNATURE CREST TWO-TONE (With Official Stacked Logo)
@@ -2412,21 +2458,19 @@
         }
         ctx.textAlign = 'center';
         ctx.fillStyle = COLORS.goldLight;
-        ctx.fillText(batchLine, cx, splitY + greenH * 0.34);
-        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.50, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
+        ctx.fillText(batchLine, cx, splitY + greenH * 0.26);
+        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.40, contentW * 0.16, 'rgba(198, 163, 85, 0.55)');
 
-        let prodFont = Math.round(Math.min(greenH * 0.125, contentW * 0.036));
-        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        while (ctx.measureText(L.producer).width > contentW && prodFont > 8) {
-          prodFont -= 0.5;
-          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        }
-        ctx.fillStyle = COLORS.cream;
-        ctx.fillText(L.producer, cx, splitY + greenH * 0.70);
-        ctx.fillStyle = COLORS.goldLight;
-        ctx.font = `600 ${Math.round(prodFont * 1.04)}px "Montserrat", sans-serif`;
-        ctx.fillText(L.site, cx, splitY + greenH * 0.87);
-        ctx.textAlign = 'left';
+        drawAniseProducerStack(
+          ctx, L, cx,
+          splitY + greenH * 0.57,
+          splitY + greenH * 0.73,
+          splitY + greenH * 0.90,
+          contentW,
+          Math.round(Math.min(greenH * 0.118, contentW * 0.035)),
+          COLORS.cream,
+          COLORS.goldLight
+        );
 
       // -----------------------------------------------------------------------
       // STYLE 3 (NEW): MIDNIGHT FOREST GOLD (Inverted Full #143428 + Gold Foil)
@@ -2540,21 +2584,18 @@
           ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
         }
         ctx.fillStyle = COLORS.goldLight;
-        ctx.fillText(batchLine, cx, footRuleY + footZoneH * 0.30);
+        ctx.fillText(batchLine, cx, footRuleY + footZoneH * 0.25);
 
-        let prodFont = Math.round(Math.min(footZoneH * 0.155, contentW * 0.036));
-        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        while (ctx.measureText(L.producer).width > contentW && prodFont > 7.8) {
-          prodFont -= 0.5;
-          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        }
-        ctx.fillStyle = COLORS.cream;
-        ctx.fillText(L.producer, cx, footRuleY + footZoneH * 0.61);
-
-        ctx.fillStyle = COLORS.goldLight;
-        ctx.font = `600 ${Math.round(prodFont * 1.06)}px "Montserrat", sans-serif`;
-        ctx.fillText(L.site, cx, footRuleY + footZoneH * 0.85);
-        ctx.textAlign = 'left';
+        drawAniseProducerStack(
+          ctx, L, cx,
+          footRuleY + footZoneH * 0.50,
+          footRuleY + footZoneH * 0.69,
+          footRuleY + footZoneH * 0.89,
+          contentW,
+          Math.round(Math.min(footZoneH * 0.145, contentW * 0.035)),
+          COLORS.cream,
+          COLORS.goldLight
+        );
 
       // -----------------------------------------------------------------------
       // STYLE 4 (NEW): BOTANICAL STALK & GREEN HEADER (Left-Aligned Editorial + Gold Hemp Stalk)
@@ -2687,21 +2728,18 @@
           ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
         }
         ctx.fillStyle = COLORS.green;
-        ctx.fillText(batchLine, cx, footRuleY + footH * 0.30);
+        ctx.fillText(batchLine, cx, footRuleY + footH * 0.25);
 
-        let prodFont = Math.round(Math.min(footH * 0.14, contentW * 0.035));
-        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        while (ctx.measureText(L.producer).width > contentW && prodFont > 7.8) {
-          prodFont -= 0.5;
-          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        }
-        ctx.fillStyle = COLORS.muted;
-        ctx.fillText(L.producer, cx, footRuleY + footH * 0.58);
-
-        ctx.fillStyle = COLORS.goldDark;
-        ctx.font = `700 ${Math.round(prodFont * 1.05)}px "Montserrat", sans-serif`;
-        ctx.fillText(L.site, cx, footRuleY + footH * 0.82);
-        ctx.textAlign = 'left';
+        drawAniseProducerStack(
+          ctx, L, cx,
+          footRuleY + footH * 0.50,
+          footRuleY + footH * 0.69,
+          footRuleY + footH * 0.89,
+          contentW,
+          Math.round(Math.min(footH * 0.135, contentW * 0.035)),
+          COLORS.muted,
+          COLORS.goldDark
+        );
 
       // -----------------------------------------------------------------------
       // STYLE 5 (NEW): HERITAGE SERIF & CENTER RIBBON (Double Border + Serif + Ribbon + LOT Box)
@@ -2771,9 +2809,9 @@
         const divY = Math.max(trimY + trimH * 0.578, ingEndY + trimH * 0.025);
         drawSideBoxOrnament(ctx, cx, divY, contentW * 0.22, COLORS.gold);
 
-        const boxTop = trimY + trimH * 0.728;
-        const storSize = Math.round(Math.min(trimH * 0.029, contentW * 0.043));
-        const storLineH = storSize * 1.26;
+        const boxTop = trimY + trimH * 0.710;
+        const storSize = Math.round(Math.min(trimH * 0.0285, contentW * 0.043));
+        const storLineH = storSize * 1.24;
         ctx.fillStyle = COLORS.muted;
         ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
         const storLines = wrapLines(ctx, L.storage, contentW * 0.96);
@@ -2782,7 +2820,7 @@
         storLines.forEach((line, idx) => ctx.fillText(line, cx, storStartY + idx * storLineH));
 
         // Crisp White & Gold Traceability Pill Box (echoes bottle/pouch LOT/EXP box)
-        const boxH = trimH * 0.082;
+        const boxH = trimH * 0.075;
         roundRect(ctx, trimX + padX, boxTop, contentW, boxH, 4);
         ctx.fillStyle = COLORS.white;
         ctx.fill();
@@ -2790,30 +2828,111 @@
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
-        let batchFont = Math.round(Math.min(boxH * 0.44, contentW * 0.042));
+        let batchFont = Math.round(Math.min(boxH * 0.45, contentW * 0.042));
         ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
         while (ctx.measureText(batchLine).width > contentW - mm(2.4) && batchFont > 8) {
           batchFont -= 0.5;
           ctx.font = `700 ${batchFont}px "Montserrat", sans-serif`;
         }
         ctx.fillStyle = COLORS.green;
-        ctx.fillText(batchLine, cx, boxTop + boxH * 0.66);
+        ctx.fillText(batchLine, cx, boxTop + boxH * 0.67);
 
-        // Producer address & website cleanly centered above inner bottom frame
+        // Producer address ("Prideluje in proizvaja: ...") & website cleanly centered above bottom frame
         const botZoneTop = boxTop + boxH;
         const botZoneH = (trimY + trimH - in2) - botZoneTop;
-        let prodFont = Math.round(Math.min(botZoneH * 0.25, contentW * 0.035));
-        ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        while (ctx.measureText(L.producer).width > contentW && prodFont > 7.8) {
-          prodFont -= 0.5;
-          ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        }
-        ctx.fillStyle = COLORS.ink;
-        ctx.fillText(L.producer, cx, botZoneTop + botZoneH * 0.44);
+        drawAniseProducerStack(
+          ctx, L, cx,
+          botZoneTop + botZoneH * 0.30,
+          botZoneTop + botZoneH * 0.57,
+          botZoneTop + botZoneH * 0.85,
+          contentW,
+          Math.round(Math.min(botZoneH * 0.205, contentW * 0.034)),
+          COLORS.ink,
+          COLORS.goldDark
+        );
 
-        ctx.fillStyle = COLORS.goldDark;
-        ctx.font = `700 ${Math.round(prodFont * 1.05)}px "Montserrat", sans-serif`;
-        ctx.fillText(L.site, cx, botZoneTop + botZoneH * 0.80);
+      // -----------------------------------------------------------------------
+      // STYLE 6 (ORIGINAL PDF): CLASSIC WHITE DECLARATION (Exact 1:1 Match)
+      // -----------------------------------------------------------------------
+      } else if (styleKey === 'opt6') {
+        ctx.fillStyle = COLORS.white;
+        ctx.fillRect(bx, by, bw, bh);
+
+        const padX = Math.max(mm(1.8), trimW * 0.056);
+        const contentW = trimW - padX * 2;
+        const isSl = aniseLang === 'sl';
+
+        // 1. Classic Dark Forest-Green Serif "HerbaGallus"
+        ctx.textAlign = 'center';
+        const brandSize = Math.round(Math.min(trimH * 0.090, contentW * 0.162));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `700 ${brandSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText('HerbaGallus', cx, trimY + trimH * 0.145);
+
+        // 2. Bold Black "CBD olje 5 %"
+        const titleSize = Math.round(Math.min(trimH * 0.078, contentW * 0.135));
+        ctx.fillStyle = '#0a0a0a';
+        ctx.font = `700 ${titleSize}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(isSl ? 'CBD olje 5 %' : 'CBD Oil 5%', cx, trimY + trimH * 0.236);
+
+        // 3. Italic Forest-Green "z eteričnim oljem janeža"
+        const subSize = Math.round(Math.min(trimH * 0.048, contentW * 0.075));
+        ctx.fillStyle = COLORS.green;
+        ctx.font = `italic 500 ${subSize}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(L.sub, cx, trimY + trimH * 0.292);
+
+        // 4. Centered Ingredients ("Sestava: ..." — bold prefix, regular body)
+        const ingSize = Math.round(Math.min(trimH * 0.038, contentW * 0.049));
+        ctx.fillStyle = '#111111';
+        ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
+        const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, cx, trimY + trimH * 0.358, contentW, ingSize * 1.32, 'center');
+
+        // 5. Inline "CBD: 5 % (500 mg / 10 ml)   THC: < 0,2 %"
+        const cbdLine = isSl
+          ? 'CBD: 5 % (500 mg / 10 ml)    THC: < 0,2 %'
+          : 'CBD: 5% (500 mg / 10 ml)    THC: < 0.2%';
+        let cbdFont = Math.round(Math.min(trimH * 0.039, contentW * 0.048));
+        ctx.font = `700 ${cbdFont}px "Plus Jakarta Sans", sans-serif`;
+        while (ctx.measureText(cbdLine).width > contentW && cbdFont > 8.5) {
+          cbdFont -= 0.5;
+          ctx.font = `700 ${cbdFont}px "Plus Jakarta Sans", sans-serif`;
+        }
+        const cbdY = Math.max(trimY + trimH * 0.525, ingEndY + trimH * 0.052);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillText(cbdLine, cx, cbdY);
+
+        // 6. Hero Bold "10 ml"
+        const mlSize = Math.round(Math.min(trimH * 0.082, contentW * 0.145));
+        const mlY = cbdY + trimH * 0.105;
+        ctx.fillStyle = '#0a0a0a';
+        ctx.font = `800 ${mlSize}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(L.spec3Top, cx, mlY);
+
+        // 7. Storage notice centered below 10 ml
+        const storSize = Math.round(Math.min(trimH * 0.0345, contentW * 0.044));
+        ctx.fillStyle = '#111111';
+        ctx.font = `500 ${storSize}px "Plus Jakarta Sans", sans-serif`;
+        const storEndY = drawWrapped(ctx, L.storage, cx, mlY + trimH * 0.068, contentW * 0.96, storSize * 1.30, 'center');
+
+        // 8. "Serija: 1220261   Uporabno do: 01.07.2028"
+        const serLine = `${L.batchLabel}: ${batchVal}    ${L.expLabel}: ${expVal}`;
+        let serFont = Math.round(Math.min(trimH * 0.036, contentW * 0.046));
+        ctx.font = `700 ${serFont}px "Plus Jakarta Sans", sans-serif`;
+        while (ctx.measureText(serLine).width > contentW && serFont > 8.5) {
+          serFont -= 0.5;
+          ctx.font = `700 ${serFont}px "Plus Jakarta Sans", sans-serif`;
+        }
+        const serY = Math.max(trimY + trimH * 0.822, storEndY + trimH * 0.056);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillText(serLine, cx, serY);
+
+        // 9. "Prideluje in proizvaja: Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija · herbagallus.com"
+        const prodSize = Math.round(Math.min(trimH * 0.0335, contentW * 0.043));
+        ctx.fillStyle = '#111111';
+        ctx.font = `600 ${prodSize}px "Plus Jakarta Sans", sans-serif`;
+        drawWrapped(ctx, L.producerPrefix + L.producerFull, cx, serY + trimH * 0.055, contentW, prodSize * 1.28, 'center');
         ctx.textAlign = 'left';
       }
 
@@ -2830,8 +2949,8 @@
       // Render active selection into large proof canvas + 3D box preview
       const main = renderAniseToCanvas('cv-anise', aniseStyle, showBleed);
 
-      // Render all 5 gallery tiles live at 300 DPI for side-by-side comparison
-      ['opt1', 'opt2', 'opt3', 'opt4', 'opt5'].forEach(key => {
+      // Render all 6 gallery tiles live at 300 DPI for side-by-side comparison
+      ['opt1', 'opt2', 'opt3', 'opt4', 'opt5', 'opt6'].forEach(key => {
         if (document.getElementById('cv-anise-' + key)) {
           renderAniseToCanvas('cv-anise-' + key, key, showBleed);
         }
