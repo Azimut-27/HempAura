@@ -18,8 +18,16 @@ import {
 } from "../../server/referrals/referralProgram.js";
 import { database } from "../../server/repositories/database.js";
 import { sendEmail } from "../../server/services/email.js";
+import handleIgTts from "../../server/ig-tts.js";
 
 export default async function handler(request, response) {
+  if (
+    request.query?.__igTts === "1" ||
+    String(request.url || "").includes("__igTts=1") ||
+    String(request.url || "").includes("/api/ig-tts")
+  ) {
+    return handleIgTts(request, response);
+  }
   if (request.method === "GET") {
     // Live promo code availability check for Ambassador Application
     if (request.query?.check_code !== undefined) {
