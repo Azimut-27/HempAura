@@ -2,6 +2,7 @@
   "routes": [
     { "src": "/api/webhooks/xmoney", "dest": "/api/webhooks/stripe.js" },
     { "src": "/api/ig-tts", "dest": "/api/referrals/preview.js?__igTts=1" },
+    { "src": "/x-studio", "dest": "/x-studio.html" },
     { "handle": "filesystem" },
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/.*", "dest": "/index.html" }

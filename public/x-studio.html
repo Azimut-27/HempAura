@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HerbaGallus — 𝕏 (Twitter) Brand & Content Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hg-bg: #0b1410;
+      --hg-card: #112019;
+      --hg-card-2: #15281f;
+      --hg-green: #143428;
+      --hg-gold: #C6A355;
+      --hg-gold-light: #f0dda8;
+      --hg-cream: #FBF7EE;
+      --hg-muted: #9eb3a7;
+      --x-blue: #1d9bf0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #162e23 0%, #0b1410 55%, #070e0b 100%);
+      color: var(--hg-cream);
+      padding: 24px 18px 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Top Platform Switcher */
+    .platform-bar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(17, 32, 25, 0.85);
+      border: 1px solid rgba(198, 163, 85, 0.28);
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin-bottom: 26px;
+      backdrop-filter: blur(10px);
+    }
+    .platform-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--hg-gold-light);
+    }
+    .platform-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--hg-cream);
+      padding: 3px;
+      object-fit: contain;
+    }
+    .platform-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .plat-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 250, 241, 0.14);
+      color: #cfe0d6;
+      background: rgba(255, 250, 241, 0.04);
+      transition: all 0.15s ease;
+    }
+    .plat-link:hover { border-color: rgba(240, 221, 168, 0.5); color: #fff; }
+    .plat-link.active {
+      background: linear-gradient(135deg, #f0dda8, #C6A355);
+      color: #0e1e16;
+      border-color: transparent;
+    }
+
+    .x-only-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(29, 155, 240, 0.16);
+      border: 1px solid rgba(29, 155, 240, 0.45);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .header {
+      text-align: center;
+      max-width: 860px;
+      margin-bottom: 26px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--hg-gold-light);
+      background: rgba(198, 163, 85, 0.15);
+      border: 1px solid rgba(198, 163, 85, 0.36);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 36px;
+      line-height: 1.16;
+      margin-bottom: 10px;
+      color: var(--hg-cream);
+    }
+    .lead {
+      font-size: 14.5px;
+      color: var(--hg-muted);
+      line-height: 1.6;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 34px;
+      max-width: 1180px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--hg-gold-light);
+      background: rgba(198, 163, 85, 0.1);
+      border: 1px solid rgba(198, 163, 85, 0.3);
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .quick-nav a:hover { background: rgba(198, 163, 85, 0.22); border-color: var(--hg-gold); }
+
+    .section-wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin-bottom: 46px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(198, 163, 85, 0.24);
+    }
+    .sec-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      color: var(--hg-cream);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-sub {
+      font-size: 13px;
+      color: var(--hg-muted);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f0dda8, #C6A355);
+      color: #0e1e16;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+    .gold-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .ghost-btn {
+      background: rgba(255, 250, 241, 0.06);
+      color: var(--hg-gold-light);
+      border: 1px solid rgba(198, 163, 85, 0.34);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .ghost-btn:hover { background: rgba(198, 163, 85, 0.16); border-color: var(--hg-gold); }
+    .copy-btn {
+      background: rgba(198, 163, 85, 0.16);
+      color: var(--hg-gold-light);
+      border: 1px solid rgba(198, 163, 85, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(198, 163, 85, 0.28); }
+
+    /* SECTION 01: LIVE X PROFILE MOCKUP + BIOS */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .profile-grid { grid-template-columns: 1fr; } }
+
+    .x-phone-card {
+      background: #000000;
+      border: 1px solid #2f3336;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+    }
+    .x-banner-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      background: #143428;
+      overflow: hidden;
+    }
+    .x-banner-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .x-profile-body {
+      padding: 0 18px 20px;
+      position: relative;
+    }
+    .x-avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -42px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .x-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 4px solid #000000;
+      background: var(--hg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+    .x-avatar img { width: 100%; height: 100%; object-fit: contain; }
+    .x-follow-pill {
+      background: #eff3f4;
+      color: #0f1419;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 18px;
+      border-radius: 999px;
+    }
+    .x-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: #e7e9ea;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .x-verified {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--x-blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .x-handle { font-size: 13.5px; color: #71767b; margin-top: 2px; }
+    .x-bio-live { font-size: 14px; color: #e7e9ea; line-height: 1.48; margin-top: 10px; white-space: pre-line; }
+    .x-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #71767b;
+    }
+    .x-meta-row a { color: #1d9bf0; text-decoration: none; }
+    .x-stats-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 11px;
+      font-size: 13px;
+      color: #71767b;
+    }
+    .x-stats-row strong { color: #e7e9ea; }
+
+    .bio-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .field-copy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 600px) { .field-copy-grid { grid-template-columns: 1fr; } }
+    .field-box {
+      background: var(--hg-card);
+      border: 1px solid rgba(198, 163, 85, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--hg-gold-light);
+    }
+    .field-val {
+      font-size: 12px;
+      color: var(--hg-cream);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .bio-option {
+      background: var(--hg-card);
+      border: 1.5px solid rgba(198, 163, 85, 0.22);
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .bio-option:hover { border-color: rgba(198, 163, 85, 0.55); }
+    .bio-option.active {
+      border-color: var(--hg-gold-light);
+      background: var(--hg-card-2);
+      box-shadow: 0 0 0 1px rgba(240, 221, 168, 0.25);
+    }
+    .bio-option-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .bio-option-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--hg-gold-light);
+    }
+    .bio-chars {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-right: 6px;
+    }
+    .bio-option-text {
+      font-size: 12.5px;
+      color: var(--hg-cream);
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    /* SECTION 02: 3 COVER BANNERS (1500x500) */
+    .banners-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .banner-card {
+      background: var(--hg-card);
+      border: 1px solid rgba(198, 163, 85, 0.28);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .banner-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--hg-cream);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .banner-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 163, 85, 0.25);
+      background: #0a1510;
+    }
+    .banner-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* SECTION 03: 16 READY-TO-POST X QUEUE */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      background: rgba(255, 250, 241, 0.05);
+      border: 1px solid rgba(198, 163, 85, 0.28);
+      color: #cfe0d6;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--hg-gold); color: #fff; }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #f0dda8, #C6A355);
+      color: #0e1e16;
+      border-color: transparent;
+    }
+
+    .queue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) { .queue-grid { grid-template-columns: 1fr; } }
+
+    .x-post-card {
+      background: var(--hg-card);
+      border: 1px solid rgba(198, 163, 85, 0.26);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+    .x-post-card.hidden { display: none; }
+    .x-post-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .x-post-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .intent-pill {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(198, 163, 85, 0.18);
+      border: 1px solid rgba(198, 163, 85, 0.38);
+      color: var(--hg-gold-light);
+    }
+    .drip-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #a9bbb0;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .intended-line {
+      font-size: 12px;
+      color: #cfe0d6;
+      background: rgba(20, 52, 40, 0.55);
+      border-left: 3px solid var(--hg-gold);
+      padding: 6px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+    .intended-line strong { color: var(--hg-gold-light); }
+
+    .x-card-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 163, 85, 0.25);
+      background: #0a1510;
+    }
+    .x-card-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tweet-box {
+      background: rgba(7, 14, 11, 0.72);
+      border: 1px solid rgba(255, 250, 241, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .tweet-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--hg-gold-light);
+    }
+    .tweet-text {
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: var(--hg-cream);
+      white-space: pre-line;
+    }
+    .tweet-box.reply {
+      background: rgba(20, 52, 40, 0.35);
+      border-color: rgba(198, 163, 85, 0.24);
+    }
+    .poll-preview {
+      background: rgba(10, 21, 16, 0.88);
+      border: 1px dashed rgba(29, 155, 240, 0.45);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .poll-opt {
+      border: 1px solid rgba(29, 155, 240, 0.42);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #bae6fd;
+    }
+
+    /* SECTION 04: ALGORITHM PLAYBOOK */
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 820px) { .playbook-grid { grid-template-columns: 1fr; } }
+    .play-card {
+      background: var(--hg-card);
+      border: 1px solid rgba(198, 163, 85, 0.26);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .play-num {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--hg-gold);
+    }
+    .play-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--hg-cream);
+    }
+    .play-body {
+      font-size: 13px;
+      color: var(--hg-muted);
+      line-height: 1.58;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Platform Switcher -->
+  <div class="platform-bar">
+    <div class="platform-brand">
+      <img src="/brand/herbagallus-mark.png" alt="HerbaGallus">
+      <span>HerbaGallus Social Studio</span>
+      <span class="x-only-tag">𝕏 X ONLY</span>
+    </div>
+    <div class="platform-pills">
+      <a class="plat-link" href="/ig-studio.html">📸 Instagram Studio (Reels, Stories, 3×3)</a>
+      <a class="plat-link active" href="/x-studio.html">𝕏 X (Twitter) Brand &amp; Content Studio</a>
+      <a class="plat-link" href="/etikete-tisk.html">🏷️ Print Labels Studio</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <span class="badge">𝕏 X ONLY · Official HerbaGallus Brand &amp; Content Studio</span>
+    <h1>𝕏 (Twitter) Brand, Banners &amp; 5-Week Drip Queue</h1>
+    <p class="lead">
+      100% authentic to <strong>HerbaGallus</strong> (Slovenian sun-grown hemp, 5% CBD Olive Oil, White Heaven Flowers &amp; Pre-Rolls, 93.4% Salmon Oil Pet Drops &amp; Botanical Balm). Every asset is strictly sized and tagged <strong>𝕏 X ONLY</strong> — zero hashtag spam, zero links in Tweet #1, and avatar-safe 1500×500 headers.
+    </p>
+  </header>
+
+  <nav class="quick-nav" aria-label="Quick navigation">
+    <a href="#sec-profile">01 · Live X Profile &amp; 3 Bios</a>
+    <a href="#sec-banners">02 · 3 Official X Banners (1500×500)</a>
+    <a href="#sec-queue">03 · 16 Ready-to-Post X Queue</a>
+    <a href="#sec-playbook">04 · X Algorithm Growth Playbook</a>
+  </nav>
+
+  <!-- 01 · LIVE X PROFILE PREVIEW & 3 BIOS -->
+  <section class="section-wrap" id="sec-profile">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">01 · Live X Profile Preview &amp; 3 Copy-Paste Bios <span class="x-only-tag">𝕏 X ONLY</span></h2>
+        <p class="sec-sub">Click any bio or banner below to preview it live inside the official X mobile/desktop profile header.</p>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <!-- Live X Profile Mockup -->
+      <div class="x-phone-card">
+        <div class="x-banner-box">
+          <canvas id="cv-profile-banner" width="1500" height="500"></canvas>
+        </div>
+        <div class="x-profile-body">
+          <div class="x-avatar-row">
+            <div class="x-avatar">
+              <img src="/brand/herbagallus-logo-stacked.png" alt="HerbaGallus Avatar">
+            </div>
+            <span class="x-follow-pill">Follow</span>
+          </div>
+          <div class="x-name">HerbaGallus | Botanical CBD <span class="x-verified">✓</span></div>
+          <div class="x-handle">@herbagallus</div>
+          <div class="x-bio-live" id="live-bio-text"></div>
+          <div class="x-meta-row">
+            <span>📍 Šentjernej &amp; Ljubljana, Slovenia</span>
+            <span>🔗 <a href="https://herbagallus.com" target="_blank" rel="noopener">herbagallus.com</a></span>
+            <span>📅 Joined 2026</span>
+          </div>
+          <div class="x-stats-row">
+            <span><strong>42</strong> Following</span>
+            <span><strong>1,280</strong> Followers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio Options + Profile Fields -->
+      <div class="bio-panel">
+        <div class="field-copy-grid">
+          <div class="field-box">
+            <div class="field-box-top">
+              <span>Display Name</span>
+              <button class="copy-btn" onclick="copyLiteral('HerbaGallus | Botanical CBD', this)">Copy</button>
+            </div>
+            <div class="field-val">HerbaGallus | Botanical CBD</div>
+          </div>
+          <div class="field-box">
+            <div class="field-box-top">
+              <span>Location</span>
+              <button class="copy-btn" onclick="copyLiteral('Šentjernej & Ljubljana, Slovenia', this)">Copy</button>
+            </div>
+            <div class="field-val">Šentjernej &amp; Ljubljana, Slovenia</div>
+          </div>
+          <div class="field-box">
+            <div class="field-box-top">
+              <span>Website URL</span>
+              <button class="copy-btn" onclick="copyLiteral('https://herbagallus.com', this)">Copy</button>
+            </div>
+            <div class="field-val">https://herbagallus.com</div>
+          </div>
+        </div>
+
+        <div id="bio-options-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · 3 OFFICIAL X COVER BANNERS (1500x500) -->
+  <section class="section-wrap" id="sec-banners">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">02 · 3 Official X Cover Banners (1500 × 500 px · 3:1) <span class="x-only-tag">𝕏 X ONLY</span></h2>
+        <p class="sec-sub">Engineered with a bottom-left circular avatar safe zone (<code>x: 0–310px, y: 240–500px</code>) so your profile logo never covers text or bottles.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="ghost-btn" id="safezone-btn" onclick="toggleAvatarSafeZone()">⭕ Show Avatar Safe Zone</button>
+        <button class="gold-btn" onclick="downloadAllBanners()">⬇️ Download All 3 Banners</button>
+      </div>
+    </div>
+
+    <div class="banners-list" id="banners-list"></div>
+  </section>
+
+  <!-- 03 · 16 READY-TO-POST X QUEUE -->
+  <section class="section-wrap" id="sec-queue">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">03 · 16 Ready-to-Post X Queue (Slow Drip · 4–5 Weeks) <span class="x-only-tag">𝕏 X ONLY</span></h2>
+        <p class="sec-sub">12 widescreen 16:9 visuals (<code>1600 × 900 px</code>) + 4 high-engagement text/poll tweets. Tweet #1 has zero hashtags &amp; zero links; put the store link in Reply #1.</p>
+      </div>
+      <button class="gold-btn" onclick="downloadAllXCards()">⬇️ Download All 12 X Images (1600×900)</button>
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" onclick="filterQueue('all', this)">All 16</button>
+      <button class="filter-btn" onclick="filterQueue('visual', this)">Visual 16:9 (12)</button>
+      <button class="filter-btn" onclick="filterQueue('text', this)">Text / Polls (4)</button>
+      <button class="filter-btn" onclick="filterQueue('education', this)">Education &amp; Herbs</button>
+      <button class="filter-btn" onclick="filterQueue('product', this)">Product &amp; Shop</button>
+    </div>
+
+    <div class="queue-grid" id="queue-grid"></div>
+  </section>
+
+  <!-- 04 · X ALGORITHM GROWTH PLAYBOOK -->
+  <section class="section-wrap" id="sec-playbook">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">04 · X Algorithm Growth Playbook <span class="x-only-tag">𝕏 X ONLY</span></h2>
+        <p class="sec-sub">Three simple rules to maximize organic reach for HerbaGallus on X without paid ads.</p>
+      </div>
+    </div>
+
+    <div class="playbook-grid">
+      <div class="play-card">
+        <span class="play-num">Rule 01 · Link Placement</span>
+        <h3 class="play-title">Put Links in Reply #1, Never Tweet #1</h3>
+        <p class="play-body">
+          X's feed ranking suppresses outbound-link tweets so users stay on-platform. Always publish <strong>Tweet #1</strong> cleanly with zero URLs, then immediately self-reply with <strong>Reply #1</strong> containing <code>https://herbagallus.com</code> and code <code>DOMA15</code>.
+        </p>
+      </div>
+      <div class="play-card">
+        <span class="play-num">Rule 02 · Clean Formatting</span>
+        <h3 class="play-title">Zero Hashtag Spam</h3>
+        <p class="play-body">
+          Unlike Instagram, hashtags on X signal automated/low-trust posts and hurt dwell time. Every post in this queue uses <strong>0 hashtags</strong> — relying on sharp hooks, white space, and 16:9 widescreen botanical visuals instead.
+        </p>
+      </div>
+      <div class="play-card">
+        <span class="play-num">Rule 03 · 10-Min Daily Habit</span>
+        <h3 class="play-title">10-Minute Daily Reply Routine</h3>
+        <p class="play-body">
+          Spend 10 minutes each morning leaving thoughtful, non-salesy replies under 5–8 larger accounts in <strong>herbalism, longevity, holistic wellness, sleep rituals, and natural pet care</strong>. Value-first replies drive profile clicks to your Pinned Intro &amp; bio link.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const C = {
+      green: '#143428',
+      greenDeep: '#0d221a',
+      gold: '#C6A355',
+      goldLight: '#f0dda8',
+      cream: '#FBF7EE',
+      ink: '#172c23',
+      muted: '#4b5e54'
+    };
+
+    const X_BIOS = [
+      {
+        id: 'bio1',
+        title: '1. Modern Botanical & Evidence-Backed Wellness Authority',
+        text: 'Sun-grown Slovenian botanical CBD 🌿\n5% Full-Spectrum Olive Oil · White Heaven Flowers · Salmon Oil Pet Care.\nLab-verified purity. Small-batch craft.'
+      },
+      {
+        id: 'bio2',
+        title: '2. Ultra-Minimal Luxury Apothecary',
+        text: 'HerbaGallus — Slovenian Botanical Apothecary.\nSun-grown hemp, CO₂-extracted 5% CBD oils & whole-flower craft.\nŠentjernej · Ljubljana.'
+      },
+      {
+        id: 'bio3',
+        title: '3. Founder / Herbal Craft & Sourcing Story',
+        text: 'Hand-inspected in Šentjernej, Slovenia.\nWe grow outdoor hemp under real sun, pair it with 93.4% BIO olive or salmon oil & verify every batch.'
+      }
+    ];
+
+    let activeBioId = 'bio1';
+    let activeProfileBannerIdx = 0;
+    let showSafeZone = false;
+
+    const IMG_PATHS = {
+      logoStacked: '/brand/herbagallus-logo-stacked.png',
+      mark: '/brand/herbagallus-mark.png',
+      hempGold: '/brand/herbagallus-hemp-gold.png',
+      oil: '/products/herbagallus-cbd-oil-premium.jpg',
+      prerolls: '/products/herbagallus-cbd-prerolls-front-back.jpg',
+      flower: '/products/herbagallus-cbd-flower-premium.jpg',
+      pet: '/products/herbagallus-cbd-pet-oil-premium.jpg',
+      balm: '/products/herbagallus-cbd-balm-en.png',
+      farmRows: '/farm/farm-rows-golden.jpg',
+      farmLoupe: '/farm/farm-loupe-check.jpg',
+      farmMacro: '/farm/farm-cola-macro-purple.jpg',
+      farmSunbeams: '/farm/farm-harvest-sunbeams.jpg',
+      farmFrost: '/farm/farm-white-heaven-frost.jpg',
+      farmTeam: '/farm/farm-team-sunset.jpg'
+    };
+
+    const IMGS = {};
+
+    function loadImg(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function rr(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function drawCover(ctx, img, x, y, w, h, alignY = 0.5) {
+      if (!img) return;
+      const ir = img.width / img.height;
+      const tr = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (ir > tr) {
+        sw = img.height * tr;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / tr;
+        sy = (img.height - sh) * alignY;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawWrapped(ctx, text, x, y, maxW, lineH, align = 'left') {
+      const words = String(text).split(' ');
+      let line = '';
+      let cy = y;
+      ctx.textAlign = align;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, cy);
+          line = w;
+          cy += lineH;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, cy);
+      ctx.textAlign = 'left';
+      return cy;
+    }
+
+    function drawAvatarSafeOverlay(ctx) {
+      if (!showSafeZone) return;
+      ctx.save();
+      ctx.fillStyle = 'rgba(29, 155, 240, 0.24)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.arc(165, 430, 138, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('AVATAR SAFE ZONE', 165, 392);
+      ctx.restore();
+    }
+
+    const BANNERS = [
+      {
+        id: 'banner1',
+        title: 'Banner 1 · Hero Product Showcase (Oil 5% & Pre-Rolls)',
+        file: 'herbagallus-x-banner-01-hero-1500x500.png',
+        render(ctx) {
+          const W = 1500, H = 500;
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#0e261d');
+          g.addColorStop(0.55, '#143428');
+          g.addColorStop(1, '#0b1c15');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle gold radial glow on right
+          const glow = ctx.createRadialGradient(1180, 250, 40, 1180, 250, 420);
+          glow.addColorStop(0, 'rgba(198,163,85,0.22)');
+          glow.addColorStop(1, 'rgba(198,163,85,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, W, H);
+
+          if (IMGS.hempGold) {
+            ctx.save();
+            ctx.globalAlpha = 0.22;
+            const sh = 520, sw = sh * (IMGS.hempGold.width / IMGS.hempGold.height);
+            ctx.drawImage(IMGS.hempGold, 780, -10, sw, sh);
+            ctx.restore();
+          }
+
+          // Headline & Copy positioned cleanly in safe zone (x >= 335, away from bottom-left avatar)
+          ctx.fillStyle = C.goldLight;
+          ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('SLOVENIAN BOTANICAL APOTHECARY', 340, 118);
+
+          ctx.fillStyle = C.cream;
+          ctx.font = '700 54px "Playfair Display", Georgia, serif';
+          ctx.fillText('From Slovenian Sun', 340, 186);
+          ctx.fillStyle = C.gold;
+          ctx.font = 'italic 700 54px "Playfair Display", Georgia, serif';
+          ctx.fillText('to Calm Daily Balance.', 340, 250);
+
+          ctx.fillStyle = '#cfe0d6';
+          ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+          drawWrapped(ctx, '5% Full-Spectrum CBD in 93.4% BIO Olive Oil · White Heaven Craft', 340, 298, 570, 28, 'left');
+
+          // Pill tags
+          ['CO₂ Extracted', 'Lab Verified', 'GLS 1–2 Day EU'].forEach((lbl, idx) => {
+            const px = 340 + idx * 172;
+            rr(ctx, px, 362, 158, 38, 19);
+            ctx.fillStyle = 'rgba(251, 247, 238, 0.08)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(198, 163, 85, 0.55)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = C.goldLight;
+            ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(lbl, px + 79, 386);
+          });
+          ctx.textAlign = 'left';
+
+          // Real Product Cards on right
+          if (IMGS.oil) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 24;
+            rr(ctx, 945, 58, 240, 384, 18);
+            ctx.clip();
+            drawCover(ctx, IMGS.oil, 945, 58, 240, 384, 0.5);
+            ctx.restore();
+            rr(ctx, 945, 58, 240, 384, 18);
+            ctx.strokeStyle = 'rgba(198,163,85,0.65)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          if (IMGS.prerolls) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 24;
+            rr(ctx, 1205, 82, 245, 336, 18);
+            ctx.clip();
+            drawCover(ctx, IMGS.prerolls, 1205, 82, 245, 336, 0.5);
+            ctx.restore();
+            rr(ctx, 1205, 82, 245, 336, 18);
+            ctx.strokeStyle = 'rgba(198,163,85,0.65)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          drawAvatarSafeOverlay(ctx);
+        }
+      },
+      {
+        id: 'banner2',
+        title: 'Banner 2 · Editorial Botanical Minimalist (Sun-Grown Craft)',
+        file: 'herbagallus-x-banner-02-botanical-1500x500.png',
+        render(ctx) {
+          const W = 1500, H = 500;
+          ctx.fillStyle = C.cream;
+          ctx.fillRect(0, 0, W, H);
+
+          // Right-half real farm sunset photo with smooth cream fade
+          if (IMGS.farmRows) {
+            drawCover(ctx, IMGS.farmRows, 760, 0, 740, 500, 0.45);
+            const fade = ctx.createLinearGradient(760, 0, 1140, 0);
+            fade.addColorStop(0, C.cream);
+            fade.addColorStop(1, 'rgba(251,247,238,0)');
+            ctx.fillStyle = fade;
+            ctx.fillRect(760, 0, 380, 500);
+          }
+
+          // Top forest bar accent
+          ctx.fillStyle = C.green;
+          ctx.fillRect(0, 0, W, 10);
+
+          // Gold botanical stalk left-center (clear of avatar circle)
+          if (IMGS.hempGold) {
+            ctx.save();
+            ctx.globalAlpha = 0.28;
+            const sh = 460, sw = sh * (IMGS.hempGold.width / IMGS.hempGold.height);
+            ctx.drawImage(IMGS.hempGold, 220, 20, sw, sh);
+            ctx.restore();
+          }
+
+          // Typography safely right of x=340 and left of x=940
+          ctx.fillStyle = C.gold;
+          ctx.font = '800 17px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('ŠENTJERNEJ · OUTDOOR CULTIVATION', 350, 118);
+
+          ctx.fillStyle = C.green;
+          ctx.font = '700 54px "Playfair Display", Georgia, serif';
+          ctx.fillText('Pure Herbs. Real Sun.', 350, 188);
+
+          ctx.fillStyle = C.ink;
+          ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+          drawWrapped(ctx, 'Hand-trimmed hemp flowers & cold-pressed carrier oils. Zero artificial additives · 100% transparent batch lab reports.', 350, 240, 570, 30, 'left');
+
+          rr(ctx, 350, 336, 280, 46, 23);
+          ctx.fillStyle = C.green;
+          ctx.fill();
+          ctx.fillStyle = C.goldLight;
+          ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('HERBAGALLUS.COM', 490, 365);
+          ctx.textAlign = 'left';
+
+          drawAvatarSafeOverlay(ctx);
+        }
+      },
+      {
+        id: 'banner3',
+        title: 'Banner 3 · Full Lineup Panorama (4 Core Products)',
+        file: 'herbagallus-x-banner-03-lineup-1500x500.png',
+        render(ctx) {
+          const W = 1500, H = 500;
+          ctx.fillStyle = '#0e221a';
+          ctx.fillRect(0, 0, W, H);
+
+          // Left cream block top-left only (above avatar)
+          ctx.fillStyle = C.cream;
+          ctx.fillRect(0, 0, 560, 225);
+          ctx.fillStyle = C.gold;
+          ctx.fillRect(0, 225, 560, 5);
+
+          if (IMGS.mark) {
+            const mh = 76, mw = mh * (IMGS.mark.width / IMGS.mark.height);
+            ctx.drawImage(IMGS.mark, 44, 34, mw, mh);
+          }
+          ctx.fillStyle = C.green;
+          ctx.font = '700 38px "Playfair Display", Georgia, serif';
+          ctx.fillText('HerbaGallus', 150, 82);
+          ctx.fillStyle = C.muted;
+          ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('FULL BOTANICAL LINEUP · SLOVENIA', 150, 112);
+
+          ctx.fillStyle = C.ink;
+          ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Oils · Flowers · Pre-Rolls · Pet Care', 48, 178);
+
+          // Safe-zone right-of-avatar tagline (cleanly inside x=335..575)
+          ctx.fillStyle = C.goldLight;
+          ctx.font = '700 22px "Playfair Display", Georgia, serif';
+          ctx.fillText('15% Off First Order', 335, 322);
+          ctx.fillStyle = '#cfe0d6';
+          ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Code: DOMA15', 335, 356);
+          ctx.fillStyle = C.gold;
+          ctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('herbagallus.com', 335, 384);
+
+          // 4 Real Product Cards across right 900px
+          const cards = [
+            { img: IMGS.oil, lbl: '5% CBD Oil' },
+            { img: IMGS.prerolls, lbl: 'Pre-Rolls' },
+            { img: IMGS.flower, lbl: 'White Heaven' },
+            { img: IMGS.pet, lbl: 'Pet 5% Salmon' }
+          ];
+          cards.forEach((item, i) => {
+            const cx = 595 + i * 220;
+            const cy = 54;
+            const cw = 200, ch = 350;
+            ctx.save();
+            rr(ctx, cx, cy, cw, ch, 16);
+            ctx.clip();
+            if (item.img) drawCover(ctx, item.img, cx, cy, cw, ch, 0.5);
+            ctx.restore();
+            rr(ctx, cx, cy, cw, ch, 16);
+            ctx.strokeStyle = 'rgba(198,163,85,0.6)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Label pill under each card
+            rr(ctx, cx + 18, cy + ch + 14, cw - 36, 34, 17);
+            ctx.fillStyle = C.green;
+            ctx.fill();
+            ctx.strokeStyle = C.gold;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.fillStyle = C.goldLight;
+            ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(item.lbl, cx + cw / 2, cy + ch + 36);
+          });
+          ctx.textAlign = 'left';
+          drawAvatarSafeOverlay(ctx);
+        }
+      }
+    ];
+
+    const X_QUEUE = [
+      {
+        id: 'x1',
+        type: 'visual',
+        cat: 'product',
+        drip: 'Week 1 · Day 1',
+        intent: '📌 PINNED INTRO',
+        goal: 'Introduce HerbaGallus as Slovenia’s authentic sun-grown botanical CBD apothecary.',
+        file: 'herbagallus-x-01-pinned-intro-1600x900.png',
+        tweet1: 'Most CBD on the market is mass-produced indoors with cheap carrier oils.\n\nWe do the opposite in Šentjernej, Slovenia:\n• Outdoor hemp grown under real sun\n• Hand-inspected with a magnifying loupe\n• Cold-pressed BIO olive & salmon oil\n• Batch-tested purity\n\nMeet HerbaGallus.',
+        reply1: 'Explore our full Slovenian botanical lineup at https://herbagallus.com — use code DOMA15 for 15% off your first order.',
+        render(ctx) {
+          drawSplitVisual(ctx, IMGS.farmRows, IMGS.oil, 'PINNED · HERBAGALLUS', 'Sun-Grown in Slovenia.', 'Crafted for Daily Calm.', '5% Full-Spectrum CBD · 93.4% BIO Olive Oil · Lab Verified');
+        }
+      },
+      {
+        id: 'x2',
+        type: 'visual',
+        cat: 'education',
+        drip: 'Week 1 · Day 3',
+        intent: '🌿 INGREDIENT SCIENCE',
+        goal: 'Educate buyers on why cold-pressed extra virgin olive oil beats cheap refined MCT.',
+        file: 'herbagallus-x-02-olive-oil-science-1600x900.png',
+        tweet1: 'Your CBD oil is 93.4% carrier oil.\n\nYet most brands never talk about what’s inside that 93.4%.\n\nWe pair 500 mg full-spectrum Cannabis sativa L. extract with cold-pressed BIO extra virgin olive oil — rich in natural polyphenols and oleic acid for clean absorption.',
+        reply1: 'See the full ingredient breakdown & lab standards: https://herbagallus.com/products',
+        render(ctx) {
+          drawDarkEditorial(ctx, IMGS.oil, 'INGREDIENT SCIENCE · 93.4% CARRIER', 'Why Olive Oil Matters.', 'Full-spectrum cannabinoids are fat-soluble. Cold-pressed BIO extra virgin olive oil delivers natural polyphenols without industrial solvents.', '500 mg CBD · THC < 0.2% · 10 ml');
+        }
+      },
+      {
+        id: 'x3',
+        type: 'text',
+        cat: 'education',
+        drip: 'Week 1 · Day 5',
+        intent: '⚡ MYTH BUSTER',
+        goal: 'Spark discussion around outdoor sun-grown terpenes vs sterile indoor isolates.',
+        file: null,
+        tweet1: 'Unpopular opinion in wellness:\n\n“Pure 99% CBD isolate” is often worse than a lower-percentage full-spectrum oil.\n\nNature built hemp with minor cannabinoids (CBG, CBC) and terpenes like β-caryophyllene & myrcene working together.\n\nWhole-plant synergy beats stripped powder.',
+        reply1: 'We keep the natural plant spectrum intact in our 5% drops: https://herbagallus.com/products',
+        poll: null
+      },
+      {
+        id: 'x4',
+        type: 'visual',
+        cat: 'education',
+        drip: 'Week 2 · Day 1',
+        intent: '🧪 QUALITY & SOURCING',
+        goal: 'Build trust with real photography of hand-inspection prior to harvest.',
+        file: 'herbagallus-x-04-loupe-sourcing-1600x900.png',
+        tweet1: 'We don’t guess harvest timing by calendar dates.\n\nEvery field row is checked by hand with a botanical loupe before cutting — waiting for peak trichome maturity and natural terpene density.\n\nSmall-batch farming takes longer. You taste the difference.',
+        reply1: 'From our Slovenian fields straight to your door in 1–2 days: https://herbagallus.com',
+        render(ctx) {
+          drawSplitVisual(ctx, IMGS.farmLoupe, IMGS.farmMacro, 'SOURCING & PURITY', 'Checked by Hand.', 'Never Rushed.', 'Manual trichome inspection in Šentjernej before every harvest.');
+        }
+      },
+      {
+        id: 'x5',
+        type: 'visual',
+        cat: 'product',
+        drip: 'Week 2 · Day 3',
+        intent: '🚀 SHOP CTA',
+        goal: 'Launch spotlight for tobacco-free White Heaven CBD Pre-Rolls (€11).',
+        file: 'herbagallus-x-05-prerolls-1600x900.png',
+        tweet1: '100% whole outdoor flowers.\n0% tobacco. 0% nicotine. 0% shake.\n\nOur White Heaven CBD Pre-Rolls (3 × 0.7 g) come in a matte-black freshness pouch with a clear window so you can see the flower before you open it.\n\n€11 for 3 hand-filled rolls.',
+        reply1: 'Grab White Heaven CBD Pre-Rolls (€11) with fast EU GLS shipping: https://herbagallus.com/products',
+        render(ctx) {
+          drawDarkEditorial(ctx, IMGS.prerolls, 'NEW ARRIVAL · WHITE HEAVEN', 'Pure Flower. Zero Tobacco.', '3 hand-filled unbleached rolls from 100% Slovenian outdoor White Heaven flowers (6–9% CBD, THC < 0.3%).', '3 pcs (2.1 g) · €11.00');
+        }
+      },
+      {
+        id: 'x6',
+        type: 'text',
+        cat: 'education',
+        drip: 'Week 2 · Day 5',
+        intent: '📊 X POLL',
+        goal: 'Drive comments and engagement on evening wellness habits.',
+        file: null,
+        tweet1: 'Quick wellness check:\n\nWhen do you reach for botanical calm most during the week?',
+        reply1: 'Whatever your ritual looks like, explore clean Slovenian CBD at https://herbagallus.com',
+        poll: ['Morning focus before work', 'Evening wind-down after screens', 'Post-training recovery', 'Only on high-stress days']
+      },
+      {
+        id: 'x7',
+        type: 'visual',
+        cat: 'product',
+        drip: 'Week 3 · Day 1',
+        intent: '🌿 INGREDIENT SCIENCE',
+        goal: 'Showcase the 93.4% Cold-Pressed Salmon Oil Pet CBD formula & safety.',
+        file: 'herbagallus-x-07-pet-salmon-1600x900.png',
+        tweet1: 'Never put essential oils on your pet’s CBD.\n\nOur Pet 5% CBD Oil is formulated exclusively with:\n• 93.4% cold-pressed salmon oil (Omega-3 & 6)\n• 500 mg full-spectrum hemp extract\n• Zero essential oils, dyes, or preservatives\n\nExternal care only. Clean & gentle.',
+        reply1: 'Check the full Pet 5% Salmon Oil composition here: https://herbagallus.com/products',
+        render(ctx) {
+          drawCreamShowcase(ctx, IMGS.pet, 'FOR PETS · SALMON OIL 93.4%', 'Clean Care for Dogs & Cats.', '500 mg full-spectrum CBD paired with Omega-3 & 6 rich cold-pressed salmon oil. Free from essential oils & preservatives.', 'External Use Only · 10 ml · €31.00');
+        }
+      },
+      {
+        id: 'x8',
+        type: 'visual',
+        cat: 'education',
+        drip: 'Week 3 · Day 3',
+        intent: '⚡ MYTH BUSTER',
+        goal: 'Clarify the difference between CBD (<0.2% THC) and intoxicating cannabis.',
+        file: 'herbagallus-x-08-myth-thc-1600x900.png',
+        tweet1: 'Myth: “Full-spectrum CBD gets you high.”\n\nFact: EU-compliant industrial hemp oils contain < 0.2% THC.\n\nYou get the natural botanical entourage of cannabinoids and terpenes — with a clear head for work, driving, and daily life.',
+        reply1: 'View our transparent EU compliance & lab documentation: https://herbagallus.com/lab-reports',
+        render(ctx) {
+          drawDarkEditorial(ctx, IMGS.farmFrost, 'MYTH BUSTER · EU COMPLIANT', 'Clarity Without the High.', 'Full-spectrum botanical extracts preserve natural plant terpenes while keeping THC strictly below 0.2% (oils) and 0.3% (flowers).', 'Non-Intoxicating · Clear-Headed Calm');
+        }
+      },
+      {
+        id: 'x9',
+        type: 'visual',
+        cat: 'product',
+        drip: 'Week 3 · Day 5',
+        intent: '✨ DAILY RITUAL',
+        goal: 'Position the 5% CBD Olive Oil as an effortless 60-second evening ritual.',
+        file: 'herbagallus-x-09-evening-ritual-1600x900.png',
+        tweet1: 'My 60-second evening reset:\n\n1. Put the phone in another room\n2. Shake the amber bottle\n3. 2–4 drops of 5% CBD under the tongue\n4. Slow nasal breathing for 60 seconds\n\nNo complex stack. Just a consistent botanical cue that the workday is over.',
+        reply1: 'Start your evening ritual with 15% off (code DOMA15): https://herbagallus.com',
+        render(ctx) {
+          drawCreamShowcase(ctx, IMGS.oil, 'DAILY RITUAL · 60 SECONDS', 'Your Evening Reset, Simplified.', '2–4 drops of 5% full-spectrum CBD in BIO extra virgin olive oil. Calm, steady, and grounded.', '10 ml · 500 mg CBD · €31.00');
+        }
+      },
+      {
+        id: 'x10',
+        type: 'text',
+        cat: 'education',
+        drip: 'Week 4 · Day 1',
+        intent: '🧪 QUALITY & SOURCING',
+        goal: 'Show radical transparency around batch testing & Slovenian origin.',
+        file: null,
+        tweet1: 'Before you buy any herbal oil online, ask 3 questions:\n\n1. Where was the plant actually grown?\n2. What is the other 95% of the bottle made of?\n3. Can you inspect a real batch certificate?\n\nIf a brand hides any of those three, keep scrolling.',
+        reply1: 'Every HerbaGallus batch is grown in Slovenia and lab-verified: https://herbagallus.com/lab-reports',
+        poll: null
+      },
+      {
+        id: 'x11',
+        type: 'visual',
+        cat: 'product',
+        drip: 'Week 4 · Day 3',
+        intent: '🚀 SHOP CTA',
+        goal: 'Highlight White Heaven whole flowers across 3g, 5g, 10g & 25g tiers.',
+        file: 'herbagallus-x-11-white-heaven-1600x900.png',
+        tweet1: 'White Heaven Outdoor Flowers — slowly cured for rich natural aroma.\n\n• 6–9% natural CBD\n• Hand-trimmed whole buds\n• 3 g, 5 g, 10 g & 25 g packs\n\nOur 25 g pack drops the price to €2.24/g with free shipping included.',
+        reply1: 'Choose your White Heaven pack (3 g to 25 g) at https://herbagallus.com/products',
+        render(ctx) {
+          drawDarkEditorial(ctx, IMGS.flower, 'OUTDOOR FLOWER · WHITE HEAVEN', 'Whole Buds. Slow Cured.', '6–9% natural CBD with rich myrcene, pinene, and limonene aroma. Available in 3 g, 5 g, 10 g & 25 g.', 'From €11.90 · Free Shipping on 25 g');
+        }
+      },
+      {
+        id: 'x12',
+        type: 'visual',
+        cat: 'education',
+        drip: 'Week 4 · Day 5',
+        intent: '🌿 INGREDIENT SCIENCE',
+        goal: 'Build anticipation for the water-free Botanical CBD Relaxing Balm (50 ml).',
+        file: 'herbagallus-x-12-balm-preview-1600x900.png',
+        tweet1: 'Coming soon to the HerbaGallus apothecary:\n\nWater-free CBD Relaxing Balm (50 ml).\n\n• 45% organic shea & mango butter\n• 25% cold-pressed hemp seed oil\n• Calendula, true lavender & chamomile\n• 0% THC · Zero parabens or synthetic fragrance',
+        reply1: 'Preview our upcoming 50 ml Botanical Balm & full store: https://herbagallus.com/products',
+        render(ctx) {
+          drawCreamShowcase(ctx, IMGS.balm, 'COMING SOON · 50 ML APOTHECARY BALM', 'Water-Free Botanical Care.', 'Organic shea & mango butter blended with calendula, lavender, chamomile, and THC-free CBD.', '0% Water · 0% Parabens · 50 ml');
+        }
+      },
+      {
+        id: 'x13',
+        type: 'visual',
+        cat: 'education',
+        drip: 'Week 5 · Day 1',
+        intent: '🧪 QUALITY & SOURCING',
+        goal: 'Showcase authentic outdoor harvest sunbeams & human craftsmanship.',
+        file: 'herbagallus-x-13-harvest-craft-1600x900.png',
+        tweet1: 'Real soil. Real rain. Real Slovenian sun.\n\nNo artificial grow lights running 24 hours a day. Outdoor cultivation lets the plant develop a richer, more natural terpene profile every autumn.',
+        reply1: 'Read our Slovenian farming story & quality standards: https://herbagallus.com',
+        render(ctx) {
+          drawSplitVisual(ctx, IMGS.farmSunbeams, IMGS.farmTeam, 'OUTDOOR HERITAGE', 'Grown Under Real Sun.', 'Harvested by Hand.', 'Authentic Slovenian outdoor hemp from Šentjernej.');
+        }
+      },
+      {
+        id: 'x14',
+        type: 'text',
+        cat: 'product',
+        drip: 'Week 5 · Day 2',
+        intent: '📊 X POLL',
+        goal: 'Gather direct customer feedback on preferred format & future drops.',
+        file: null,
+        tweet1: 'Quick question for our community — what format do you prefer most for daily botanical routines?',
+        reply1: 'All four are crafted in Slovenia — browse the collection at https://herbagallus.com/products',
+        poll: ['5% Full-Spectrum Drops (Olive Oil)', 'Whole Flowers (White Heaven)', 'Tobacco-Free Pre-Rolls', 'Botanical Balm (50 ml)']
+      },
+      {
+        id: 'x15',
+        type: 'visual',
+        cat: 'product',
+        drip: 'Week 5 · Day 4',
+        intent: '🚀 SHOP CTA',
+        goal: 'Highlight physical Ljubljana Vodnikov trg presence + fast EU online delivery.',
+        file: 'herbagallus-x-15-ljubljana-gls-1600x900.png',
+        tweet1: 'Two ways to get HerbaGallus:\n\n1. Visit us in person at Vodnikov trg in Ljubljana\n2. Order online with fast 1–2 day GLS delivery (free shipping over €50)\n\nFirst-time buyers save 15% with code DOMA15.',
+        reply1: 'Order online in 30 seconds at https://herbagallus.com (Code: DOMA15 for -15%)',
+        render(ctx) {
+          drawDarkEditorial(ctx, IMGS.oil, 'LJUBLJANA & EU DELIVERY', 'Local Roots. Fast Delivery.', 'Meet us at Vodnikov trg in Ljubljana or get 1–2 day GLS shipping across Slovenia & the EU.', 'Code DOMA15 = -15% First Order');
+        }
+      },
+      {
+        id: 'x16',
+        type: 'visual',
+        cat: 'product',
+        drip: 'Week 5 · Day 5',
+        intent: '🚀 SHOP CTA',
+        goal: 'Invite creators, wellness advocates & affiliates to the HerbaGallus Partner Program.',
+        file: 'herbagallus-x-16-partners-1600x900.png',
+        tweet1: 'Do you create honest content around herbalism, wellness, or slow living?\n\nOur HerbaGallus Partner Program gives you:\n• Your own custom follower discount code\n• Transparent commission on every order\n• Authentic Slovenian botanical products\n\nTakes 60 seconds to apply.',
+        reply1: 'Apply to the HerbaGallus Partner Program here: https://herbagallus.com/partners',
+        render(ctx) {
+          drawCreamShowcase(ctx, IMGS.prerolls, 'PARTNER PROGRAM · CREATORS', 'Share Real Botanical Craft.', 'Custom follower discount codes, transparent commissions, and 100% Slovenian sun-grown products.', 'Apply in 60s · herbagallus.com/partners');
+        }
+      }
+    ];
+
+    function drawSplitVisual(ctx, leftImg, rightImg, eyebrow, h1, h2, sub) {
+      const W = 1600, H = 900;
+      ctx.fillStyle = C.greenDeep;
+      ctx.fillRect(0, 0, W, H);
+
+      if (leftImg) {
+        drawCover(ctx, leftImg, 0, 0, 820, 900, 0.45);
+        const fade = ctx.createLinearGradient(500, 0, 840, 0);
+        fade.addColorStop(0, 'rgba(13,34,26,0)');
+        fade.addColorStop(1, C.greenDeep);
+        ctx.fillStyle = fade;
+        ctx.fillRect(500, 0, 340, 900);
+      }
+
+      if (rightImg) {
+        ctx.save();
+        rr(ctx, 1140, 110, 390, 680, 26);
+        ctx.clip();
+        drawCover(ctx, rightImg, 1140, 110, 390, 680, 0.5);
+        ctx.restore();
+        rr(ctx, 1140, 110, 390, 680, 26);
+        ctx.strokeStyle = 'rgba(198,163,85,0.7)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      // Left-center editorial card
+      ctx.save();
+      rr(ctx, 56, 56, 1040, 788, 28);
+      ctx.fillStyle = 'rgba(13, 34, 26, 0.72)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(198,163,85,0.35)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      if (IMGS.mark) {
+        const mh = 78, mw = mh * (IMGS.mark.width / IMGS.mark.height);
+        ctx.drawImage(IMGS.mark, 102, 102, mw, mh);
+      }
+
+      ctx.fillStyle = C.goldLight;
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(eyebrow, 200, 148);
+
+      ctx.fillStyle = C.cream;
+      ctx.font = '700 74px "Playfair Display", Georgia, serif';
+      ctx.fillText(h1, 102, 340);
+      ctx.fillStyle = C.gold;
+      ctx.font = 'italic 700 72px "Playfair Display", Georgia, serif';
+      ctx.fillText(h2, 102, 426);
+
+      ctx.fillStyle = '#dce8e1';
+      ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+      drawWrapped(ctx, sub, 102, 515, 930, 38, 'left');
+
+      // Bottom brand pill
+      rr(ctx, 102, 725, 330, 56, 28);
+      ctx.fillStyle = C.gold;
+      ctx.fill();
+      ctx.fillStyle = C.greenDeep;
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('HERBAGALLUS.COM', 267, 760);
+      ctx.textAlign = 'left';
+    }
+
+    function drawDarkEditorial(ctx, img, eyebrow, headline, body, footerPill) {
+      const W = 1600, H = 900;
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#0f271e');
+      g.addColorStop(1, '#143428');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      if (IMGS.hempGold) {
+        ctx.save();
+        ctx.globalAlpha = 0.14;
+        const sh = 920, sw = sh * (IMGS.hempGold.width / IMGS.hempGold.height);
+        ctx.drawImage(IMGS.hempGold, 760, -10, sw, sh);
+        ctx.restore();
+      }
+
+      // Framed right product photo
+      if (img) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 32;
+        rr(ctx, 960, 80, 560, 740, 28);
+        ctx.clip();
+        drawCover(ctx, img, 960, 80, 560, 740, 0.5);
+        ctx.restore();
+        rr(ctx, 960, 80, 560, 740, 28);
+        ctx.strokeStyle = C.gold;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      // Top mark + eyebrow
+      if (IMGS.mark) {
+        const mh = 70, mw = mh * (IMGS.mark.width / IMGS.mark.height);
+        ctx.drawImage(IMGS.mark, 90, 86, mw, mh);
+      }
+      ctx.fillStyle = C.goldLight;
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(eyebrow, 180, 128);
+
+      ctx.fillStyle = C.cream;
+      ctx.font = '700 72px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, headline, 90, 290, 800, 86, 'left');
+
+      ctx.fillStyle = '#d3e2d9';
+      ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
+      drawWrapped(ctx, body, 90, 468, 800, 44, 'left');
+
+      // Bottom spec bar
+      rr(ctx, 90, 730, 620, 66, 33);
+      ctx.fillStyle = 'rgba(251, 247, 238, 0.08)';
+      ctx.fill();
+      ctx.strokeStyle = C.gold;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = C.goldLight;
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(footerPill, 124, 771);
+    }
+
+    function drawCreamShowcase(ctx, img, eyebrow, headline, body, footerPill) {
+      const W = 1600, H = 900;
+      ctx.fillStyle = C.cream;
+      ctx.fillRect(0, 0, W, H);
+
+      // Bottom forest-green anchor band matching official HerbaGallus packaging
+      ctx.fillStyle = C.green;
+      ctx.fillRect(0, 745, W, 155);
+      ctx.fillStyle = C.gold;
+      ctx.fillRect(0, 741, W, 6);
+
+      // Product photo on left
+      if (img) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(20,52,40,0.28)';
+        ctx.shadowBlur = 28;
+        rr(ctx, 84, 76, 560, 620, 26);
+        ctx.clip();
+        drawCover(ctx, img, 84, 76, 560, 620, 0.5);
+        ctx.restore();
+        rr(ctx, 84, 76, 560, 620, 26);
+        ctx.strokeStyle = C.gold;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      if (IMGS.logoStacked) {
+        const lh = 92, lw = lh * (IMGS.logoStacked.width / IMGS.logoStacked.height);
+        ctx.drawImage(IMGS.logoStacked, 710, 76, lw, lh);
+      }
+
+      ctx.fillStyle = C.gold;
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(eyebrow, 710, 224);
+
+      ctx.fillStyle = C.green;
+      ctx.font = '700 66px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, headline, 710, 315, 810, 78, 'left');
+
+      ctx.fillStyle = C.ink;
+      ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+      drawWrapped(ctx, body, 710, 495, 800, 42, 'left');
+
+      // Green footer strip text
+      ctx.fillStyle = C.goldLight;
+      ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(footerPill, 84, 832);
+      ctx.fillStyle = C.cream;
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('herbagallus.com', 1516, 832);
+      ctx.textAlign = 'left';
+    }
+
+    function renderProfileUI() {
+      const bio = X_BIOS.find(b => b.id === activeBioId) || X_BIOS[0];
+      document.getElementById('live-bio-text').textContent = bio.text;
+
+      document.getElementById('bio-options-list').innerHTML = X_BIOS.map(b => `
+        <div class="bio-option ${b.id === activeBioId ? 'active' : ''}" onclick="selectBio('${b.id}')">
+          <div class="bio-option-head">
+            <span class="bio-option-title">${b.title}</span>
+            <div onclick="event.stopPropagation()">
+              <span class="bio-chars">${b.text.length}/160 chars ✓</span>
+              <button class="copy-btn" onclick="copyLiteral(${JSON.stringify(b.text)}, this)">Copy Bio</button>
+            </div>
+          </div>
+          <div class="bio-option-text">${b.text}</div>
+        </div>
+      `).join('');
+
+      const profCanvas = document.getElementById('cv-profile-banner');
+      if (profCanvas && BANNERS[activeProfileBannerIdx]) {
+        const pctx = profCanvas.getContext('2d');
+        BANNERS[activeProfileBannerIdx].render(pctx);
+      }
+    }
+
+    function selectBio(id) {
+      activeBioId = id;
+      renderProfileUI();
+    }
+
+    function previewBannerOnProfile(idx) {
+      activeProfileBannerIdx = idx;
+      renderProfileUI();
+      document.getElementById('sec-profile').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleAvatarSafeZone() {
+      showSafeZone = !showSafeZone;
+      const btn = document.getElementById('safezone-btn');
+      if (btn) btn.textContent = showSafeZone ? '⭕ Hide Avatar Safe Zone' : '⭕ Show Avatar Safe Zone';
+      renderBanners();
+    }
+
+    function renderBanners() {
+      const wrap = document.getElementById('banners-list');
+      if (!wrap.children.length) {
+        wrap.innerHTML = BANNERS.map((b, idx) => `
+          <div class="banner-card">
+            <div class="banner-top">
+              <div class="banner-name">
+                <span>${b.title}</span>
+                <span class="x-only-tag">𝕏 X ONLY · 1500×500</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="ghost-btn" onclick="previewBannerOnProfile(${idx})">👁️ Preview on X Profile</button>
+                <button class="gold-btn" onclick="downloadCanvas('cv-${b.id}', '${b.file}')">⬇️ Download PNG</button>
+              </div>
+            </div>
+            <div class="banner-canvas-wrap">
+              <canvas id="cv-${b.id}" width="1500" height="500"></canvas>
+            </div>
+          </div>
+        `).join('');
+      }
+      BANNERS.forEach(b => {
+        const c = document.getElementById('cv-' + b.id);
+        if (c) b.render(c.getContext('2d'));
+      });
+      renderProfileUI();
+    }
+
+    function renderQueue() {
+      const grid = document.getElementById('queue-grid');
+      grid.innerHTML = X_QUEUE.map((q, idx) => `
+        <article class="x-post-card" data-type="${q.type}" data-cat="${q.cat}">
+          <div class="x-post-head">
+            <div class="x-post-badges">
+              <span class="x-only-tag">𝕏 X ONLY</span>
+              <span class="intent-pill">${q.intent}</span>
+              <span class="drip-pill">${q.drip}</span>
+            </div>
+            ${q.type === 'visual'
+              ? `<button class="gold-btn" style="padding:6px 11px;font-size:11px;" onclick="downloadCanvas('cv-${q.id}', '${q.file}')">⬇️ PNG 16:9</button>`
+              : `<span class="drip-pill">${q.poll ? '📊 X Poll' : '✍️ Text Post'}</span>`
+            }
+          </div>
+
+          <div class="intended-line"><strong>Intended For:</strong> ${q.goal}</div>
+
+          ${q.type === 'visual' ? `
+            <div class="x-card-canvas-wrap">
+              <canvas id="cv-${q.id}" width="1600" height="900"></canvas>
+            </div>
+          ` : q.poll ? `
+            <div class="poll-preview">
+              <div style="font-size:11px;font-weight:800;color:#7dd3fc;">📊 X POLL OPTIONS (24h duration recommended)</div>
+              ${q.poll.map(opt => `<div class="poll-opt">${opt}</div>`).join('')}
+            </div>
+          ` : ''}
+
+          <div class="tweet-box">
+            <div class="tweet-box-head">
+              <span>Tweet #1 (Main Post · 0 Hashtags · 0 Links)</span>
+              <button class="copy-btn" onclick="copyLiteral(${JSON.stringify(q.tweet1)}, this)">Copy Tweet #1</button>
+            </div>
+            <div class="tweet-text">${q.tweet1}</div>
+          </div>
+
+          <div class="tweet-box reply">
+            <div class="tweet-box-head">
+              <span>Reply #1 (Shop Link Drop)</span>
+              <button class="copy-btn" onclick="copyLiteral(${JSON.stringify(q.reply1)}, this)">Copy Reply #1</button>
+            </div>
+            <div class="tweet-text">${q.reply1}</div>
+          </div>
+        </article>
+      `).join('');
+
+      X_QUEUE.forEach(q => {
+        if (q.type === 'visual') {
+          const c = document.getElementById('cv-' + q.id);
+          if (c) q.render(c.getContext('2d'));
+        }
+      });
+    }
+
+    function filterQueue(filter, btn) {
+      document.querySelectorAll('#filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#queue-grid .x-post-card').forEach(card => {
+        const t = card.dataset.type;
+        const c = card.dataset.cat;
+        const show =
+          filter === 'all' ||
+          (filter === 'visual' && t === 'visual') ||
+          (filter === 'text' && t === 'text') ||
+          (filter === 'education' && c === 'education') ||
+          (filter === 'product' && c === 'product');
+        card.classList.toggle('hidden', !show);
+      });
+    }
+
+    function downloadCanvas(canvasId, filename) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    function downloadAllBanners() {
+      const prev = showSafeZone;
+      if (prev) {
+        showSafeZone = false;
+        renderBanners();
+      }
+      BANNERS.forEach((b, i) => setTimeout(() => downloadCanvas('cv-' + b.id, b.file), i * 320));
+    }
+
+    function downloadAllXCards() {
+      const visuals = X_QUEUE.filter(q => q.type === 'visual');
+      visuals.forEach((q, i) => setTimeout(() => downloadCanvas('cv-' + q.id, q.file), i * 280));
+    }
+
+    function copyLiteral(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✓ Copied!';
+        setTimeout(() => btn.innerText = orig, 1600);
+      });
+    }
+
+    async function init() {
+      await document.fonts.ready;
+      const entries = Object.entries(IMG_PATHS);
+      const loaded = await Promise.all(entries.map(([, src]) => loadImg(src)));
+      entries.forEach(([key], i) => { IMGS[key] = loaded[i]; });
+      renderBanners();
+      renderQueue();
+    }
+
+    init();
+  </script>
+</body>
+</html>
