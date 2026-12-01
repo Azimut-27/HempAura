@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/ig-assets/mp4-muxer.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -653,6 +654,243 @@
       min-height: 16px;
       text-align: center;
     }
+
+    /* REELS AUDIO, VOICEOVER & SFX STUDIO (HerbaGallus Botanical Palette) */
+    .reel-audio-panel {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(10, 22, 17, 0.85));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .audio-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f0dda8;
+    }
+    .audio-active-badge {
+      font-weight: 600;
+      color: #cfe0d6;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 10px;
+      text-align: right;
+    }
+    .audio-pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .audio-toggle {
+      border: 1px solid rgba(255, 250, 241, 0.14);
+      background: rgba(255, 250, 241, 0.05);
+      color: #cfe0d6;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 6px 7px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-toggle:hover {
+      border-color: rgba(240, 221, 168, 0.5);
+      color: #fffaf1;
+    }
+    .audio-toggle.active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: rgba(240, 221, 168, 0.65);
+      color: #fffaf1;
+    }
+    .audio-slot {
+      background: rgba(8, 17, 13, 0.55);
+      border: 1px solid rgba(255, 250, 241, 0.09);
+      border-radius: 10px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .audio-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .audio-slot-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e7f0eb;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .audio-file-name {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #f0dda8;
+      max-width: 122px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .audio-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .audio-mini-btn {
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(212, 175, 55, 0.14);
+      color: #f0dda8;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .audio-mini-btn:hover {
+      background: rgba(212, 175, 55, 0.26);
+      border-color: rgba(240, 221, 168, 0.68);
+    }
+    .audio-mini-btn.subtle {
+      border-color: rgba(255, 250, 241, 0.14);
+      background: rgba(255, 250, 241, 0.06);
+      color: #dce8e1;
+    }
+    .audio-mini-btn.recording {
+      border-color: rgba(248, 113, 113, 0.85);
+      background: rgba(220, 38, 38, 0.35);
+      color: #fecaca;
+      animation: recPulse 1s ease-in-out infinite;
+    }
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+    }
+    .audio-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: #a9bbb0;
+    }
+    .audio-vol-row input[type="range"] {
+      flex: 1;
+      accent-color: #d4af37;
+      cursor: pointer;
+      height: 4px;
+    }
+    .audio-vol-val {
+      min-width: 32px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: #fffaf1;
+      font-weight: 700;
+    }
+    .audio-script-box {
+      display: none;
+      background: rgba(8, 16, 12, 0.92);
+      border: 1px dashed rgba(212, 175, 55, 0.38);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #fffaf1;
+    }
+    .audio-script-box.open { display: block; }
+    .audio-script-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #f0dda8;
+    }
+    .audio-script-est {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+    }
+    .audio-script-est.warn { color: #fbbf24; }
+    .audio-script-input {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      background: rgba(255, 250, 241, 0.04);
+      border: 1px solid rgba(255, 250, 241, 0.14);
+      border-radius: 8px;
+      padding: 7px 9px;
+      color: #fffaf1;
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1.45;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .audio-script-input:focus { border-color: rgba(240, 221, 168, 0.68); }
+    .audio-script-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .audio-voice-select {
+      flex: 1;
+      min-width: 128px;
+      background: #0d1a14;
+      border: 1px solid rgba(255, 250, 241, 0.16);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: #fffaf1;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .audio-voice-select:focus { border-color: rgba(240, 221, 168, 0.65); }
+    .audio-gen-btn {
+      border: 1px solid rgba(240, 221, 168, 0.72);
+      background: linear-gradient(135deg, #f0dda8, #d4af37);
+      color: #0e2017;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .audio-gen-btn:hover { filter: brightness(1.07); }
+    .audio-gen-btn:active { transform: scale(0.98); }
+    .audio-gen-btn:disabled { opacity: 0.6; cursor: wait; }
   </style>
 </head>
 <body>
@@ -692,6 +930,7 @@
           <canvas id="cv-reel1" width="1080" height="1920"></canvas>
         </div>
         <div class="reel-progress-track"><div class="reel-progress-fill" id="prog-reel1"></div></div>
+        <div class="reel-audio-panel" id="audio-panel-reel1"></div>
         <div class="reel-controls">
           <button class="reel-play-btn" id="play-reel1" onclick="toggleReelPreview('reel1')">▶️ Predvajaj</button>
           <button class="reel-export-btn" id="exp-reel1" onclick="exportReelVideo('reel1', 'herbagallus-reel-01-kapljice')">🎬 Izvozi Video</button>
@@ -720,6 +959,7 @@ Vsako rastlino spremljamo na prostem, zrelost ročno preverimo s povečevalnim s
           <canvas id="cv-reel2" width="1080" height="1920"></canvas>
         </div>
         <div class="reel-progress-track"><div class="reel-progress-fill" id="prog-reel2"></div></div>
+        <div class="reel-audio-panel" id="audio-panel-reel2"></div>
         <div class="reel-controls">
           <button class="reel-play-btn" id="play-reel2" onclick="toggleReelPreview('reel2')">▶️ Predvajaj</button>
           <button class="reel-export-btn" id="exp-reel2" onclick="exportReelVideo('reel2', 'herbagallus-reel-02-prerolls')">🎬 Izvozi Video</button>
@@ -748,6 +988,7 @@ Vsako rastlino spremljamo na prostem, zrelost ročno preverimo s povečevalnim s
           <canvas id="cv-reel3" width="1080" height="1920"></canvas>
         </div>
         <div class="reel-progress-track"><div class="reel-progress-fill" id="prog-reel3"></div></div>
+        <div class="reel-audio-panel" id="audio-panel-reel3"></div>
         <div class="reel-controls">
           <button class="reel-play-btn" id="play-reel3" onclick="toggleReelPreview('reel3')">▶️ Predvajaj</button>
           <button class="reel-export-btn" id="exp-reel3" onclick="exportReelVideo('reel3', 'herbagallus-reel-03-lososovo-olje')">🎬 Izvozi Video</button>
@@ -776,6 +1017,7 @@ HerbaGallus CBD olje 5 % (Lososovo olje) združuje 500 mg polnospektralnega CBD 
           <canvas id="cv-reel4" width="1080" height="1920"></canvas>
         </div>
         <div class="reel-progress-track"><div class="reel-progress-fill" id="prog-reel4"></div></div>
+        <div class="reel-audio-panel" id="audio-panel-reel4"></div>
         <div class="reel-controls">
           <button class="reel-play-btn" id="play-reel4" onclick="toggleReelPreview('reel4')">▶️ Predvajaj</button>
           <button class="reel-export-btn" id="exp-reel4" onclick="exportReelVideo('reel4', 'herbagallus-reel-04-white-heaven')">🎬 Izvozi Video</button>
@@ -803,6 +1045,7 @@ Ročno obrani, počasi zoreni vršički s 6–9 % naravnega CBD. Izberi pakiranj
           <canvas id="cv-reel5" width="1080" height="1920"></canvas>
         </div>
         <div class="reel-progress-track"><div class="reel-progress-fill" id="prog-reel5"></div></div>
+        <div class="reel-audio-panel" id="audio-panel-reel5"></div>
         <div class="reel-controls">
           <button class="reel-play-btn" id="play-reel5" onclick="toggleReelPreview('reel5')">▶️ Predvajaj</button>
           <button class="reel-export-btn" id="exp-reel5" onclick="exportReelVideo('reel5', 'herbagallus-reel-05-spletna-trgovina-app')">🎬 Izvozi Video</button>
@@ -832,6 +1075,7 @@ Preveri spletno trgovino prek povezave v bio. 👇
           <canvas id="cv-reel6" width="1080" height="1920"></canvas>
         </div>
         <div class="reel-progress-track"><div class="reel-progress-fill" id="prog-reel6"></div></div>
+        <div class="reel-audio-panel" id="audio-panel-reel6"></div>
         <div class="reel-controls">
           <button class="reel-play-btn" id="play-reel6" onclick="toggleReelPreview('reel6')">▶️ Predvajaj</button>
           <button class="reel-export-btn" id="exp-reel6" onclick="exportReelVideo('reel6', 'herbagallus-reel-06-ambasadorji')">🎬 Izvozi Video</button>
@@ -5010,9 +5254,848 @@ Ste iz drugega konca Slovenije?
       if (fill) fill.style.width = `${(clamp01(t / dur) * 100).toFixed(1)}%`;
     }
 
+    /* =======================================================
+       HERBAGALLUS ZVOK, GLAS & SFX STUDIO + FAST-START MP4 EXPORT
+       ======================================================= */
+    const REEL_AUDIO_META = {
+      reel1: {
+        coverTime: 1.1,
+        defaultVoiceUrl: '/ig-assets/audio/reel1-petra.mp3',
+        voiceScript: 'Od slovenskega sonca do tvojega večernega miru. Ročno pregledane rastline in čiste petodstotne CBD kapljice v bio olivnem olju. Koda DOMA15 na herbagallus pika com.',
+        sfxCues: [
+          { t: 0.05, type: 'whoosh' },
+          { t: 3.0, type: 'whoosh' },
+          { t: 4.1, type: 'tap' },
+          { t: 6.0, type: 'whoosh' },
+          { t: 7.4, type: 'tap' },
+          { t: 9.5, type: 'chime' }
+        ]
+      },
+      reel2: {
+        coverTime: 6.8,
+        defaultVoiceUrl: '/ig-assets/audio/reel2-petra.mp3',
+        voiceScript: 'Novo pri HerbaGallus: White Heaven CBD Pre-Rolls. Celi slovenski cvetovi, brez tobaka in nikotina. Trije kosi za enajst evrov na herbagallus pika com.',
+        sfxCues: [
+          { t: 0.05, type: 'whoosh' },
+          { t: 2.8, type: 'whoosh' },
+          { t: 5.6, type: 'whoosh' },
+          { t: 6.8, type: 'tap' },
+          { t: 8.8, type: 'chime' }
+        ]
+      },
+      reel3: {
+        coverTime: 4.4,
+        defaultVoiceUrl: '/ig-assets/audio/reel3-petra.mp3',
+        voiceScript: 'Naravna nega za tvojega psa ali mačko. Petodstotni izvleček konoplje v hladno stiskanem lososovem olju, brez eteričnih olj, za vsakodnevno zunanjo nego.',
+        sfxCues: [
+          { t: 0.05, type: 'whoosh' },
+          { t: 3.0, type: 'whoosh' },
+          { t: 4.4, type: 'tap' },
+          { t: 6.2, type: 'whoosh' },
+          { t: 7.5, type: 'tap' },
+          { t: 9.5, type: 'chime' }
+        ]
+      },
+      reel4: {
+        coverTime: 1.1,
+        defaultVoiceUrl: '/ig-assets/audio/reel4-petra.mp3',
+        voiceScript: 'Vršički White Heaven s slovenskega sonca. Ročno obrani, počasi zoreni cvetovi s šest do devet odstotki CBD. Izberi od tri do petindvajset gramov na herbagallus pika com.',
+        sfxCues: [
+          { t: 0.05, type: 'whoosh' },
+          { t: 2.8, type: 'whoosh' },
+          { t: 4.2, type: 'tap' },
+          { t: 6.0, type: 'whoosh' },
+          { t: 8.8, type: 'chime' }
+        ]
+      },
+      reel5: {
+        coverTime: 7.2,
+        defaultVoiceUrl: '/ig-assets/audio/reel5-petra.mp3',
+        voiceScript: 'Naroči na herbagallus pika com v tridesetih sekundah. Izberi svoj izdelek, vpiši kodo DOMA15 za petnajst odstotkov popusta in izkoristi hitro GLS dostavo.',
+        sfxCues: [
+          { t: 0.05, type: 'whoosh' },
+          { t: 2.6, type: 'tap' },
+          { t: 6.2, type: 'whoosh' },
+          { t: 7.2, type: 'tap' },
+          { t: 8.8, type: 'chime' }
+        ]
+      },
+      reel6: {
+        coverTime: 3.8,
+        defaultVoiceUrl: '/ig-assets/audio/reel6-petra.mp3',
+        voiceScript: 'Ustvarjaš vsebine in ceniš slovensko naravo? Pridruži se programu HerbaGallus, prejmi svojo kodo in provizijo. Prijavi se v eni minuti.',
+        sfxCues: [
+          { t: 0.05, type: 'whoosh' },
+          { t: 2.6, type: 'whoosh' },
+          { t: 3.8, type: 'tap' },
+          { t: 5.6, type: 'whoosh' },
+          { t: 7.8, type: 'chime' }
+        ]
+      }
+    };
+
+    const AI_VOICE_OPTIONS = [
+      { id: 'sl-SI-PetraNeural', label: '🇸🇮 Petra (SLO Ženski)' },
+      { id: 'sl-SI-RokNeural', label: '🇸🇮 Rok (SLO Moški)' },
+      { id: 'en-GB-SoniaNeural', label: '🇬🇧 Sonia (EN Luxury Ženski)' },
+      { id: 'en-US-AvaNeural', label: '🇺🇸 Ava (EN Ženski)' },
+      { id: 'de-DE-KatjaNeural', label: '🇩🇪 Katja (DE Ženski)' }
+    ];
+
+    const reelAudio = {};
+    let sharedReelAudioCtx = null;
+    let sharedNoiseBuffer = null;
+
+    function getReelAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!sharedReelAudioCtx) {
+        sharedReelAudioCtx = new AC();
+      }
+      if (sharedReelAudioCtx.state === 'suspended') {
+        sharedReelAudioCtx.resume().catch(() => {});
+      }
+      return sharedReelAudioCtx;
+    }
+
+    function getNoiseBuffer(ctx) {
+      if (ctx === sharedReelAudioCtx && sharedNoiseBuffer) return sharedNoiseBuffer;
+      const len = Math.floor(ctx.sampleRate * 1.2);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      if (ctx === sharedReelAudioCtx) sharedNoiseBuffer = buf;
+      return buf;
+    }
+
+    function isReelAudioActive(reelId) {
+      const a = reelAudio[reelId];
+      if (!a) return false;
+      return Boolean(a.sfxEnabled || a.beatEnabled || (a.voiceEnabled && a.voiceBuffer) || a.musicBuffer);
+    }
+
+    async function ensureDefaultVoiceLoaded(reelId) {
+      const a = reelAudio[reelId];
+      const meta = REEL_AUDIO_META[reelId];
+      if (!a || !meta || !meta.defaultVoiceUrl || !a.voiceEnabled) return null;
+      if (a.voiceBuffer) return a.voiceBuffer;
+      if (a.defaultVoiceBuffer) {
+        a.voiceBuffer = a.defaultVoiceBuffer;
+        a.voiceName = 'Petra AI (SLO Ženski)';
+        updateReelAudioUI(reelId);
+        return a.voiceBuffer;
+      }
+      if (a.voiceLoadPromise) return a.voiceLoadPromise;
+
+      const ctx = getReelAudioCtx();
+      if (!ctx) return null;
+
+      a.voiceLoadPromise = (async () => {
+        try {
+          const resp = await fetch(meta.defaultVoiceUrl);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const arr = await resp.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(arr);
+          a.defaultVoiceBuffer = decoded;
+          if (!a.voiceBuffer && a.voiceEnabled) {
+            a.voiceBuffer = decoded;
+            a.voiceName = 'Petra AI (SLO Ženski)';
+            updateReelAudioUI(reelId);
+          }
+          return decoded;
+        } catch (err) {
+          console.warn('[Reels Glas] Privzeti glas ni na voljo:', meta.defaultVoiceUrl, err);
+          return null;
+        } finally {
+          a.voiceLoadPromise = null;
+        }
+      })();
+      return a.voiceLoadPromise;
+    }
+
+    function scheduleSfxCue(ctx, dest, cue, when, vol, trackedNodes) {
+      const t = Math.max(ctx.currentTime + 0.005, when);
+      const v = Math.max(0.001, vol);
+
+      if (cue.type === 'whoosh') {
+        // Mehak zračen swoosh na prehodu scen
+        const src = ctx.createBufferSource();
+        src.buffer = getNoiseBuffer(ctx);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(1.8, t);
+        filter.frequency.setValueAtTime(240, t);
+        filter.frequency.exponentialRampToValueAtTime(1850, t + 0.14);
+        filter.frequency.exponentialRampToValueAtTime(360, t + 0.34);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.24 * v, t + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+
+        src.connect(filter).connect(g).connect(dest);
+        src.start(t, 0, 0.38);
+        trackedNodes.push(src);
+      } else if (cue.type === 'tap') {
+        // Diskreten steklen/kapljični klik na poudarkih izdelka
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1180, t);
+        osc.frequency.exponentialRampToValueAtTime(740, t + 0.045);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.16 * v, t + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+        osc.connect(g).connect(dest);
+        osc.start(t);
+        osc.stop(t + 0.085);
+        trackedNodes.push(osc);
+      } else if (cue.type === 'chime') {
+        // Topel zlat chime ob končnem CTA (D5, A5, F#6)
+        const freqs = [587.33, 880.0, 1479.98];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t + idx * 0.035);
+          const peak = (idx === 0 ? 0.13 : idx === 1 ? 0.09 : 0.05) * v;
+          g.gain.setValueAtTime(0.0001, t + idx * 0.035);
+          g.gain.linearRampToValueAtTime(peak, t + idx * 0.035 + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.035 + 0.85);
+          osc.connect(g).connect(dest);
+          osc.start(t + idx * 0.035);
+          osc.stop(t + idx * 0.035 + 0.90);
+          trackedNodes.push(osc);
+        });
+      }
+    }
+
+    function scheduleWellnessBeat(ctx, dest, baseWhen, duration, fromSec, vol, trackedNodes) {
+      // Umirjen, topel botanični ambient/lounge pulz (~90 BPM, 0.667s na udarec)
+      const beatInterval = 0.6667;
+      const chords = [
+        [146.83, 220.00, 277.18], // Dmaj7 warmth
+        [164.81, 246.94, 329.63], // Em7 calm
+        [130.81, 196.00, 246.94], // Cmaj7
+        [110.00, 164.81, 220.00]  // Am7
+      ];
+      const firstBeat = Math.ceil(fromSec / beatInterval);
+      const lastBeat = Math.floor((duration - 0.15) / beatInterval);
+
+      for (let i = firstBeat; i <= lastBeat; i++) {
+        const songTime = i * beatInterval;
+        const when = baseWhen + (songTime - fromSec);
+        if (when < ctx.currentTime + 0.004) continue;
+
+        const fadeOut = songTime > duration - 1.1 ? Math.max(0.02, (duration - songTime) / 1.1) : 1;
+        const v = vol * fadeOut;
+
+        // Mehak topel pulz na vsak drugi udarec
+        if (i % 2 === 0) {
+          const kick = ctx.createOscillator();
+          const kg = ctx.createGain();
+          kick.type = 'sine';
+          kick.frequency.setValueAtTime(92, when);
+          kick.frequency.exponentialRampToValueAtTime(42, when + 0.16);
+          kg.gain.setValueAtTime(0.0001, when);
+          kg.gain.linearRampToValueAtTime(0.26 * v, when + 0.014);
+          kg.gain.exponentialRampToValueAtTime(0.0001, when + 0.24);
+          kick.connect(kg).connect(dest);
+          kick.start(when);
+          kick.stop(when + 0.26);
+          trackedNodes.push(kick);
+        }
+
+        // Topel ambient lounge akord vsake 4 udarce
+        if (i % 4 === 0) {
+          const chord = chords[Math.floor(i / 4) % chords.length];
+          chord.forEach((freq) => {
+            const pad = ctx.createOscillator();
+            const lp = ctx.createBiquadFilter();
+            const pg = ctx.createGain();
+            pad.type = 'triangle';
+            pad.frequency.setValueAtTime(freq, when);
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(620, when);
+            const dur = Math.min(2.5, Math.max(0.4, duration - songTime - 0.1));
+            pg.gain.setValueAtTime(0.0001, when);
+            pg.gain.linearRampToValueAtTime(0.055 * v, when + 0.22);
+            pg.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+            pad.connect(lp).connect(pg).connect(dest);
+            pad.start(when);
+            pad.stop(when + dur + 0.05);
+            trackedNodes.push(pad);
+          });
+        }
+      }
+    }
+
+    function stopReelAudioSession(reelId) {
+      const a = reelAudio[reelId];
+      if (!a || !a.activeSession) return;
+      const sess = a.activeSession;
+      a.activeSession = null;
+      sess.nodes.forEach(node => {
+        try { node.stop(); } catch {}
+        try { node.disconnect(); } catch {}
+      });
+      sess.cleanupNodes.forEach(node => {
+        try { node.disconnect(); } catch {}
+      });
+    }
+
+    function startReelAudioSession(reelId, fromSec, exportDestNode = null) {
+      stopReelAudioSession(reelId);
+      const st = REEL_STATE[reelId];
+      const meta = REEL_AUDIO_META[reelId];
+      const a = reelAudio[reelId];
+      if (!st || !meta || !a) return null;
+
+      const ctx = getReelAudioCtx();
+      if (!ctx) return null;
+
+      const remaining = Math.max(0.05, st.duration - fromSec);
+      const baseWhen = ctx.currentTime + 0.02;
+      const nodes = [];
+      const cleanupNodes = [];
+
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-6, baseWhen);
+      compressor.knee.setValueAtTime(12, baseWhen);
+      compressor.ratio.setValueAtTime(6, baseWhen);
+      compressor.attack.setValueAtTime(0.004, baseWhen);
+      compressor.release.setValueAtTime(0.12, baseWhen);
+      cleanupNodes.push(compressor);
+
+      if (exportDestNode) {
+        compressor.connect(exportDestNode);
+        const monitorGain = ctx.createGain();
+        monitorGain.gain.setValueAtTime(0.55, baseWhen);
+        compressor.connect(monitorGain).connect(ctx.destination);
+        cleanupNodes.push(monitorGain);
+
+        const keepaliveOsc = ctx.createOscillator();
+        const keepaliveGain = ctx.createGain();
+        keepaliveOsc.frequency.setValueAtTime(440, baseWhen);
+        keepaliveGain.gain.setValueAtTime(0.00001, baseWhen);
+        keepaliveOsc.connect(keepaliveGain).connect(exportDestNode);
+        keepaliveOsc.start(baseWhen);
+        keepaliveOsc.stop(baseWhen + remaining + 0.25);
+        nodes.push(keepaliveOsc);
+        cleanupNodes.push(keepaliveGain);
+      } else {
+        compressor.connect(ctx.destination);
+      }
+
+      const voiceActive = Boolean(a.voiceEnabled && a.voiceBuffer);
+
+      const sfxGain = ctx.createGain();
+      sfxGain.gain.setValueAtTime(a.sfxEnabled ? (voiceActive ? a.sfxVol * 0.68 : a.sfxVol) : 0, baseWhen);
+      sfxGain.connect(compressor);
+      cleanupNodes.push(sfxGain);
+
+      const beatGain = ctx.createGain();
+      beatGain.gain.setValueAtTime(a.beatEnabled ? (voiceActive ? a.beatVol * 0.62 : a.beatVol) : 0, baseWhen);
+      beatGain.connect(compressor);
+      cleanupNodes.push(beatGain);
+
+      const voiceGain = ctx.createGain();
+      voiceGain.gain.setValueAtTime(voiceActive ? a.voiceVol : 0, baseWhen);
+      voiceGain.connect(compressor);
+      cleanupNodes.push(voiceGain);
+
+      const musicGain = ctx.createGain();
+      const effectiveMusicVol = voiceActive ? a.musicVol * 0.72 : a.musicVol;
+      musicGain.gain.setValueAtTime(effectiveMusicVol, baseWhen);
+      if (remaining > 0.9) {
+        musicGain.gain.setValueAtTime(effectiveMusicVol, baseWhen + remaining - 0.85);
+        musicGain.gain.linearRampToValueAtTime(0.001, baseWhen + remaining);
+      }
+      musicGain.connect(compressor);
+      cleanupNodes.push(musicGain);
+
+      if (a.sfxEnabled && Array.isArray(meta.sfxCues)) {
+        meta.sfxCues.forEach(cue => {
+          if (cue.t >= fromSec - 0.04 && cue.t <= st.duration) {
+            const cueWhen = baseWhen + Math.max(0, cue.t - fromSec);
+            scheduleSfxCue(ctx, sfxGain, cue, cueWhen, 1.0, nodes);
+          }
+        });
+      }
+
+      if (a.beatEnabled) {
+        scheduleWellnessBeat(ctx, beatGain, baseWhen, st.duration, fromSec, 1.0, nodes);
+      }
+
+      if (voiceActive && fromSec < a.voiceBuffer.duration) {
+        const src = ctx.createBufferSource();
+        src.buffer = a.voiceBuffer;
+        src.connect(voiceGain);
+        const playDur = Math.min(remaining, a.voiceBuffer.duration - fromSec);
+        if (playDur > 0.02) {
+          src.start(baseWhen, fromSec, playDur);
+          nodes.push(src);
+        }
+      }
+
+      if (a.musicBuffer) {
+        const src = ctx.createBufferSource();
+        src.buffer = a.musicBuffer;
+        src.loop = true;
+        src.connect(musicGain);
+        const offset = fromSec % a.musicBuffer.duration;
+        src.start(baseWhen, offset, remaining);
+        nodes.push(src);
+      }
+
+      a.activeSession = { nodes, cleanupNodes, sfxGain, beatGain, voiceGain, musicGain };
+      return a.activeSession;
+    }
+
+    function updateReelAudioUI(reelId) {
+      const a = reelAudio[reelId];
+      const meta = REEL_AUDIO_META[reelId];
+      if (!a) return;
+
+      const voiceBtn = document.getElementById('tog-voice-' + reelId);
+      const sfxBtn = document.getElementById('tog-sfx-' + reelId);
+      const beatBtn = document.getElementById('tog-beat-' + reelId);
+      const scriptBtn = document.getElementById('tog-script-' + reelId);
+      const scriptBox = document.getElementById('script-box-' + reelId);
+      const voiceNameEl = document.getElementById('vname-' + reelId);
+      const voiceClearBtn = document.getElementById('vclr-' + reelId);
+      const voiceVolRow = document.getElementById('vvol-row-' + reelId);
+      const recBtn = document.getElementById('recbtn-' + reelId);
+      const musicNameEl = document.getElementById('mname-' + reelId);
+      const musicClearBtn = document.getElementById('mclr-' + reelId);
+      const musicAllBtn = document.getElementById('mall-' + reelId);
+      const musicVolRow = document.getElementById('mvol-row-' + reelId);
+      const badgeEl = document.getElementById('audiobadge-' + reelId);
+
+      const voiceOn = Boolean(a.voiceEnabled && (a.voiceBuffer || (meta && meta.defaultVoiceUrl)));
+
+      if (voiceBtn) voiceBtn.classList.toggle('active', a.voiceEnabled);
+      if (sfxBtn) sfxBtn.classList.toggle('active', a.sfxEnabled);
+      if (beatBtn) beatBtn.classList.toggle('active', a.beatEnabled);
+      if (scriptBtn) scriptBtn.classList.toggle('active', a.scriptOpen);
+      if (scriptBox) scriptBox.classList.toggle('open', a.scriptOpen);
+
+      if (voiceNameEl) {
+        voiceNameEl.textContent = a.voiceEnabled
+          ? (a.voiceName || 'Petra AI (SLO Ženski)')
+          : 'Glas izklopljen';
+      }
+      if (voiceClearBtn) voiceClearBtn.style.display = voiceOn ? 'inline-block' : 'none';
+      if (voiceVolRow) voiceVolRow.style.display = voiceOn ? 'flex' : 'none';
+      if (recBtn) {
+        recBtn.classList.toggle('recording', a.recordingMic);
+        recBtn.textContent = a.recordingMic ? '⏹ Ustavi' : '🔴 Snemaj mikrofon';
+      }
+
+      if (musicNameEl) musicNameEl.textContent = a.musicName || 'Brez glasbe v ozadju';
+      if (musicClearBtn) musicClearBtn.style.display = a.musicBuffer ? 'inline-block' : 'none';
+      if (musicAllBtn) musicAllBtn.style.display = a.musicBuffer ? 'inline-block' : 'none';
+      if (musicVolRow) musicVolRow.style.display = a.musicBuffer ? 'flex' : 'none';
+
+      const parts = [];
+      if (voiceOn) parts.push('Glas');
+      if (a.musicBuffer) parts.push('Glasba');
+      if (a.beatEnabled) parts.push('Ritem');
+      if (a.sfxEnabled) parts.push('SFX');
+      if (badgeEl) {
+        badgeEl.textContent = parts.length ? `Aktivno: ${parts.join(' + ')}` : 'Nemo (samo slika)';
+      }
+    }
+
+    async function toggleReelAudioFlag(reelId, flag) {
+      const a = reelAudio[reelId];
+      const st = REEL_STATE[reelId];
+      if (!a || (st && st.exporting)) return;
+      a[flag] = !a[flag];
+      if (flag === 'voiceEnabled' && a.voiceEnabled && !a.voiceBuffer) {
+        await ensureDefaultVoiceLoaded(reelId);
+      }
+      updateReelAudioUI(reelId);
+      if (st && st.playing && !a.recordingMic) {
+        const elapsed = ((performance.now() - st.startTime) / 1000) % st.duration;
+        startReelAudioSession(reelId, elapsed);
+      }
+    }
+
+    function setReelAudioVol(reelId, kind, rawVal) {
+      const a = reelAudio[reelId];
+      if (!a) return;
+      const v = Math.max(0, Math.min(1.5, Number(rawVal) / 100));
+      const labelEl = document.getElementById(`${kind}val-${reelId}`);
+      if (labelEl) labelEl.textContent = `${Math.round(v * 100)}%`;
+
+      if (kind === 'v') {
+        a.voiceVol = v;
+        if (a.activeSession?.voiceGain) a.activeSession.voiceGain.gain.value = v;
+      } else if (kind === 'm') {
+        a.musicVol = v;
+        if (a.activeSession?.musicGain) {
+          a.activeSession.musicGain.gain.value = (a.voiceEnabled && a.voiceBuffer) ? v * 0.72 : v;
+        }
+      }
+    }
+
+    async function handleReelAudioUpload(reelId, kind, inputEl) {
+      const file = inputEl?.files?.[0];
+      if (inputEl) inputEl.value = '';
+      if (!file) return;
+
+      const a = reelAudio[reelId];
+      const statEl = document.getElementById('stat-' + reelId);
+      const ctx = getReelAudioCtx();
+      if (!a || !ctx) return;
+
+      try {
+        if (statEl) statEl.textContent = `⏳ Dekodiram ${file.name}...`;
+        const arrayBuf = await file.arrayBuffer();
+        const audioBuf = await ctx.decodeAudioData(arrayBuf.slice(0));
+        if (kind === 'voice') {
+          a.voiceEnabled = true;
+          a.voiceBuffer = audioBuf;
+          a.voiceName = file.name;
+        } else {
+          a.musicBuffer = audioBuf;
+          a.musicName = file.name;
+        }
+        updateReelAudioUI(reelId);
+        if (statEl) statEl.textContent = `✓ Naloženo: ${file.name} (${audioBuf.duration.toFixed(1)}s)`;
+        const st = REEL_STATE[reelId];
+        if (st && st.playing && !a.recordingMic) {
+          const elapsed = ((performance.now() - st.startTime) / 1000) % st.duration;
+          startReelAudioSession(reelId, elapsed);
+        }
+      } catch (err) {
+        if (statEl) statEl.textContent = '⚠️ Zvočne datoteke ni bilo mogoče prebrati (MP3, WAV, M4A).';
+      }
+    }
+
+    function clearReelAudioTrack(reelId, kind) {
+      const a = reelAudio[reelId];
+      if (!a) return;
+      if (kind === 'voice') {
+        a.voiceEnabled = false;
+        a.voiceBuffer = null;
+        a.voiceName = '';
+      } else {
+        a.musicBuffer = null;
+        a.musicName = '';
+      }
+      updateReelAudioUI(reelId);
+      const st = REEL_STATE[reelId];
+      if (st && st.playing && !a.recordingMic) {
+        const elapsed = ((performance.now() - st.startTime) / 1000) % st.duration;
+        startReelAudioSession(reelId, elapsed);
+      }
+    }
+
+    function applyMusicToAllReels(sourceReelId) {
+      const src = reelAudio[sourceReelId];
+      if (!src || !src.musicBuffer) return;
+      Object.keys(REEL_STATE).forEach(id => {
+        const a = reelAudio[id];
+        if (!a) return;
+        a.musicBuffer = src.musicBuffer;
+        a.musicName = src.musicName;
+        a.musicVol = src.musicVol;
+        const slider = document.getElementById('mslider-' + id);
+        const label = document.getElementById('mval-' + id);
+        if (slider) slider.value = String(Math.round(src.musicVol * 100));
+        if (label) label.textContent = `${Math.round(src.musicVol * 100)}%`;
+        updateReelAudioUI(id);
+      });
+      const statEl = document.getElementById('stat-' + sourceReelId);
+      if (statEl) statEl.textContent = `🎵 Glasba "${src.musicName}" uporabljena na vseh 6 Reelih!`;
+    }
+
+    function updateScriptEstimate(reelId) {
+      const st = REEL_STATE[reelId];
+      const ta = document.getElementById('vscript-' + reelId);
+      const estEl = document.getElementById('vest-' + reelId);
+      if (!st || !ta || !estEl) return;
+      const clean = ta.value.replace(/\[[^\]]*\]/g, ' ').trim();
+      const words = clean ? clean.split(/\s+/).length : 0;
+      const estSec = words / 2.4;
+      const fits = estSec <= st.duration;
+      estEl.textContent = words ? `~${estSec.toFixed(1)}s / ${st.duration.toFixed(0)}s ${fits ? '✓' : '⚠️ predolgo'}` : `0s / ${st.duration.toFixed(0)}s`;
+      estEl.classList.toggle('warn', !fits);
+    }
+
+    async function generateCustomReelVoice(reelId) {
+      const st = REEL_STATE[reelId];
+      const a = reelAudio[reelId];
+      const ta = document.getElementById('vscript-' + reelId);
+      const sel = document.getElementById('vsel-' + reelId);
+      const btn = document.getElementById('vgen-' + reelId);
+      const statEl = document.getElementById('stat-' + reelId);
+      if (!st || !a || !ta || st.exporting) return;
+
+      const text = ta.value.trim();
+      if (!text) {
+        if (statEl) statEl.textContent = '⚠️ Najprej vpišite besedilo scenarija.';
+        ta.focus();
+        return;
+      }
+
+      const voiceId = sel ? sel.value : 'sl-SI-PetraNeural';
+      const voiceMeta = AI_VOICE_OPTIONS.find(v => v.id === voiceId) || AI_VOICE_OPTIONS[0];
+      const ctx = getReelAudioCtx();
+      if (!ctx) return;
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Ustvarjam ...';
+      }
+      if (statEl) statEl.textContent = `✨ Ustvarjam ${voiceMeta.label}...`;
+
+      try {
+        const resp = await fetch('/api/ig-tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text,
+            voice: voiceId,
+            maxDuration: st.duration
+          })
+        });
+
+        if (!resp.ok) {
+          let errMsg = `HTTP ${resp.status}`;
+          try {
+            const j = await resp.json();
+            if (j && j.error) errMsg = j.error;
+          } catch {}
+          throw new Error(errMsg);
+        }
+
+        const arr = await resp.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arr);
+        const rateUsed = resp.headers.get('X-Audio-Rate') || '';
+
+        a.voiceEnabled = true;
+        a.voiceBuffer = decoded;
+        a.voiceName = `${voiceMeta.label} (${decoded.duration.toFixed(1)}s)`;
+        updateReelAudioUI(reelId);
+
+        if (statEl) {
+          statEl.textContent = `✓ Ustvarjen ${voiceMeta.label} (${decoded.duration.toFixed(1)}s${rateUsed ? ', ' + rateUsed : ''}) — pritisni ▶️ Predvajaj ali 🎬 Izvozi Video!`;
+        }
+        if (st.playing && !a.recordingMic) {
+          const elapsed = ((performance.now() - st.startTime) / 1000) % st.duration;
+          startReelAudioSession(reelId, elapsed);
+        }
+      } catch (err) {
+        if (statEl) {
+          statEl.textContent = `⚠️ Napaka AI glasu: ${err.message || 'Poskusite znova.'}`;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '✨ Ustvari AI glas';
+        }
+      }
+    }
+
+    async function toggleMicRecord(reelId) {
+      const st = REEL_STATE[reelId];
+      const a = reelAudio[reelId];
+      const statEl = document.getElementById('stat-' + reelId);
+      if (!st || !a || st.exporting) return;
+
+      if (a.recordingMic && a.micRecorder) {
+        if (a.micRecorder.state !== 'inactive') a.micRecorder.stop();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (statEl) statEl.textContent = '⚠️ Snemanje mikrofona zahteva HTTPS ali localhost.';
+        return;
+      }
+
+      Object.keys(REEL_STATE).forEach(id => {
+        if (REEL_STATE[id].playing) stopReel(id);
+      });
+
+      let micStream;
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+      } catch {
+        if (statEl) statEl.textContent = '⚠️ Dovoljenje za mikrofon je bilo zavrnjeno.';
+        return;
+      }
+
+      const recChunks = [];
+      let micRec;
+      try {
+        micRec = new MediaRecorder(micStream);
+      } catch {
+        micStream.getTracks().forEach(t => t.stop());
+        if (statEl) statEl.textContent = '⚠️ Brskalnik ne podpira snemanja mikrofona.';
+        return;
+      }
+
+      a.recordingMic = true;
+      a.micRecorder = micRec;
+      a.scriptOpen = true;
+      updateReelAudioUI(reelId);
+
+      micRec.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recChunks.push(e.data);
+      };
+
+      micRec.onstop = async () => {
+        a.recordingMic = false;
+        a.micRecorder = null;
+        st.playing = false;
+        if (st.rafId) cancelAnimationFrame(st.rafId);
+        st.rafId = null;
+        micStream.getTracks().forEach(t => t.stop());
+        const playBtn = document.getElementById('play-' + reelId);
+        if (playBtn) playBtn.innerText = '▶️ Predvajaj';
+        updateReelAudioUI(reelId);
+
+        const blob = new Blob(recChunks, { type: micRec.mimeType || 'audio/webm' });
+        const ctx = getReelAudioCtx();
+        if (ctx && blob.size > 0) {
+          try {
+            const arr = await blob.arrayBuffer();
+            const decoded = await ctx.decodeAudioData(arr);
+            a.voiceEnabled = true;
+            a.voiceBuffer = decoded;
+            a.voiceName = `Moj mikrofon (${decoded.duration.toFixed(1)}s)`;
+            updateReelAudioUI(reelId);
+            if (statEl) statEl.textContent = `✓ Posneto (${decoded.duration.toFixed(1)}s) — klikni ▶️ Predvajaj za poslušanje!`;
+          } catch {
+            if (statEl) statEl.textContent = '⚠️ Posnetka mikrofona ni bilo mogoče prebrati.';
+          }
+        }
+      };
+
+      // Predvajaj video brez zvoka od 0.0s, da ni odmeva med branjem scenarija
+      st.playing = true;
+      st.startTime = performance.now();
+      renderReelFrame(reelId, 0);
+      const playBtn = document.getElementById('play-' + reelId);
+      if (playBtn) playBtn.innerText = '⏸️ Pavza';
+      micRec.start(100);
+
+      function tickRec(now) {
+        if (!a.recordingMic) return;
+        const elapsed = (now - st.startTime) / 1000;
+        const clamped = Math.min(st.duration, elapsed);
+        renderReelFrame(reelId, clamped);
+        if (statEl) statEl.textContent = `🔴 Snemam mikrofon · ${clamped.toFixed(1)}s / ${st.duration.toFixed(0)}s (beri scenarij)`;
+        if (elapsed < st.duration) {
+          st.rafId = requestAnimationFrame(tickRec);
+        } else if (micRec.state !== 'inactive') {
+          micRec.stop();
+        }
+      }
+      st.rafId = requestAnimationFrame(tickRec);
+    }
+
+    function buildReelAudioPanels() {
+      Object.keys(REEL_STATE).forEach(id => {
+        const meta = REEL_AUDIO_META[id];
+        const st = REEL_STATE[id];
+        const panel = document.getElementById('audio-panel-' + id);
+        if (!meta || !st || !panel) return;
+
+        reelAudio[id] = {
+          voiceEnabled: true,
+          sfxEnabled: true,
+          beatEnabled: false,
+          scriptOpen: false,
+          voiceBuffer: null,
+          defaultVoiceBuffer: null,
+          voiceLoadPromise: null,
+          voiceName: 'Petra AI (SLO Ženski)',
+          voiceVol: 1.0,
+          musicBuffer: null,
+          musicName: '',
+          musicVol: 0.20,
+          beatVol: 0.42,
+          sfxVol: 0.52,
+          recordingMic: false,
+          micRecorder: null,
+          activeSession: null
+        };
+
+        panel.innerHTML = `
+          <div class="audio-panel-head">
+            <span>🎙️ Zvok &amp; Glas Studio</span>
+            <span class="audio-active-badge" id="audiobadge-${id}">Aktivno: Glas + SFX</span>
+          </div>
+          <div class="audio-pill-row">
+            <button type="button" class="audio-toggle active" id="tog-voice-${id}" onclick="toggleReelAudioFlag('${id}', 'voiceEnabled')">👩 Slovenski glas (Petra AI)</button>
+            <button type="button" class="audio-toggle active" id="tog-sfx-${id}" onclick="toggleReelAudioFlag('${id}', 'sfxEnabled')">🔊 Zvočni učinki (SFX)</button>
+            <button type="button" class="audio-toggle" id="tog-beat-${id}" onclick="toggleReelAudioFlag('${id}', 'beatEnabled')">🎵 Wellness ritem</button>
+            <button type="button" class="audio-toggle" id="tog-script-${id}" onclick="toggleReelAudioFlag('${id}', 'scriptOpen')">📋 Scenarij</button>
+          </div>
+          <div class="audio-script-box" id="script-box-${id}">
+            <div class="audio-script-head">
+              <span>Urejevalnik scenarija</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="audio-script-est" id="vest-${id}">~10.0s / ${st.duration.toFixed(0)}s ✓</span>
+                <button type="button" class="copy-btn" onclick="copyCaption('vscript-${id}', this)">Kopiraj</button>
+              </div>
+            </div>
+            <textarea class="audio-script-input" id="vscript-${id}" maxlength="420" oninput="updateScriptEstimate('${id}')" placeholder="Vpišite slovenski ali tuji scenarij za Reel...">${meta.voiceScript}</textarea>
+            <div class="audio-script-controls">
+              <select class="audio-voice-select" id="vsel-${id}" aria-label="AI Glas">
+                ${AI_VOICE_OPTIONS.map(v => `<option value="${v.id}">${v.label}</option>`).join('')}
+              </select>
+              <button type="button" class="audio-gen-btn" id="vgen-${id}" onclick="generateCustomReelVoice('${id}')">✨ Ustvari AI glas</button>
+            </div>
+          </div>
+          <div class="audio-slot">
+            <div class="audio-slot-top">
+              <div class="audio-slot-label"><span>🎙️</span><span class="audio-file-name" id="vname-${id}">Petra AI (SLO Ženski)</span></div>
+              <div class="audio-actions">
+                <button type="button" class="audio-mini-btn" id="recbtn-${id}" onclick="toggleMicRecord('${id}')">🔴 Snemaj mikrofon</button>
+                <button type="button" class="audio-mini-btn subtle" onclick="document.getElementById('vfile-${id}').click()">Naloži</button>
+                <button type="button" class="audio-mini-btn subtle" id="vclr-${id}" style="display:inline-block;" onclick="clearReelAudioTrack('${id}', 'voice')">✕</button>
+                <input type="file" id="vfile-${id}" accept="audio/*" style="display:none;" onchange="handleReelAudioUpload('${id}', 'voice', this)" />
+              </div>
+            </div>
+            <div class="audio-vol-row" id="vvol-row-${id}" style="display:flex;">
+              <span>Glasnost glasu</span>
+              <input type="range" min="0" max="150" value="100" oninput="setReelAudioVol('${id}', 'v', this.value)" />
+              <span class="audio-vol-val" id="vval-${id}">100%</span>
+            </div>
+          </div>
+          <div class="audio-slot">
+            <div class="audio-slot-top">
+              <div class="audio-slot-label"><span>🎵</span><span class="audio-file-name" id="mname-${id}">Brez glasbe v ozadju</span></div>
+              <div class="audio-actions">
+                <button type="button" class="audio-mini-btn subtle" onclick="document.getElementById('mfile-${id}').click()">Naloži</button>
+                <button type="button" class="audio-mini-btn" id="mall-${id}" style="display:none;" onclick="applyMusicToAllReels('${id}')" title="Uporabi isto skladbo na vseh 6 Reelih">Na vse</button>
+                <button type="button" class="audio-mini-btn subtle" id="mclr-${id}" style="display:none;" onclick="clearReelAudioTrack('${id}', 'music')">✕</button>
+                <input type="file" id="mfile-${id}" accept="audio/*" style="display:none;" onchange="handleReelAudioUpload('${id}', 'music', this)" />
+              </div>
+            </div>
+            <div class="audio-vol-row" id="mvol-row-${id}" style="display:none;">
+              <span>Glasnost glasbe</span>
+              <input type="range" id="mslider-${id}" min="0" max="100" value="20" oninput="setReelAudioVol('${id}', 'm', this.value)" />
+              <span class="audio-vol-val" id="mval-${id}">20%</span>
+            </div>
+          </div>
+        `;
+
+        updateScriptEstimate(id);
+        updateReelAudioUI(id);
+      });
+    }
+
     function initReelsStudio(assets) {
       REEL_ASSETS = assets;
-      // Render appealing cover frames
+      buildReelAudioPanels();
       renderReelFrame('reel1', 1.1);
       renderReelFrame('reel2', 6.8);
       renderReelFrame('reel3', 4.4);
@@ -5026,114 +6109,450 @@ Ste iz drugega konca Slovenije?
       st.playing = false;
       if (st.rafId) cancelAnimationFrame(st.rafId);
       st.rafId = null;
+      stopReelAudioSession(reelId);
       const btn = document.getElementById('play-' + reelId);
       if (btn) btn.innerText = '▶️ Predvajaj';
     }
 
-    function toggleReelPreview(reelId) {
+    async function toggleReelPreview(reelId) {
       const st = REEL_STATE[reelId];
-      if (st.exporting) return;
+      const a = reelAudio[reelId];
+      if (!st || st.exporting || (a && a.recordingMic)) return;
       if (st.playing) {
         stopReel(reelId);
         return;
       }
-      // Pause other reels so CPU stays buttery 60fps
       Object.keys(REEL_STATE).forEach((id) => {
         if (id !== reelId && REEL_STATE[id].playing) stopReel(id);
       });
 
+      const statEl = document.getElementById('stat-' + reelId);
+      if (a && a.voiceEnabled && !a.voiceBuffer) {
+        if (statEl) statEl.textContent = '⏳ Nalagam Petra AI glas...';
+        await ensureDefaultVoiceLoaded(reelId);
+      }
+
       st.playing = true;
       st.startTime = performance.now();
+      let lastLoopCount = 0;
       const btn = document.getElementById('play-' + reelId);
       if (btn) btn.innerText = '⏸️ Pavza';
 
+      if (isReelAudioActive(reelId)) {
+        startReelAudioSession(reelId, 0);
+      }
+
       function tick(now) {
         if (!st.playing) return;
-        const elapsed = ((now - st.startTime) / 1000) % st.duration;
+        const totalElapsed = (now - st.startTime) / 1000;
+        const loopCount = Math.floor(totalElapsed / st.duration);
+        const elapsed = totalElapsed % st.duration;
+        if (loopCount > lastLoopCount) {
+          lastLoopCount = loopCount;
+          if (isReelAudioActive(reelId)) startReelAudioSession(reelId, 0);
+        }
         renderReelFrame(reelId, elapsed);
         st.rafId = requestAnimationFrame(tick);
       }
       st.rafId = requestAnimationFrame(tick);
     }
 
-    function pickBestVideoMime() {
-      const candidates = [
-        { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4' },
-        { mime: 'video/mp4', ext: 'mp4' },
-        { mime: 'video/webm;codecs=vp9', ext: 'webm' },
-        { mime: 'video/webm;codecs=vp8', ext: 'webm' },
-        { mime: 'video/webm', ext: 'webm' }
-      ];
+    function pickBestVideoMime(withAudio = false) {
+      const candidates = withAudio
+        ? [
+            { mime: 'video/mp4;codecs=avc1.640028,mp4a.40.2', ext: 'mp4' },
+            { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4' },
+            { mime: 'video/mp4', ext: 'mp4' },
+            { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+            { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+            { mime: 'video/webm', ext: 'webm' }
+          ]
+        : [
+            { mime: 'video/mp4;codecs=avc1.640028', ext: 'mp4' },
+            { mime: 'video/mp4', ext: 'mp4' },
+            { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+            { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+            { mime: 'video/webm', ext: 'webm' }
+          ];
+      if (typeof MediaRecorder === 'undefined') return null;
       for (const c of candidates) {
-        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c.mime)) return c;
+        if (MediaRecorder.isTypeSupported(c.mime)) return c;
       }
       return { mime: '', ext: 'webm' };
     }
 
-    function exportReelVideo(reelId, baseFilename) {
-      const st = REEL_STATE[reelId];
-      if (st.exporting) return;
-      if (!window.MediaRecorder) {
-        alert('Vaš brskalnik ne podpira izvoza videa (MediaRecorder). Prosimo uporabite Chrome ali Edge.');
-        return;
+    async function pickSupportedWebCodecsVideoConfig() {
+      if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof Mp4Muxer === 'undefined') {
+        return null;
       }
+      const codecs = ['avc1.640028', 'avc1.4d4028', 'avc1.64002a', 'avc1.420028'];
+      const accelModes = ['prefer-hardware', 'no-preference'];
+      for (const hardwareAcceleration of accelModes) {
+        for (const codec of codecs) {
+          const cfg = {
+            codec,
+            width: 1080,
+            height: 1920,
+            bitrate: 8_000_000,
+            framerate: 30,
+            hardwareAcceleration
+          };
+          try {
+            const support = await VideoEncoder.isConfigSupported(cfg);
+            if (support && support.supported) return cfg;
+          } catch {}
+        }
+      }
+      return null;
+    }
+
+    async function pickSupportedWebCodecsAudioConfig() {
+      if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined' || typeof OfflineAudioContext === 'undefined') {
+        return null;
+      }
+      for (const sampleRate of [48000, 44100]) {
+        const cfg = {
+          codec: 'mp4a.40.2',
+          numberOfChannels: 2,
+          sampleRate,
+          bitrate: 192_000
+        };
+        try {
+          const support = await AudioEncoder.isConfigSupported(cfg);
+          if (support && support.supported) return cfg;
+        } catch {}
+      }
+      return null;
+    }
+
+    async function renderReelAudioOffline(reelId, sampleRate) {
+      const st = REEL_STATE[reelId];
+      const meta = REEL_AUDIO_META[reelId];
+      const a = reelAudio[reelId];
+      if (!st || !meta || !a) return null;
+
+      const totalSamples = Math.ceil(st.duration * sampleRate);
+      const offlineCtx = new OfflineAudioContext(2, totalSamples, sampleRate);
+      const nodes = [];
+
+      const compressor = offlineCtx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-6, 0);
+      compressor.knee.setValueAtTime(12, 0);
+      compressor.ratio.setValueAtTime(6, 0);
+      compressor.attack.setValueAtTime(0.004, 0);
+      compressor.release.setValueAtTime(0.12, 0);
+      compressor.connect(offlineCtx.destination);
+
+      const voiceActive = Boolean(a.voiceEnabled && a.voiceBuffer);
+
+      const sfxGain = offlineCtx.createGain();
+      sfxGain.gain.setValueAtTime(a.sfxEnabled ? (voiceActive ? a.sfxVol * 0.68 : a.sfxVol) : 0, 0);
+      sfxGain.connect(compressor);
+
+      const beatGain = offlineCtx.createGain();
+      beatGain.gain.setValueAtTime(a.beatEnabled ? (voiceActive ? a.beatVol * 0.62 : a.beatVol) : 0, 0);
+      beatGain.connect(compressor);
+
+      const voiceGain = offlineCtx.createGain();
+      voiceGain.gain.setValueAtTime(voiceActive ? a.voiceVol : 0, 0);
+      voiceGain.connect(compressor);
+
+      const musicGain = offlineCtx.createGain();
+      const effectiveMusicVol = voiceActive ? a.musicVol * 0.72 : a.musicVol;
+      musicGain.gain.setValueAtTime(effectiveMusicVol, 0);
+      if (st.duration > 0.9) {
+        musicGain.gain.setValueAtTime(effectiveMusicVol, st.duration - 0.85);
+        musicGain.gain.linearRampToValueAtTime(0.001, st.duration);
+      }
+      musicGain.connect(compressor);
+
+      if (a.sfxEnabled && Array.isArray(meta.sfxCues)) {
+        meta.sfxCues.forEach(cue => {
+          if (cue.t >= 0 && cue.t <= st.duration) {
+            scheduleSfxCue(offlineCtx, sfxGain, cue, cue.t, 1.0, nodes);
+          }
+        });
+      }
+
+      if (a.beatEnabled) {
+        scheduleWellnessBeat(offlineCtx, beatGain, 0, st.duration, 0, 1.0, nodes);
+      }
+
+      if (voiceActive) {
+        const src = offlineCtx.createBufferSource();
+        src.buffer = a.voiceBuffer;
+        src.connect(voiceGain);
+        src.start(0, 0, Math.min(st.duration, a.voiceBuffer.duration));
+      }
+
+      if (a.musicBuffer) {
+        const src = offlineCtx.createBufferSource();
+        src.buffer = a.musicBuffer;
+        src.loop = true;
+        src.connect(musicGain);
+        src.start(0, 0, st.duration);
+      }
+
+      return await offlineCtx.startRendering();
+    }
+
+    async function exportReelWithWebCodecs(reelId, baseFilename, st, canvas, statEl, withAudio) {
+      const videoConfig = await pickSupportedWebCodecsVideoConfig();
+      if (!videoConfig) return false;
+
+      const audioConfig = withAudio ? await pickSupportedWebCodecsAudioConfig() : null;
+      const encodeAudio = Boolean(withAudio && audioConfig);
+      if (withAudio && !encodeAudio) return false;
+
+      const fps = 30;
+      const totalFrames = Math.round(st.duration * fps);
+      let encoderError = null;
+
+      let renderedAudio = null;
+      if (encodeAudio) {
+        if (statEl) statEl.textContent = '🎚️ Mešam zvočno stezo ...';
+        renderedAudio = await renderReelAudioOffline(reelId, audioConfig.sampleRate);
+      }
+
+      const target = new Mp4Muxer.ArrayBufferTarget();
+      const muxer = new Mp4Muxer.Muxer({
+        target,
+        video: { codec: 'avc', width: 1080, height: 1920 },
+        audio: encodeAudio
+          ? { codec: 'aac', numberOfChannels: 2, sampleRate: audioConfig.sampleRate }
+          : undefined,
+        fastStart: 'in-memory',
+        firstTimestampBehavior: 'offset'
+      });
+
+      const videoEncoder = new VideoEncoder({
+        output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+        error: (err) => { encoderError = err; }
+      });
+      videoEncoder.configure(videoConfig);
+
+      let audioEncoder = null;
+      if (encodeAudio && renderedAudio) {
+        audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          error: (err) => { encoderError = err; }
+        });
+        audioEncoder.configure(audioConfig);
+      }
+
+      // Deterministični 30.000fps za točno polno dolžino (brez rezanja na 1-2s v Android Galeriji!)
+      const frameDurationUs = Math.round(1_000_000 / fps);
+      for (let i = 0; i < totalFrames; i++) {
+        if (encoderError) throw encoderError;
+        const t = i / fps;
+        renderReelFrame(reelId, t);
+
+        const timestampUs = Math.round((i * 1_000_000) / fps);
+        const frame = new VideoFrame(canvas, { timestamp: timestampUs, duration: frameDurationUs });
+        videoEncoder.encode(frame, { keyFrame: i % (fps * 2) === 0 });
+        frame.close();
+
+        if (videoEncoder.encodeQueueSize > 8) {
+          await new Promise(r => setTimeout(r, 10));
+        }
+        if (i % 6 === 0 || i === totalFrames - 1) {
+          const pct = Math.min(98, Math.round(((i + 1) / totalFrames) * 95));
+          if (statEl) {
+            statEl.textContent = `🎬 Izvažam Fast-Start MP4 (${st.duration.toFixed(0)}s${encodeAudio ? ' + Zvok' : ''}) · ${pct} %`;
+          }
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+
+      await videoEncoder.flush();
+      videoEncoder.close();
+
+      if (audioEncoder && renderedAudio) {
+        if (statEl) statEl.textContent = '🎙️ Kodiram AAC zvok · 98 %';
+        const sampleRate = audioConfig.sampleRate;
+        const ch0 = renderedAudio.getChannelData(0);
+        const ch1 = renderedAudio.numberOfChannels > 1 ? renderedAudio.getChannelData(1) : ch0;
+        const chunkFrames = 1024;
+
+        for (let offset = 0; offset < renderedAudio.length; offset += chunkFrames) {
+          if (encoderError) throw encoderError;
+          const count = Math.min(chunkFrames, renderedAudio.length - offset);
+          const planar = new Float32Array(count * 2);
+          planar.set(ch0.subarray(offset, offset + count), 0);
+          planar.set(ch1.subarray(offset, offset + count), count);
+
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate,
+            numberOfFrames: count,
+            numberOfChannels: 2,
+            timestamp: Math.round((offset / sampleRate) * 1_000_000),
+            data: planar
+          });
+          audioEncoder.encode(audioData);
+          audioData.close();
+        }
+        await audioEncoder.flush();
+        audioEncoder.close();
+      }
+
+      if (encoderError) throw encoderError;
+
+      muxer.finalize();
+      const blob = new Blob([target.buffer], { type: 'video/mp4' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseFilename}-1080x1920.mp4`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+      if (statEl) {
+        statEl.textContent = `✓ Izvoženo ${baseFilename}-1080x1920.mp4 (${st.duration.toFixed(0)}s · Fast-Start${encodeAudio ? ' + Zvok' : ''})!`;
+      }
+      return true;
+    }
+
+    async function exportReelVideo(reelId, baseFilename) {
+      const st = REEL_STATE[reelId];
+      const meta = REEL_AUDIO_META[reelId];
+      const a = reelAudio[reelId];
+      if (!st || st.exporting || (a && a.recordingMic)) return;
 
       stopReel(reelId);
       st.exporting = true;
 
       const expBtn = document.getElementById('exp-' + reelId);
       const statEl = document.getElementById('stat-' + reelId);
-      const origText = expBtn.innerText;
-      expBtn.disabled = true;
-      expBtn.innerText = '⏺️ Snemam ...';
+      const origText = expBtn ? expBtn.innerText : '🎬 Izvozi Video';
+      if (expBtn) {
+        expBtn.disabled = true;
+        expBtn.innerText = '⏺️ Izvažam ...';
+      }
 
+      if (a && a.voiceEnabled && !a.voiceBuffer) {
+        if (statEl) statEl.textContent = '⏳ Nalagam Petra AI glas...';
+        await ensureDefaultVoiceLoaded(reelId);
+      }
+
+      const withAudio = isReelAudioActive(reelId);
       const canvas = document.getElementById('cv-' + reelId);
-      const { mime, ext } = pickBestVideoMime();
-      const stream = canvas.captureStream(60);
-      const options = { videoBitsPerSecond: 12000000 };
-      if (mime) options.mimeType = mime;
 
-      const recorder = new MediaRecorder(stream, options);
+      // Pot 1 (Prednostna): Deterministični WebCodecs + Fast-Start MP4 Muxer
+      try {
+        const exported = await exportReelWithWebCodecs(reelId, baseFilename, st, canvas, statEl, withAudio);
+        if (exported) {
+          st.exporting = false;
+          renderReelFrame(reelId, meta ? meta.coverTime : 1.1);
+          if (expBtn) {
+            expBtn.disabled = false;
+            expBtn.innerText = origText;
+          }
+          return;
+        }
+      } catch (err) {
+        console.warn('[Reels Izvoz] WebCodecs ni uspel, preklop na MediaRecorder:', err);
+      }
+
+      // Pot 2 (Fallback): MediaRecorder brez timeslice parametra
+      const format = pickBestVideoMime(withAudio);
+      if (!format || typeof canvas.captureStream !== 'function') {
+        st.exporting = false;
+        if (expBtn) {
+          expBtn.disabled = false;
+          expBtn.innerText = origText;
+        }
+        if (statEl) statEl.textContent = '⚠️ Izvoz videa zahteva Chrome ali Edge.';
+        return;
+      }
+
+      renderReelFrame(reelId, 0);
+      const videoStream = canvas.captureStream(30);
+      let audioDest = null;
+      let combinedStream = videoStream;
+
+      if (withAudio) {
+        const ctx = getReelAudioCtx();
+        if (ctx) {
+          if (ctx.state === 'suspended') {
+            try { await ctx.resume(); } catch {}
+          }
+          audioDest = ctx.createMediaStreamDestination();
+          combinedStream = new MediaStream([
+            ...videoStream.getVideoTracks(),
+            ...audioDest.stream.getAudioTracks()
+          ]);
+        }
+      }
+
+      const options = { videoBitsPerSecond: 8000000 };
+      if (withAudio) options.audioBitsPerSecond = 192000;
+      if (format.mime) options.mimeType = format.mime;
+
       const chunks = [];
+      let recorder;
+      try {
+        recorder = new MediaRecorder(combinedStream, options);
+      } catch {
+        recorder = new MediaRecorder(combinedStream);
+      }
+
       recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
       recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: mime || 'video/webm' });
+        stopReelAudioSession(reelId);
+        videoStream.getTracks().forEach(t => t.stop());
+        if (audioDest) audioDest.stream.getTracks().forEach(t => t.stop());
+
+        const blob = new Blob(chunks, { type: recorder.mimeType || format.mime || 'video/webm' });
+        const ext = (recorder.mimeType || format.mime || '').includes('mp4') ? 'mp4' : 'webm';
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${baseFilename}-1080x1920.${ext}`;
-        a.click();
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${baseFilename}-1080x1920.${ext}`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
 
         st.exporting = false;
-        expBtn.disabled = false;
-        expBtn.innerText = origText;
-        statEl.innerText = `✓ Izvoženo (${ext.toUpperCase()} · 1080×1920)!`;
+        renderReelFrame(reelId, meta ? meta.coverTime : 1.1);
+        if (expBtn) {
+          expBtn.disabled = false;
+          expBtn.innerText = origText;
+        }
+        if (statEl) statEl.textContent = `✓ Izvoženo (${ext.toUpperCase()} · 1080×1920${withAudio ? ' + Zvok' : ''})!`;
       };
 
-      // Draw t=0 before starting recorder
-      renderReelFrame(reelId, 0);
+      // Zagon BREZ timeslice parametra za neprekinjeno MP4/WebM datoteko
       recorder.start();
+      if (withAudio && audioDest) {
+        startReelAudioSession(reelId, 0, audioDest);
+      }
       const recordStart = performance.now();
 
       function recordTick(now) {
         const t = (now - recordStart) / 1000;
         if (t >= st.duration) {
           renderReelFrame(reelId, st.duration);
-          setTimeout(() => recorder.stop(), 120);
+          setTimeout(() => {
+            if (recorder.state !== 'inactive') recorder.stop();
+          }, 140);
           return;
         }
         renderReelFrame(reelId, t);
         const pct = Math.round((t / st.duration) * 100);
-        statEl.innerText = `⏺️ Snemam 1080×1920 (${pct} %) ...`;
+        if (statEl) statEl.textContent = `⏺️ Snemam 1080×1920${withAudio ? ' + Zvok' : ''} (${pct} %) ...`;
         requestAnimationFrame(recordTick);
       }
       requestAnimationFrame(recordTick);
     }
 
     function copyCaption(id, btn) {
-      const text = document.getElementById(id).innerText;
+      const el = document.getElementById(id);
+      const text = el ? (el.value !== undefined ? el.value : el.innerText) : '';
       navigator.clipboard.writeText(text).then(() => {
         const orig = btn.innerText;
         btn.innerText = '✓ Kopirano!';
