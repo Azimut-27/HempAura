@@ -626,6 +626,7 @@
           </span>
           <button class="gold-btn" onclick="downloadLabel('cv-pr-front', `herbagallus-label-prerolls-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-300dpi.png`)">⬇️ PNG</button>
           <button class="ghost-btn" onclick="downloadSvg('prFront', `herbagallus-label-prerolls-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-vector.svg`)">📐 SVG</button>
+          <button class="ghost-btn" onclick="printFullA4Sheet('prFront')">🖨️ Full A4 Sheet</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -651,8 +652,14 @@
           </p>
         </div>
         <div class="controls">
+          <select id="prBackLang" class="size-select" onchange="renderAll()">
+            <option value="bilingual" selected>🇸🇮+🇬🇧 Bilingual (SL + EN · Default)</option>
+            <option value="en">🇬🇧 English Only</option>
+            <option value="sl">🇸🇮 Slovenščina Only</option>
+          </select>
           <select id="prBackPreset" class="size-select" onchange="applyPreset('prBack')">
             <option value="80x25" selected>80 × 25 mm (Default · Matches 80 mm front)</option>
+            <option value="80x30">80 × 30 mm (Tall Bilingual Strip)</option>
             <option value="75x25">75 × 25 mm (Matches 75 mm front)</option>
             <option value="75x28">75 × 28 mm (Tall strip)</option>
             <option value="70x24">70 × 24 mm (3 g pouch 90×140)</option>
@@ -661,8 +668,9 @@
             W <input type="number" id="prBackW" value="80" min="45" max="120" onchange="renderAll()" />
             × H <input type="number" id="prBackH" value="25" min="20" max="50" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${currentLang}-300dpi.png`)">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('prBack', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${currentLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${document.getElementById('prBackLang').value}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('prBack', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${document.getElementById('prBackLang').value}-vector.svg`)">📐 SVG</button>
+          <button class="ghost-btn" onclick="printFullA4Sheet('prBack')">🖨️ Full A4 Sheet</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -714,6 +722,7 @@
           </span>
           <button class="gold-btn" onclick="downloadLabel('cv-anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
           <button class="ghost-btn" onclick="downloadSvg('anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="printFullA4Sheet('anise')">🖨️ Full A4 Sheet (40×)</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -854,6 +863,7 @@
           </span>
           <button class="gold-btn" onclick="downloadLabel('cv-box-strip', `herbagallus-external-box-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
           <button class="ghost-btn" onclick="downloadSvg('boxStrip', `herbagallus-external-box-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="printFullA4Sheet('boxStrip')">🖨️ Full A4 Sheet (30×)</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -916,8 +926,10 @@
           producerLine1: 'Produced by: Herba Gallus,',
           producerLine2: 'Prvomajska cesta 11, 8310 Šentjernej, Slovenia',
           producer: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenia',
-          producerFull: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenia · herbagallus.com',
-          site: 'herbagallus.com'
+          producerFull: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenia · herbagallus.com · herbagallus@gmail.com',
+          site: 'herbagallus.com',
+          email: 'herbagallus@gmail.com',
+          contactLine: 'herbagallus.com · herbagallus@gmail.com'
         },
         pet: {
           title: 'CBD OIL',
@@ -973,8 +985,10 @@
           producerLine1: 'Prideluje in proizvaja: Herba Gallus,',
           producerLine2: 'Prvomajska cesta 11, 8310 Šentjernej, Slovenija',
           producer: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija',
-          producerFull: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija · herbagallus.com',
-          site: 'herbagallus.com'
+          producerFull: 'Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija · herbagallus.com · herbagallus@gmail.com',
+          site: 'herbagallus.com',
+          email: 'herbagallus@gmail.com',
+          contactLine: 'herbagallus.com · herbagallus@gmail.com'
         },
         pet: {
           title: 'CBD OLJE',
@@ -1956,28 +1970,52 @@
       const bodyFont = Math.round(Math.min(bodyH * 0.070, maxTW * 0.034));
       const warnFont = Math.round(Math.min(bodyH * 0.063, maxTW * 0.031));
 
-      const L = LABELS_I18N[currentLang].prBack;
+      const prBackMode = document.getElementById('prBackLang')?.value || 'bilingual';
+      const L = prBackMode === 'bilingual'
+        ? {
+            title: 'HERBAGALLUS CBD PRE-ROLLS · 3 PCS / 3 KOSI (2,1 g)',
+            siLine: 'SI: 100 % cvet industrijske konoplje (Cannabis sativa L., White Heaven). CBD 6–9 %, THC\u00A0<\u00A00,3 %. Brez tobaka. Aromatični izdelek, ni za kajenje ali zaužitje. Hraniti izven dosega otrok.',
+            enLine: 'EN: 100% EU industrial hemp flower (Cannabis sativa L., White Heaven). CBD 6–9%, THC\u00A0<\u00A00.3%. Tobacco free. Aromatic product, not for smoking or ingestion. Keep away from children.',
+            qrLabel: 'LAB / ANALIZA',
+            footer: 'Prideluje in proizvaja: Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija · herbagallus.com · herbagallus@gmail.com'
+          }
+        : LABELS_I18N[prBackMode].prBack;
 
       ctx.textAlign = 'left';
       ctx.fillStyle = COLORS.green;
-      ctx.font = `700 ${headFont}px "Montserrat", sans-serif`;
-      ctx.fillText(L.title, tx, trimY + bodyH * 0.185);
+      const titleFont = prBackMode === 'bilingual'
+        ? Math.round(Math.min(bodyH * 0.076, maxTW * 0.032))
+        : headFont;
+      ctx.font = `700 ${titleFont}px "Montserrat", sans-serif`;
+      ctx.fillText(L.title, tx, trimY + bodyH * (prBackMode === 'bilingual' ? 0.145 : 0.185));
 
-      ctx.fillStyle = COLORS.ink;
-      ctx.font = `500 ${bodyFont}px "Plus Jakarta Sans", sans-serif`;
-      const cy = drawWrapped(
-        ctx,
-        L.ing,
-        tx, trimY + bodyH * 0.315, maxTW, bodyFont * 1.30
-      );
+      if (prBackMode === 'bilingual') {
+        const biFont = Math.round(Math.min(bodyH * 0.056, maxTW * 0.0255));
+        const biLineH = biFont * 1.24;
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `600 ${biFont}px "Plus Jakarta Sans", sans-serif`;
+        const siEnd = drawWrapped(ctx, L.siLine, tx, trimY + bodyH * 0.255, maxTW, biLineH);
 
-      ctx.fillStyle = COLORS.muted;
-      ctx.font = `500 ${warnFont}px "Plus Jakarta Sans", sans-serif`;
-      drawWrapped(
-        ctx,
-        L.warn,
-        tx, cy + bodyH * 0.10, maxTW, warnFont * 1.25
-      );
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${biFont}px "Plus Jakarta Sans", sans-serif`;
+        drawWrapped(ctx, L.enLine, tx, siEnd + biLineH * 1.15, maxTW, biLineH);
+      } else {
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `500 ${bodyFont}px "Plus Jakarta Sans", sans-serif`;
+        const cy = drawWrapped(
+          ctx,
+          L.ing,
+          tx, trimY + bodyH * 0.315, maxTW, bodyFont * 1.30
+        );
+
+        ctx.fillStyle = COLORS.muted;
+        ctx.font = `500 ${warnFont}px "Plus Jakarta Sans", sans-serif`;
+        drawWrapped(
+          ctx,
+          L.warn,
+          tx, cy + bodyH * 0.10, maxTW, warnFont * 1.25
+        );
+      }
 
       // 18+ badge + LOT/EXP writable strip
       const rowH = Math.max(mm(4.3), bodyH * 0.205);
@@ -2024,9 +2062,14 @@
       ctx.textAlign = 'center';
       ctx.fillText(L.qrLabel, qrX + qrSize / 2, qrY + qrSize + qPad + mm(1.8));
 
-      // Footer bar
+      // Footer bar (auto-fitted so bilingual address + email never clips)
       ctx.fillStyle = COLORS.cream;
-      ctx.font = `500 ${Math.round(Math.min(footH * 0.34, trimW * 0.019))}px "Montserrat", sans-serif`;
+      let fSize = Math.round(Math.min(footH * 0.33, trimW * 0.0185));
+      ctx.font = `500 ${fSize}px "Montserrat", sans-serif`;
+      while (ctx.measureText(L.footer).width > trimW - pad * 1.6 && fSize > 9) {
+        fSize -= 0.5;
+        ctx.font = `500 ${fSize}px "Montserrat", sans-serif`;
+      }
       ctx.fillText(
         L.footer,
         trimX + trimW / 2,
@@ -2232,9 +2275,16 @@
       ctx.fillStyle = textColor;
       ctx.fillText(L.producerLine1, cx, y1);
       ctx.fillText(L.producerLine2, cx, y2);
+
+      const contactText = L.contactLine || L.site;
+      let csz = Math.round(sz * 1.02);
+      ctx.font = `700 ${csz}px "Montserrat", sans-serif`;
+      while (ctx.measureText(contactText).width > maxW && csz > 7.2) {
+        csz -= 0.5;
+        ctx.font = `700 ${csz}px "Montserrat", sans-serif`;
+      }
       ctx.fillStyle = siteColor;
-      ctx.font = `700 ${Math.round(sz * 1.04)}px "Montserrat", sans-serif`;
-      ctx.fillText(L.site, cx, y3);
+      ctx.fillText(contactText, cx, y3);
       ctx.textAlign = 'left';
     }
 
@@ -3159,28 +3209,35 @@
         storLines.forEach((line, idx) => ctx.fillText(line, cx, storStartY + idx * storLineH));
 
         // Centered Forest Green Traceability Footer
-        const bLblFont = Math.round(Math.min(greenH * 0.068, contentW * 0.050));
+        const bLblFont = Math.round(Math.min(greenH * 0.064, contentW * 0.048));
         ctx.fillStyle = COLORS.goldLight;
         ctx.font = `700 ${bLblFont}px "Montserrat", sans-serif`;
-        ctx.fillText(`${L.batchLabel.toUpperCase()}: ${batchVal}`, cx, splitY + greenH * 0.16);
-        ctx.fillText(`${L.expLabel.toUpperCase()}: ${expVal}`, cx, splitY + greenH * 0.29);
+        ctx.fillText(`${L.batchLabel.toUpperCase()}: ${batchVal}`, cx, splitY + greenH * 0.14);
+        ctx.fillText(`${L.expLabel.toUpperCase()}: ${expVal}`, cx, splitY + greenH * 0.255);
 
-        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.40, contentW * 0.26, 'rgba(198, 163, 85, 0.58)');
+        drawSideBoxOrnament(ctx, cx, splitY + greenH * 0.35, contentW * 0.26, 'rgba(198, 163, 85, 0.58)');
 
-        const pHeadFont = Math.round(Math.min(greenH * 0.052, contentW * 0.040));
+        const pHeadFont = Math.round(Math.min(greenH * 0.050, contentW * 0.038));
         ctx.fillStyle = COLORS.goldLight;
         ctx.font = `700 ${pHeadFont}px "Montserrat", sans-serif`;
-        ctx.fillText(producerHeading, cx, splitY + greenH * 0.53);
+        ctx.fillText(producerHeading, cx, splitY + greenH * 0.465);
 
-        const prodFont = Math.round(Math.min(greenH * 0.058, contentW * 0.046));
+        const prodFont = Math.round(Math.min(greenH * 0.054, contentW * 0.045));
         ctx.fillStyle = COLORS.cream;
         ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        drawWrapped(ctx, L.producer, cx, splitY + greenH * 0.65, contentW, prodFont * 1.28, 'center');
+        drawWrapped(ctx, L.producer, cx, splitY + greenH * 0.575, contentW, prodFont * 1.24, 'center');
 
         ctx.textAlign = 'center';
         ctx.fillStyle = COLORS.goldLight;
-        ctx.font = `700 ${Math.round(prodFont * 1.06)}px "Montserrat", sans-serif`;
-        ctx.fillText(L.site, cx, splitY + greenH * 0.91);
+        ctx.font = `700 ${Math.round(prodFont * 1.02)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, cx, splitY + greenH * 0.815);
+        let emFontC = Math.round(prodFont * 0.96);
+        ctx.font = `600 ${emFontC}px "Montserrat", sans-serif`;
+        while (ctx.measureText(L.email || 'herbagallus@gmail.com').width > contentW && emFontC > 7.5) {
+          emFontC -= 0.5;
+          ctx.font = `600 ${emFontC}px "Montserrat", sans-serif`;
+        }
+        ctx.fillText(L.email || 'herbagallus@gmail.com', cx, splitY + greenH * 0.925);
         ctx.textAlign = 'left';
 
       } else {
@@ -3298,22 +3355,22 @@
         storLines.forEach((line, idx) => ctx.fillText(line, leftX, storStartY + idx * storLineH));
 
         // Lower 34.5% Deep Forest Green Band (left-aligned exact twin of real box!)
-        const metaLblFont = Math.round(Math.min(greenH * 0.054, contentW * 0.042));
-        const metaValFont = Math.round(Math.min(greenH * 0.070, contentW * 0.055));
+        const metaLblFont = Math.round(Math.min(greenH * 0.052, contentW * 0.041));
+        const metaValFont = Math.round(Math.min(greenH * 0.068, contentW * 0.054));
 
         ctx.fillStyle = COLORS.goldLight;
         ctx.font = `700 ${metaLblFont}px "Montserrat", sans-serif`;
         const bLbl = `${L.batchLabel.toUpperCase()}:`;
-        ctx.fillText(bLbl, leftX, splitY + greenH * 0.16);
+        ctx.fillText(bLbl, leftX, splitY + greenH * 0.14);
         const bLblW = ctx.measureText(bLbl).width;
         ctx.fillStyle = COLORS.cream;
         ctx.font = `700 ${metaValFont}px "Montserrat", sans-serif`;
-        ctx.fillText(batchVal, leftX + bLblW + mm(1.0), splitY + greenH * 0.16);
+        ctx.fillText(batchVal, leftX + bLblW + mm(1.0), splitY + greenH * 0.14);
 
         ctx.fillStyle = COLORS.goldLight;
         ctx.font = `700 ${metaLblFont}px "Montserrat", sans-serif`;
         const eLbl = `${L.expLabel.toUpperCase()}:`;
-        ctx.fillText(eLbl, leftX, splitY + greenH * 0.29);
+        ctx.fillText(eLbl, leftX, splitY + greenH * 0.255);
         const eLblW = ctx.measureText(eLbl).width;
         const expValX = leftX + eLblW + mm(1.0);
         ctx.fillStyle = COLORS.cream;
@@ -3323,29 +3380,37 @@
           expSz -= 0.5;
           ctx.font = `700 ${expSz}px "Montserrat", sans-serif`;
         }
-        ctx.fillText(expVal, expValX, splitY + greenH * 0.29);
+        ctx.fillText(expVal, expValX, splitY + greenH * 0.255);
 
         // Signature thin horizontal rule (exact twin of hairline above "10 ML" on physical box!)
         ctx.strokeStyle = 'rgba(251, 247, 238, 0.42)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(leftX, splitY + greenH * 0.395);
-        ctx.lineTo(leftX + contentW * 0.56, splitY + greenH * 0.395);
+        ctx.moveTo(leftX, splitY + greenH * 0.345);
+        ctx.lineTo(leftX + contentW * 0.56, splitY + greenH * 0.345);
         ctx.stroke();
 
-        // Producer block in warm cream + champagne gold website
+        // Producer block in warm cream + champagne gold website & email
         ctx.fillStyle = COLORS.goldLight;
-        ctx.font = `700 ${Math.round(metaLblFont * 0.96)}px "Montserrat", sans-serif`;
-        ctx.fillText(producerHeading, leftX, splitY + greenH * 0.525);
+        ctx.font = `700 ${Math.round(metaLblFont * 0.94)}px "Montserrat", sans-serif`;
+        ctx.fillText(producerHeading, leftX, splitY + greenH * 0.465);
 
-        const prodFont = Math.round(Math.min(greenH * 0.058, contentW * 0.048));
+        const prodFont = Math.round(Math.min(greenH * 0.055, contentW * 0.046));
         ctx.fillStyle = COLORS.cream;
         ctx.font = `500 ${prodFont}px "Plus Jakarta Sans", sans-serif`;
-        drawWrapped(ctx, L.producer, leftX, splitY + greenH * 0.645, contentW, prodFont * 1.28, 'left');
+        drawWrapped(ctx, L.producer, leftX, splitY + greenH * 0.575, contentW, prodFont * 1.24, 'left');
 
         ctx.fillStyle = COLORS.goldLight;
-        ctx.font = `700 ${Math.round(prodFont * 1.06)}px "Montserrat", sans-serif`;
-        ctx.fillText(L.site, leftX, splitY + greenH * 0.905);
+        ctx.font = `700 ${Math.round(prodFont * 1.02)}px "Montserrat", sans-serif`;
+        ctx.fillText(L.site, leftX, splitY + greenH * 0.815);
+
+        let emFontA = Math.round(prodFont * 0.96);
+        ctx.font = `600 ${emFontA}px "Montserrat", sans-serif`;
+        while (ctx.measureText(L.email || 'herbagallus@gmail.com').width > contentW && emFontA > 7.5) {
+          emFontA -= 0.5;
+          ctx.font = `600 ${emFontA}px "Montserrat", sans-serif`;
+        }
+        ctx.fillText(L.email || 'herbagallus@gmail.com', leftX, splitY + greenH * 0.925);
       }
 
       if (showBleed) drawCropMarks(ctx, trimX, trimY, trimW, trimH);
@@ -3583,6 +3648,57 @@
           `<span style="font-size:8pt;font-weight:700;color:#143428;">${lbl}</span>` +
           `</div>`;
       }).join('');
+    }
+
+    function cropTrimDataUrl(canvasId, wMm, hMm) {
+      const showBleed = document.getElementById('toggleBleed').checked;
+      const src = document.getElementById(canvasId);
+      if (!src) return '';
+      if (!showBleed) return src.toDataURL('image/png');
+      const padPx = mm(BLEED_MM + MARGIN_MM);
+      const trimW = Math.round(mm(wMm));
+      const trimH = Math.round(mm(hMm));
+      const tmp = document.createElement('canvas');
+      tmp.width = trimW;
+      tmp.height = trimH;
+      tmp.getContext('2d').drawImage(src, Math.round(padPx), Math.round(padPx), trimW, trimH, 0, 0, trimW, trimH);
+      return tmp.toDataURL('image/png');
+    }
+
+    function printFullA4Sheet(kind) {
+      const map = {
+        prFront: { id: 'cv-pr-front', title: 'HerbaGallus CBD Pre-Rolls — Front' },
+        prBack: { id: 'cv-pr-back', title: 'HerbaGallus CBD Pre-Rolls — Back Compliance Strip' },
+        anise: { id: 'cv-anise', title: `HerbaGallus CBD olje 5 % z janežem (${ANISE_STYLE_META[aniseStyle]?.label || aniseStyle})` },
+        boxStrip: { id: 'cv-box-strip', title: 'HerbaGallus External Box Packaging Strip' },
+        pet: { id: 'cv-pet', title: 'HerbaGallus CBD Oil for Pets 5%' }
+      };
+      const entry = map[kind];
+      if (!entry) return;
+      const { w, h } = getSize(kind);
+      const gap = (w <= 26 && h >= 48) ? 3.5 : (w <= 36 && h <= 36 ? 2.2 : 3.0);
+      const usableW = 190;
+      const usableH = 272;
+      const cols = Math.max(1, Math.floor((usableW + gap) / (w + gap)));
+      const rows = Math.max(1, Math.floor((usableH + gap) / (h + gap)));
+      const total = cols * rows;
+      const trimUrl = cropTrimDataUrl(entry.id, w, h);
+
+      const cells = Array.from({ length: total }, () =>
+        `<img src="${trimUrl}" style="width:${w}mm;height:${h}mm;border:0.15mm solid #d8d8d8;display:block;" />`
+      ).join('');
+
+      const sheet = document.getElementById('print-sheet');
+      sheet.innerHTML = `
+        <div style="font-size:8pt;color:#333;margin-bottom:3mm;display:flex;justify-content:space-between;border-bottom:0.3mm solid #ccc;padding-bottom:1.5mm;">
+          <strong>${entry.title} — ${w} × ${h} mm (${cols} × ${rows} = ${total} pcs / A4)</strong>
+          <span>300 DPI · Print at <strong>100% Actual Size</strong> (No Scaling)</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(${cols}, ${w}mm);gap:${gap}mm;justify-content:center;">
+          ${cells}
+        </div>
+      `;
+      setTimeout(() => window.print(), 200);
     }
 
     function printAllAniseStyles() {
