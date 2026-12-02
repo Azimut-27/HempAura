@@ -648,7 +648,7 @@
         <div>
           <h2 class="card-title">3. CBD Pre-Rolls — Back Window Compliance Strip</h2>
           <p class="card-sub">
-            Sized at <strong>80 × 25 mm</strong> to match the 80 mm front sticker width on your matte black pouch right <strong>below the clear back window</strong>. Includes ingredients, THC &lt; 0.3%, EU aromatic notice, <strong>18+</strong> badge, writable <strong>LOT / EXP</strong> box, and scannable <strong>Lab Reports QR code</strong>.
+            Sized at <strong>80 × 25 mm</strong> to match the 80 mm front sticker width on your matte black pouch right <strong>below the clear back window</strong>. Includes ingredients, THC &lt; 0.3%, EU aromatic notice, <strong>18+</strong> badge, writable <strong>LOT / EXP</strong> box, and scannable <strong>herbagallus.com website QR code</strong>.
           </p>
         </div>
         <div class="controls">
@@ -962,7 +962,7 @@
           title: 'HERBAGALLUS CBD PRE-ROLLS · 3 PCS (2.1 g)',
           ing: 'Ingredients: 100% EU-certified industrial hemp flower (Cannabis sativa L., White Heaven). Natural CBD 6–9%, THC\u00A0<\u00A00.3%. Tobacco & nicotine free.',
           warn: 'Aromatic & collector product. Not intended for smoking, inhalation, or ingestion. Store cool & dry. Keep away from children.',
-          qrLabel: 'SCAN FOR LAB',
+          qrLabel: 'HERBAGALLUS.COM',
           footer: 'Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej, Slovenia  ·  herbagallus.com'
         }
       },
@@ -1021,7 +1021,7 @@
           title: 'HERBAGALLUS CBD PRE-ROLLS · 3 KOSI (2,1 g)',
           ing: 'Sestavine: 100 % cvet industrijske konoplje EU (Cannabis sativa L., White Heaven). Naravni CBD 6–9 %, THC\u00A0<\u00A00,3 %. Brez tobaka in nikotina.',
           warn: 'Aromatični in zbirateljski izdelek. Ni namenjen kajenju, inhaliranju ali zaužitju. Hraniti na hladnem in suhem, izven dosega otrok.',
-          qrLabel: 'LAB ANALIZA',
+          qrLabel: 'HERBAGALLUS.COM',
           footer: 'Prideluje in proizvaja: Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej, Slovenija  ·  herbagallus.com'
         }
       }
@@ -1976,7 +1976,7 @@
             title: 'HERBAGALLUS CBD PRE-ROLLS · 3 PCS / 3 KOSI (2,1 g)',
             siLine: 'SI: 100 % cvet industrijske konoplje (Cannabis sativa L., White Heaven). CBD 6–9 %, THC\u00A0<\u00A00,3 %. Brez tobaka. Aromatični izdelek, ni za kajenje ali zaužitje. Hraniti izven dosega otrok.',
             enLine: 'EN: 100% EU industrial hemp flower (Cannabis sativa L., White Heaven). CBD 6–9%, THC\u00A0<\u00A00.3%. Tobacco free. Aromatic product, not for smoking or ingestion. Keep away from children.',
-            qrLabel: 'LAB / ANALIZA',
+            qrLabel: 'HERBAGALLUS.COM',
             footer: 'Prideluje in proizvaja: Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija · herbagallus.com · herbagallus@gmail.com'
           }
         : LABELS_I18N[prBackMode].prBack;
@@ -2046,7 +2046,7 @@
       ctx.fillText('LOT:', lotX + mm(1.6), rowY + rowH * 0.67);
       ctx.fillText('EXP:', lotX + lotW * 0.52, rowY + rowH * 0.67);
 
-      // Right side: Scannable Lab Reports QR Code
+      // Right side: Scannable Website QR Code (https://herbagallus.com)
       const qPad = mm(0.9);
       roundRect(ctx, qrX - qPad, qrY - qPad, qrSize + qPad * 2, qrSize + qPad * 2, 5);
       ctx.fillStyle = COLORS.white;
@@ -2058,7 +2058,12 @@
         ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
       }
       ctx.fillStyle = COLORS.green;
-      ctx.font = `700 ${Math.round(Math.min(bodyH * 0.056, qrSize * 0.135))}px "Montserrat", sans-serif`;
+      let qrFont = Math.round(Math.min(bodyH * 0.056, qrSize * 0.135));
+      ctx.font = `700 ${qrFont}px "Montserrat", sans-serif`;
+      while (ctx.measureText(L.qrLabel).width > qrSize + qPad * 2 && qrFont > 8) {
+        qrFont -= 0.5;
+        ctx.font = `700 ${qrFont}px "Montserrat", sans-serif`;
+      }
       ctx.textAlign = 'center';
       ctx.fillText(L.qrLabel, qrX + qrSize / 2, qrY + qrSize + qPad + mm(1.8));
 
@@ -2082,7 +2087,7 @@
       document.getElementById('spec-pr-back').innerHTML =
         `<span>Trim: <strong>${w} × ${h} mm</strong></span>` +
         `<span>300 DPI: <strong>${Math.round(trimW)} × ${Math.round(trimH)} px</strong></span>` +
-        `<span>QR Target: <strong>herbagallus.com/lab-reports</strong></span>` +
+        `<span>QR Target: <strong>https://herbagallus.com</strong></span>` +
         `<span>Placement: <strong>Below clear back window</strong></span>`;
 
       renderPouchBackMockup(c, trimX, trimY, trimW, trimH, w, h);
@@ -3792,7 +3797,7 @@
 
     async function init() {
       await document.fonts.ready;
-      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=4&color=143428&bgcolor=ffffff&data=' + encodeURIComponent('https://herbagallus.com/lab-reports');
+      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=4&color=143428&bgcolor=ffffff&data=' + encodeURIComponent('https://herbagallus.com');
       [markImg, hempImg, dogCatImg, qrImg] = await Promise.all([
         loadImage('/brand/herbagallus-logo-stacked.png'),
         loadImage('/brand/herbagallus-hemp-gold.png').catch(() => null),
