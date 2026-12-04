@@ -163,7 +163,13 @@ export default function ProductCard({ product }) {
           {product.variants?.length > 0 && (
             <div className="mt-3.5">
               <div
-                className="grid grid-cols-4 gap-1.5"
+                className={`grid gap-1.5 ${
+                  product.variants.length === 2
+                    ? "grid-cols-2"
+                    : product.variants.length === 3
+                      ? "grid-cols-3"
+                      : "grid-cols-4"
+                }`}
                 role="group"
                 aria-label={t("Izbira pakiranja")}
               >

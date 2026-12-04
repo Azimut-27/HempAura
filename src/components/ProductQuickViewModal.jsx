@@ -222,7 +222,15 @@ export default function ProductQuickViewModal({
                       <span className="text-moss">{activeVariant.cbdAmountLabel}</span>
                     )}
                   </div>
-                  <div className="mt-2 grid grid-cols-4 gap-2">
+                  <div
+                    className={`mt-2 grid gap-2 ${
+                      product.variants.length === 2
+                        ? "grid-cols-2"
+                        : product.variants.length === 3
+                          ? "grid-cols-3"
+                          : "grid-cols-4"
+                    }`}
+                  >
                     {product.variants.map((variant) => {
                       const isSelected = variant.id === activeVariant?.id;
                       return (

@@ -291,7 +291,15 @@ export default function ProductDetailPage() {
                       <span className="text-moss">{displayCbdAmountLabel}</span>
                     )}
                   </div>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div
+                    className={`mt-2.5 grid gap-2.5 ${
+                      product.variants.length === 2
+                        ? "grid-cols-2"
+                        : product.variants.length === 3
+                          ? "grid-cols-2 sm:grid-cols-3"
+                          : "grid-cols-2 sm:grid-cols-4"
+                    }`}
+                  >
                     {product.variants.map((variant) => {
                       const isSelected = variant.id === activeVariant?.id;
                       return (
