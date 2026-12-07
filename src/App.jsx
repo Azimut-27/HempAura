@@ -1,7 +1,28 @@
-import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect, useRef } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./components/AppLayout.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
+
+const GA_MEASUREMENT_ID = "G-84RYVCWW4V";
+
+function AnalyticsTracker() {
+  const location = useLocation();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("config", GA_MEASUREMENT_ID, {
+        page_path: location.pathname + location.search,
+      });
+    }
+  }, [location.pathname, location.search]);
+
+  return null;
+}
 
 const HomePage = lazy(() => import("./pages/HomePage.jsx"));
 const ProductsPage = lazy(() => import("./pages/ProductsPage.jsx"));
@@ -34,6 +55,7 @@ function PageLoader() {
 export default function App() {
   return (
     <ErrorBoundary>
+      <AnalyticsTracker />
       <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="admin" element={<Navigate to="/admin/orders" replace />} />
