@@ -4,7 +4,7 @@ export const serverProducts = [
     name: "HerbaGallus CBD kapljice 5%",
     sku: "HA-CBD-FS-500-10ML",
     active: true,
-    priceCents: 3100,
+    priceCents: 2500,
     currency: "EUR",
     stock: 20,
     processorPriceId: null,
