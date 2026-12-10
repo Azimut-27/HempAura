@@ -8,8 +8,12 @@ const registrationNumber =
   import.meta.env.VITE_REGISTRATION_NUMBER || "6079997000";
 const taxNumber = import.meta.env.VITE_TAX_NUMBER || "20543018";
 const vatId = import.meta.env.VITE_VAT_ID || "SI20543018";
+const rawSupportEmail = (import.meta.env.VITE_SUPPORT_EMAIL || "").trim();
 const supportEmail =
-  import.meta.env.VITE_SUPPORT_EMAIL || "caj.plecnik@gmail.com";
+  !rawSupportEmail ||
+  /^(stakingforge|caj\.plecnik)@gmail\.com$/i.test(rawSupportEmail)
+    ? "herbagallus@gmail.com"
+    : rawSupportEmail;
 const returnAddress =
   import.meta.env.VITE_RETURN_ADDRESS ||
   "Prvomajska cesta 11, 8310 Šentjernej";

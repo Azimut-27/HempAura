@@ -92,8 +92,17 @@ export const serverConfig = {
   })(),
   resendWebhookSecret: process.env.RESEND_WEBHOOK_SECRET || "",
   contactToEmail: stringEnv("CONTACT_TO_EMAIL") || "stakingforge@gmail.com",
-  supportEmail:
-    stringEnv("SUPPORT_EMAIL", "CONTACT_REPLY_TO_EMAIL", "VITE_SUPPORT_EMAIL") || "caj.plecnik@gmail.com",
+  supportEmail: (() => {
+    const configured = stringEnv(
+      "SUPPORT_EMAIL",
+      "CONTACT_REPLY_TO_EMAIL",
+      "VITE_SUPPORT_EMAIL"
+    ).trim();
+    if (!configured || /^(stakingforge|caj\.plecnik)@gmail\.com$/i.test(configured)) {
+      return "herbagallus@gmail.com";
+    }
+    return configured;
+  })(),
   contactCustomerAckEnabled: booleanEnv("CONTACT_CUSTOMER_ACK_ENABLED", false),
   legalBusinessName:
     process.env.LEGAL_ENTITY_NAME ||
