@@ -619,12 +619,16 @@
     <section class="card">
       <div class="card-top">
         <div>
-          <h2 class="card-title">2. CBD Pre-Rolls (White Heaven · 3 pcs) — Front Pouch Label</h2>
+          <h2 class="card-title">2. CBD Pre-Rolls (White Heaven / Purple Heaven · 3 pcs) — Front Pouch Label</h2>
           <p class="card-sub">
-            Tailored for your pouch's <strong>90 × 100 mm flat zone</strong> — default <strong>80 × 90 mm</strong> leaves a clean 5 mm matte-black border around all edges so it never touches the heat seals or zipper track. Matches your CBD Flower packaging with the exact official gold hemp stalk.
+            Tailored for your pouch's <strong>90 × 100 mm flat zone</strong> — default <strong>80 × 90 mm</strong> leaves a clean 5 mm matte-black border around all edges so it never touches the heat seals or zipper track. Switch between <strong>White Heaven</strong> and <strong>Purple Heaven</strong> below.
           </p>
         </div>
         <div class="controls">
+          <select id="prFrontStrain" class="size-select" onchange="setPrStrain(this.value)">
+            <option value="white" selected>🌿 White Heaven (Serija 1220267)</option>
+            <option value="purple">💜 Purple Heaven (Serija 1220268)</option>
+          </select>
           <select id="prFrontPreset" class="size-select" onchange="applyPreset('prFront')">
             <option value="80x90" selected>80 × 90 mm (Default · 90×100 flat zone)</option>
             <option value="75x90">75 × 90 mm (Classic slim frame)</option>
@@ -636,8 +640,8 @@
             W <input type="number" id="prFrontW" value="80" min="45" max="120" onchange="renderAll()" />
             × H <input type="number" id="prFrontH" value="90" min="65" max="170" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pr-front', `herbagallus-label-prerolls-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-300dpi.png`)">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('prFront', `herbagallus-label-prerolls-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pr-front', `herbagallus-label-prerolls-${getPrStrain().slug}-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('prFront', `herbagallus-label-prerolls-${getPrStrain().slug}-front-${getSize('prFront').w}x${getSize('prFront').h}mm-${currentLang}-vector.svg`)">📐 SVG</button>
           <button class="ghost-btn" onclick="printFullA4Sheet('prFront')">🖨️ Full A4 Sheet</button>
         </div>
       </div>
@@ -660,10 +664,17 @@
         <div>
           <h2 class="card-title">3. CBD Pre-Rolls — Back Window Compliance Strip</h2>
           <p class="card-sub">
-            Sized at <strong>80 × 25 mm</strong> to match the 80 mm front sticker width on your matte black pouch right <strong>below the clear back window</strong>. Includes ingredients, THC &lt; 0.3%, EU aromatic notice, <strong>18+</strong> badge, writable <strong>LOT / EXP</strong> box, and scannable <strong>herbagallus.com website QR code</strong>.
+            Sized at <strong>80 × 25 mm</strong> to match the 80 mm front sticker width on your matte black pouch right <strong>below the clear back window</strong>. Includes ingredients, THC &lt; 0.3%, EU aromatic notice, <strong>18+</strong> badge, <strong>Serija / LOT</strong> (no EXP date), and scannable <strong>herbagallus.com website QR code</strong>.
           </p>
         </div>
         <div class="controls">
+          <select id="prBackStrain" class="size-select" onchange="setPrStrain(this.value)">
+            <option value="white" selected>🌿 White Heaven (1220267)</option>
+            <option value="purple">💜 Purple Heaven (1220268)</option>
+          </select>
+          <span class="mm-group">
+            Serija <input type="text" id="prBackBatch" value="1220267" style="width:74px;" oninput="renderAll()" />
+          </span>
           <select id="prBackLang" class="size-select" onchange="renderAll()">
             <option value="bilingual" selected>🇸🇮+🇬🇧 Bilingual (SL + EN · Default)</option>
             <option value="en">🇬🇧 English Only</option>
@@ -680,8 +691,8 @@
             W <input type="number" id="prBackW" value="80" min="45" max="120" onchange="renderAll()" />
             × H <input type="number" id="prBackH" value="25" min="20" max="50" onchange="renderAll()" /> mm
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${document.getElementById('prBackLang').value}-300dpi.png`)">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('prBack', `herbagallus-label-prerolls-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${document.getElementById('prBackLang').value}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pr-back', `herbagallus-label-prerolls-${getPrStrain().slug}-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${document.getElementById('prBackLang').value}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('prBack', `herbagallus-label-prerolls-${getPrStrain().slug}-back-${getSize('prBack').w}x${getSize('prBack').h}mm-${document.getElementById('prBackLang').value}-vector.svg`)">📐 SVG</button>
           <button class="ghost-btn" onclick="printFullA4Sheet('prBack')">🖨️ Full A4 Sheet</button>
         </div>
       </div>
@@ -1823,6 +1834,27 @@
     // 2. CBD PRE-ROLLS (WHITE HEAVEN · 3 PCS) — FRONT MATTE BLACK POUCH LABEL
     //    Exact 1:1 visual sibling of 111.png & herbagallus_updated_proof
     // =========================================================================
+    const PR_STRAINS = {
+      white: { slug: 'white-heaven', name: 'White Heaven', upper: 'WHITE HEAVEN', batch: '1220267' },
+      purple: { slug: 'purple-heaven', name: 'Purple Heaven', upper: 'PURPLE HEAVEN', batch: '1220268' }
+    };
+
+    function getPrStrain() {
+      const key = document.getElementById('prBackStrain')?.value || document.getElementById('prFrontStrain')?.value || 'white';
+      return PR_STRAINS[key] || PR_STRAINS.white;
+    }
+
+    function setPrStrain(key) {
+      const s = PR_STRAINS[key] || PR_STRAINS.white;
+      const fSel = document.getElementById('prFrontStrain');
+      const bSel = document.getElementById('prBackStrain');
+      const bInput = document.getElementById('prBackBatch');
+      if (fSel) fSel.value = key;
+      if (bSel) bSel.value = key;
+      if (bInput) bInput.value = s.batch;
+      renderAll();
+    }
+
     function renderPreRollsFront(showBleed) {
       const { w, h } = getSize('prFront');
       const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setupCanvas('cv-pr-front', w, h, showBleed);
@@ -1874,10 +1906,12 @@
       ctx.font = `700 ${titleSize}px "Montserrat", sans-serif`;
       ctx.fillText(L.title, fx, trimY + trimH * 0.452);
 
+      const strain = getPrStrain();
+      const subText = L.sub.replace(/WHITE HEAVEN/i, strain.upper);
       const subSize = Math.round(Math.min(trimW * 0.043, trimH * 0.032));
       ctx.fillStyle = COLORS.gold;
       ctx.font = `500 ${subSize}px "Montserrat", sans-serif`;
-      ctx.fillText(L.sub, fx, trimY + trimH * 0.506);
+      ctx.fillText(subText, fx, trimY + trimH * 0.506);
 
       // Lower Green Band — 4 Minimalist Gold Line-Art Icons + White Uppercase Labels (exact match to 111.png!)
       const greenH = trimH - (splitY - trimY);
@@ -2024,24 +2058,29 @@
       const bodyFont = Math.round(Math.min(bodyH * 0.082, maxTW * 0.036));
       const warnFont = Math.round(Math.min(bodyH * 0.072, maxTW * 0.033));
 
+      const strain = getPrStrain();
+      const prBatch = (document.getElementById('prBackBatch')?.value ?? strain.batch).trim();
       const prBackMode = document.getElementById('prBackLang')?.value || 'bilingual';
       const L = prBackMode === 'bilingual'
         ? {
             title: 'HERBAGALLUS CBD PRE-ROLLS · 3 PCS / 3 KOSI',
             netLabel: 'NETO',
             netVal: '2,1 g',
-            siLine: 'SI: 100\u00A0% cvet industrijske konoplje (Cannabis sativa L., White Heaven). CBD 6–9\u00A0%, THC\u00A0<\u00A00,3\u00A0%. Brez tobaka. Aromatični izdelek, ni za kajenje ali zaužitje. Hraniti izven dosega otrok.',
-            enLine: 'EN: 100% EU industrial hemp flower (Cannabis sativa L., White Heaven). CBD 6–9%, THC\u00A0<\u00A00.3%. Tobacco free. Aromatic product, not for smoking or ingestion. Keep away from children.',
+            lotLabel: 'SERIJA / LOT:',
+            siLine: `SI: 100\u00A0% cvet industrijske konoplje (Cannabis sativa L., ${strain.name}). CBD 6–9\u00A0%, THC\u00A0<\u00A00,3\u00A0%. Brez tobaka. Aromatični izdelek, ni za kajenje ali zaužitje. Hraniti izven dosega otrok.`,
+            enLine: `EN: 100% EU industrial hemp flower (Cannabis sativa L., ${strain.name}). CBD 6–9%, THC\u00A0<\u00A00.3%. Tobacco free. Aromatic product, not for smoking or ingestion. Keep away from children.`,
             qrLabel: 'HERBAGALLUS.COM',
             footer: 'Prideluje in proizvaja: Herba Gallus, Prvomajska cesta 11, 8310 Šentjernej, Slovenija · herbagallus.com · herbagallus@gmail.com'
           }
         : {
             ...LABELS_I18N[prBackMode].prBack,
+            ing: LABELS_I18N[prBackMode].prBack.ing.replace(/White Heaven/gi, strain.name),
             title: prBackMode === 'sl'
               ? 'HERBAGALLUS CBD PRE-ROLLS · 3 KOSI'
               : 'HERBAGALLUS CBD PRE-ROLLS · 3 PCS',
             netLabel: prBackMode === 'sl' ? 'NETO' : 'NET WT.',
-            netVal: prBackMode === 'sl' ? '2,1 g' : '2.1 g'
+            netVal: prBackMode === 'sl' ? '2,1 g' : '2.1 g',
+            lotLabel: prBackMode === 'sl' ? 'SERIJA:' : 'LOT:'
           };
 
       // Reserve bottom 18+ & LOT/EXP row coordinates first so body copy auto-fits cleanly above it
@@ -2147,8 +2186,14 @@
 
       ctx.fillStyle = COLORS.green;
       ctx.font = `700 ${Math.round(rowH * 0.44)}px "Montserrat", sans-serif`;
-      ctx.fillText('LOT:', lotX + mm(1.6), rowY + rowH * 0.67);
-      ctx.fillText('EXP:', lotX + lotW * 0.52, rowY + rowH * 0.67);
+      const lotLblX = lotX + mm(2.2);
+      ctx.fillText(L.lotLabel, lotLblX, rowY + rowH * 0.67);
+      if (prBatch) {
+        const lblW = ctx.measureText(L.lotLabel).width;
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `800 ${Math.round(rowH * 0.50)}px "Montserrat", sans-serif`;
+        ctx.fillText(prBatch, lotLblX + lblW + mm(1.8), rowY + rowH * 0.68);
+      }
 
       // Right side: Scannable Website QR Code (https://herbagallus.com)
       const qPad = mm(0.9);
