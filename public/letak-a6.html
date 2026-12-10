@@ -86,7 +86,7 @@
        ======================================================== */
     .front-page {
       background: #fffdf9;
-      padding: 7mm 7mm 6mm;
+      padding: 5.5mm 6.5mm 5mm;
       justify-content: space-between;
     }
 
@@ -144,24 +144,24 @@
     .headline-wrap {
       position: relative;
       z-index: 2;
-      margin-top: 2.5mm;
+      margin-top: 1.5mm;
       text-align: center;
     }
 
     .headline-pre {
-      font-size: 7px;
+      font-size: 6.5px;
       font-weight: 800;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #b99552;
-      margin-bottom: 1.5mm;
+      margin-bottom: 1mm;
     }
 
     .headline-main {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 16.5px;
+      font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.15;
       color: #17382c;
     }
 
@@ -170,21 +170,21 @@
       color: #8e6128;
     }
 
-    /* Products Trio Grid */
-    .products-trio-grid {
+    /* Products 2×2 Quad Grid */
+    .products-quad-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2mm;
-      margin: 1.8mm 0;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.2mm;
+      margin: 1.5mm 0;
       position: relative;
       z-index: 2;
     }
 
-    .trio-card {
+    .quad-card {
       background: #ffffff;
       border: 1px solid rgba(23, 56, 44, 0.09);
       border-radius: 6px;
-      padding: 2mm 1.5mm 2.2mm;
+      padding: 1.8mm 1.8mm 2mm;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -192,48 +192,49 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
 
-    .trio-img-wrap {
-      width: 23mm;
-      height: 23mm;
+    .quad-img-wrap {
+      width: 100%;
+      height: 22mm;
       border-radius: 4px;
       overflow: hidden;
-      margin-bottom: 1.5mm;
+      margin-bottom: 1.3mm;
       background: #fbf9f5;
       border: 1px solid rgba(23, 56, 44, 0.05);
     }
 
-    .trio-img-wrap img {
+    .quad-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
 
-    .trio-tag {
-      font-size: 6px;
+    .quad-tag {
+      font-size: 5.8px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: #8e6128;
       background: rgba(185, 149, 82, 0.14);
-      padding: 1.5px 4px;
+      padding: 1px 4.5px;
       border-radius: 3px;
-      margin-bottom: 1mm;
+      margin-bottom: 0.8mm;
       display: inline-block;
     }
 
-    .trio-name {
+    .quad-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       color: #17382c;
-      line-height: 1.2;
+      line-height: 1.16;
     }
 
-    .trio-desc {
-      font-size: 7px;
+    .quad-desc {
+      font-size: 6.5px;
       color: #55625a;
-      line-height: 1.3;
-      margin-top: 1mm;
+      line-height: 1.25;
+      margin-top: 0.6mm;
     }
 
     /* Neighbor Discount Offer Callout */
@@ -534,36 +535,46 @@
       </h1>
     </div>
 
-    <!-- Products Trio Grid (Vršički, Kapljice, Krema) -->
-    <div class="products-trio-grid">
-      <!-- 1. Vršički -->
-      <div class="trio-card">
-        <div class="trio-img-wrap">
-          <img src="/products/herbagallus-cbd-flower-premium.jpg" alt="HerbaGallus CBD vršički White Heaven">
-        </div>
-        <span class="trio-tag">VRŠIČKI</span>
-        <h3 class="trio-name">White Heaven</h3>
-        <p class="trio-desc">6–9 % CBD · Outdoor 100 % naravno</p>
-      </div>
-
-      <!-- 2. Kapljice -->
-      <div class="trio-card">
-        <div class="trio-img-wrap">
+    <!-- Products 2×2 Grid (Kapljice, Vršički, Pre-Rolls, Za živali) -->
+    <div class="products-quad-grid">
+      <!-- 1. CBD Kapljice 5 % -->
+      <div class="quad-card">
+        <div class="quad-img-wrap">
           <img src="/products/herbagallus-cbd-oil-premium.jpg" alt="HerbaGallus CBD kapljice 5 %">
         </div>
-        <span class="trio-tag">KAPLJICE</span>
-        <h3 class="trio-name">CBD Olje 5 %</h3>
-        <p class="trio-desc">500 mg CBD · Bio ekstra deviško olivno olje</p>
+        <span class="quad-tag">KAPLJICE · 10 ML</span>
+        <h3 class="quad-name">CBD Olje 5 %</h3>
+        <p class="quad-desc">500 mg CBD · Bio olivno olje</p>
       </div>
 
-      <!-- 3. Krema -->
-      <div class="trio-card">
-        <div class="trio-img-wrap">
-          <img src="/products/herbagallus-cbd-balm-sl.png" alt="HerbaGallus CBD krema za sprostitev">
+      <!-- 2. CBD Vršički -->
+      <div class="quad-card">
+        <div class="quad-img-wrap">
+          <img src="/products/herbagallus-cbd-flower-premium.jpg" alt="HerbaGallus CBD vršički White Heaven">
         </div>
-        <span class="trio-tag">KREMA</span>
-        <h3 class="trio-name">Za sprostitev</h3>
-        <p class="trio-desc">500 mg CBD · Masla & sivka za nego</p>
+        <span class="quad-tag">VRŠIČKI · OUTDOOR</span>
+        <h3 class="quad-name">White Heaven</h3>
+        <p class="quad-desc">6–9 % CBD · 100 % naravni cvet</p>
+      </div>
+
+      <!-- 3. CBD Pre-Rolls -->
+      <div class="quad-card">
+        <div class="quad-img-wrap">
+          <img src="/products/herbagallus-cbd-prerolls-front-back.jpg" alt="HerbaGallus CBD Pre-Rolls White Heaven">
+        </div>
+        <span class="quad-tag">PRE-ROLLS · 2+1 GRATIS</span>
+        <h3 class="quad-name">CBD Pre-Rolls</h3>
+        <p class="quad-desc">3 kosi (2,1 g) · Brez tobaka</p>
+      </div>
+
+      <!-- 4. CBD Kapljice za živali -->
+      <div class="quad-card">
+        <div class="quad-img-wrap">
+          <img src="/products/herbagallus-cbd-pet-oil-premium.jpg" alt="HerbaGallus CBD olje za živali 5 %">
+        </div>
+        <span class="quad-tag">ZA ŽIVALI · LOSOSOVO OLJE</span>
+        <h3 class="quad-name">CBD za živali 5 %</h3>
+        <p class="quad-desc">500 mg CBD · Omega-3 &amp; 6</p>
       </div>
     </div>
 
@@ -602,7 +613,7 @@
         <div class="benefit-icon">🌿</div>
         <div class="benefit-content">
           <h4>Sungrown & Bio sestavine</h4>
-          <p>Konoplja, zorena pod naravnim soncem (sungrown), ter bio ekstra deviško olivno olje in naravna zeliščna masla.</p>
+          <p>Konoplja, zorena pod naravnim soncem (sungrown), hladno stiskano bio olivno olje ter lososovo olje za živali — brez umetnih dodatkov.</p>
         </div>
       </div>
 
