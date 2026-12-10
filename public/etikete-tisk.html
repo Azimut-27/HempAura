@@ -593,8 +593,13 @@
             W <input type="number" id="petW" value="75" min="50" max="120" onchange="renderAll()" />
             × H <input type="number" id="petH" value="32" min="22" max="55" onchange="renderAll()" /> mm
           </span>
+          <span class="mm-group">
+            Serija <input type="text" id="petBatch" value="1220262" style="width:74px;" oninput="renderAll()" />
+            · Rok <input type="text" id="petExp" value="15.10.2028" style="width:82px;" oninput="renderAll()" />
+          </span>
           <button class="gold-btn" onclick="downloadLabel('cv-pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-300dpi.png`)">⬇️ PNG</button>
           <button class="ghost-btn" onclick="downloadSvg('pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-vector.svg`)">📐 SVG</button>
+          <button class="ghost-btn" onclick="printFullA4Sheet('pet')">🖨️ Full A4 Sheet</button>
         </div>
       </div>
       <div class="stage-wrap with-mockup" data-stage-wrap>
@@ -1647,7 +1652,9 @@
         rx, uy + trimH * 0.062, rw, sideBody * 1.20
       );
 
-      // Writable white LOT / EXP box inside green zone
+      // LOT / EXP box inside green zone
+      const petBatch = (document.getElementById('petBatch')?.value ?? '1220262').trim();
+      const petExp = (document.getElementById('petExp')?.value ?? '15.10.2028').trim();
       const boxY = splitY + greenH * 0.15;
       const boxH = greenH * 0.70;
       roundRect(ctx, rx, boxY, rw, boxH, 4);
@@ -1657,19 +1664,49 @@
       ctx.lineWidth = 1.4;
       ctx.stroke();
 
+      const lblFont = Math.round(sideBody * 0.96);
       ctx.fillStyle = COLORS.green;
-      ctx.font = `700 ${Math.round(sideBody * 0.96)}px "Montserrat", sans-serif`;
-      ctx.fillText('LOT:', rx + mm(1.3), boxY + boxH * 0.38);
-      ctx.fillText('EXP:', rx + mm(1.3), boxY + boxH * 0.78);
-      // Subtle dotted baseline
-      ctx.strokeStyle = 'rgba(20, 52, 40, 0.22)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(rx + mm(5.6), boxY + boxH * 0.40);
-      ctx.lineTo(rx + rw - mm(1.4), boxY + boxH * 0.40);
-      ctx.moveTo(rx + mm(5.6), boxY + boxH * 0.80);
-      ctx.lineTo(rx + rw - mm(1.4), boxY + boxH * 0.80);
-      ctx.stroke();
+      ctx.font = `700 ${lblFont}px "Montserrat", sans-serif`;
+      ctx.fillText('LOT:', rx + mm(1.3), boxY + boxH * 0.39);
+      ctx.fillText('EXP:', rx + mm(1.3), boxY + boxH * 0.79);
+
+      const valX = rx + mm(5.6);
+      const maxValW = rw - mm(6.8);
+      if (petBatch) {
+        let bSz = Math.round(sideBody * 1.02);
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `700 ${bSz}px "Montserrat", sans-serif`;
+        while (ctx.measureText(petBatch).width > maxValW && bSz > 8) {
+          bSz -= 0.5;
+          ctx.font = `700 ${bSz}px "Montserrat", sans-serif`;
+        }
+        ctx.fillText(petBatch, valX, boxY + boxH * 0.39);
+      } else {
+        ctx.strokeStyle = 'rgba(20, 52, 40, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(valX, boxY + boxH * 0.41);
+        ctx.lineTo(rx + rw - mm(1.4), boxY + boxH * 0.41);
+        ctx.stroke();
+      }
+
+      if (petExp) {
+        let eSz = Math.round(sideBody * 1.02);
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `700 ${eSz}px "Montserrat", sans-serif`;
+        while (ctx.measureText(petExp).width > maxValW && eSz > 8) {
+          eSz -= 0.5;
+          ctx.font = `700 ${eSz}px "Montserrat", sans-serif`;
+        }
+        ctx.fillText(petExp, valX, boxY + boxH * 0.79);
+      } else {
+        ctx.strokeStyle = 'rgba(20, 52, 40, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(valX, boxY + boxH * 0.81);
+        ctx.lineTo(rx + rw - mm(1.4), boxY + boxH * 0.81);
+        ctx.stroke();
+      }
 
       if (showBleed) drawCropMarks(ctx, trimX, trimY, trimW, trimH);
 
