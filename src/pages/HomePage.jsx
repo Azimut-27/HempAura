@@ -57,14 +57,15 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Premium konopljini izdelki"
-        description="HerbaGallus predstavlja premium CBD izdelke z outdoor pristopom, bio usmerjeno filozofijo, jasno dokumentacijo in odgovorno komunikacijo."
+        title="Premium CBD izdelki — CBD kapljice, vršički & Pre-Rolls"
+        description="HerbaGallus — 100 % slovenski premium CBD izdelki, gojeni na prostem. CBD kapljice 5 %, CBD vršički White Heaven, CBD Pre-Rolls in CBD olje za živali z GLS dostavo."
         path="/"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "HerbaGallus",
           url: window.location.origin,
+          logo: `${window.location.origin}/favicon-192x192.png`,
         }}
       />
       <section className="hero-wash border-b border-forest/8">
