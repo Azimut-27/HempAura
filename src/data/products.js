@@ -451,16 +451,16 @@ export const products = [
     sizeBadge: "10 ml",
     carrierHighlight: {
       tone: "salmon",
-      label: "Lososovo olje (93,4 %) · Samo za zunanjo uporabo",
+      label: "Lososovo olje (93,4 %) · Omega-3 & 6",
     },
-    subtitle: "500 mg CBD · 93,4 % hladno stiskano lososovo olje · samo za zunanjo uporabo",
+    subtitle: "500 mg CBD · 93,4 % hladno stiskano lososovo olje · brez eteričnih olj",
     brand: "HerbaGallus",
     type: "oil",
     status: "active",
     shortDescription:
-      "Naravno 5 % polnospektralno CBD olje za pse in mačke na osnovi 93,4 % hladno stiskanega lososovega olja (Omega-3 & 6) — brez eteričnih olj, samo za zunanjo uporabo.",
+      "Naravno 5 % polnospektralno CBD olje za pse in mačke na osnovi 93,4 % hladno stiskanega lososovega olja (Omega-3 & 6), brez eteričnih olj in konzervansov.",
     description:
-      "HerbaGallus CBD olje za živali 5 % združuje čist polnospektralni izvleček industrijske konoplje (500 mg CBD v 10 ml) z vrhunskim 93,4 % hladno stiskanim lososovim oljem, naravno bogatim z Omega-3 in Omega-6 maščobnimi kislinami. Formulacija je 100 % naravna, brez dodanih eteričnih olj, parfumov, barvil ali umetnih konzervansov ter laboratorijsko preverjena (THC < 0,2 %). Izdelek je namenjen izključno za zunanjo uporabo.",
+      "HerbaGallus CBD olje za živali 5 % združuje čist polnospektralni izvleček industrijske konoplje (500 mg CBD v 10 ml) z vrhunskim 93,4 % hladno stiskanim lososovim oljem, naravno bogatim z Omega-3 in Omega-6 maščobnimi kislinami. Formulacija je 100 % naravna, brez dodanih eteričnih olj, parfumov, barvil ali umetnih konzervansov ter laboratorijsko preverjena (THC < 0,2 %).",
     quote:
       "»Čista kombinacija slovenskega polnospektralnega CBD izvlečka in hladno stiskanega lososovega olja za živali — brez eteričnih olj, barvil in konzervansov.«",
     spectrum: "Polni spekter",
@@ -483,7 +483,7 @@ export const products = [
     ],
     specs: [
       { icon: "Droplets", label: "Nosilno olje", value: "93,4 % hladno stiskano lososovo olje (Omega-3 & 6)" },
-      { icon: "ShieldCheck", label: "Namen & sestava", value: "Samo za zunanjo uporabo · brez eteričnih olj in konzervansov" },
+      { icon: "ShieldCheck", label: "Čistost & sestava", value: "100 % naravno · brez eteričnih olj, barvil in konzervansov" },
     ],
     usageText:
       "Samo za zunanjo uporabo. Pred uporabo stekleničko dobro pretresite. Hranite v hladnem in temnem prostoru (po odprtju priporočamo shranjevanje v hladilniku). Izdelek ni namenjen zaužitju.",
