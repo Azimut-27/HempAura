@@ -130,7 +130,7 @@ export const serverProducts = [
     name: "HerbaGallus CBD olje za živali 5 % — Lososovo olje",
     sku: "HA-CBD-PET-FS-500-10ML",
     active: true,
-    priceCents: 3100,
+    priceCents: 1900,
     currency: "EUR",
     stock: 20,
     processorPriceId: null,
