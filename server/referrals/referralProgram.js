@@ -90,6 +90,13 @@ export const PROMOTIONAL_DISCOUNT_CODES = {
   POPUST20: { percent: 20, description: "20% popust na celoten nakup" },
   HERBA20: { percent: 20, description: "20% HerbaGallus popust" },
 
+  // -25% božični popust (velja do konca leta 2026)
+  BOZIC25: {
+    percent: 25,
+    description: "25% božični popust (velja do 31. 12. 2026)",
+    expiresAt: "2026-12-31T23:59:59+01:00",
+  },
+
   // -30% popust
   HERBA30: { percent: 30, description: "30% promocijski popust" },
   POPUST30: { percent: 30, description: "30% popust na celoten nakup" },
@@ -116,6 +123,9 @@ export function getBuiltInDiscountCode(code) {
   if (!normalized) return null;
   const match = PROMOTIONAL_DISCOUNT_CODES[normalized];
   if (!match) return null;
+  if (match.expiresAt && Date.now() > Date.parse(match.expiresAt)) {
+    return null;
+  }
 
   return {
     id: `promo-static-${normalized.toLowerCase()}`,

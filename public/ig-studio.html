@@ -1182,12 +1182,16 @@ Vsako rastlino spremljamo na prostem, zrelost ročno preverimo s povečevalnim s
           <div class="caption-header"><span>Reel opis #3</span><button class="copy-btn" onclick="copyCaption('rcap3', this)">📋 Kopiraj</button></div>
           <div class="caption-text" id="rcap3">Hladno stiskano lososovo olje + slovenski CBD izvleček 5 %. 🐾🌿
 
-HerbaGallus CBD olje 5 % (Lososovo olje) združuje 500 mg polnospektralnega CBD in 93,4 % hladno stiskano lososovo olje, bogato z naravnimi Omega-3 in Omega-6 maščobnimi kislinami — brez eteričnih olj, parfumov in konzervansov.
+HerbaGallus CBD olje za živali 5 % združuje 500 mg polnospektralnega CBD in 93,4 % hladno stiskano lososovo olje, bogato z naravnimi Omega-3 in Omega-6 maščobnimi kislinami — brez eteričnih olj, parfumov in konzervansov.
+
+🎄 BOŽIČNI POPUST -25 % (velja do 31. 12.)!
+💶 Redna cena: 27,00 € → s kodo BOZIC25 samo 20,25 €!
 
 📌 Shrani ta video za pregled sestave!
-🛒 herbagallus.com (koda DOMA15 za -15 %)
+🛒 Naroči na herbagallus.com (vpiši kodo BOZIC25 za -25 %)
+📦 GLS dostava v 1–2 delovnih dneh.
 
-#herbagallus #lososovoolje #cbdolje #psi #macke #naravnanega #slovenija</div>
+#herbagallus #lososovoolje #cbdolje #psi #macke #bozicnipopust #slovenija</div>
         </div>
       </div>
 
@@ -1350,7 +1354,7 @@ Brezplačna dostava pri naročilih nad 50 €! 🚚
           <div class="caption-text" id="acap3">Dve veliki novosti sta že na voljo na herbagallus.com! 🆕🌿🐾
 
 🖤 HerbaGallus CBD Pre-Rolls (White Heaven · 3 kosi) — 11,00 €
-🐾 HerbaGallus CBD kapljice za živali 5 % (psi &amp; mačke) — 31,00 €
+🐾 HerbaGallus CBD kapljice za živali 5 % (psi &amp; mačke) — 27,00 €
 
 Oba izdelka sta že na zalogi in pripravljena za takojšnjo GLS odpremo. Klikni povezavo v bio! 👇
 
@@ -3972,7 +3976,7 @@ Ste iz drugega konca Slovenije?
 
         ctx.fillStyle = '#10241b';
         ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('31,00 €  (10 ml · 5 %)', 100, 1234);
+        ctx.fillText('27,00 €  (10 ml · 5 %)', 100, 1234);
 
         ctx.font = '800 23px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'right';
@@ -4405,7 +4409,7 @@ Ste iz drugega konca Slovenije?
         ctx.fillStyle = '#f0dda8';
         ctx.font = '800 27px "Plus Jakarta Sans", sans-serif';
         ctx.fillText('🖤 Pre-Rolls (3 kosi): 11,00 €', 112, 1172);
-        ctx.fillText('🐾 Kapljice za živali 5 %: 31,00 €', 112, 1222);
+        ctx.fillText('🐾 Kapljice za živali 5 %: 27,00 €', 112, 1222);
 
         ctx.fillStyle = '#ffffff';
         ctx.textAlign = 'right';
@@ -5054,7 +5058,7 @@ Ste iz drugega konca Slovenije?
           ctx.fillText('CBD olje za živali 5 %', 78, 1360);
           ctx.fillStyle = '#d8e6de';
           ctx.font = '500 31px "Plus Jakarta Sans", sans-serif';
-          drawWrappedText(ctx, '500 mg CBD v 93,4 % hladno stiskanem lososovem olju (Omega-3 & 6). Samo za zunanjo uporabo.', 78, 1435, W - 156, 46);
+          drawWrappedText(ctx, '500 mg CBD v 93,4 % hladno stiskanem lososovem olju (Omega-3 & 6). Redna cena 27,00 € · -25 % do 31. 12.!', 78, 1435, W - 156, 46);
           ctx.restore();
         } else if (t < 9.5) {
           label = '03 · ZAKAJ TA KOMBINACIJA?';
@@ -5114,17 +5118,23 @@ Ste iz drugega konca Slovenije?
           const tipP = easeOutCubic((lt - 1.5) / 0.5);
           ctx.save();
           ctx.globalAlpha = tipP;
-          roundRect(ctx, 84, 1410, W - 168, 128, 20);
+          roundRect(ctx, 84, 1388, W - 168, 166, 22);
           ctx.fillStyle = '#17382c';
           ctx.fill();
-          ctx.fillStyle = '#f0dda8';
-          ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+          ctx.strokeStyle = 'rgba(212,175,55,0.65)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
           ctx.textAlign = 'center';
-          ctx.fillText('📌 Shrani video  ·  10 ml (5 %) · 31,00 €', W / 2, 1485);
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('🎄 Božični popust -25 % (do 31. 12.)', W / 2, 1446);
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('27,00 € → 20,25 €  ·  Koda: BOZIC25', W / 2, 1500);
           ctx.textAlign = 'left';
           ctx.restore();
         } else {
-          drawReelOutro(ctx, t - 9.5, stackedLogoImg, 'Za mirnejši vsakdan kosmatincev.', 'Varno za pse in mačke · BIO olivno olje');
+          drawReelOutro(ctx, t - 9.5, stackedLogoImg, 'Za mirnejši vsakdan kosmatincev.', 'Lososovo olje · 27,00 € → -25 % do 31. 12.', '🎄 BOŽIČNI POPUST -25 %: BOZIC25');
         }
         drawReelFrameChrome(ctx, t, dur, label);
       }
@@ -5280,7 +5290,7 @@ Ste iz drugega konca Slovenije?
             { img: appScreens.oil, tag: 'CBD kapljice 5 % · 31,00 €' },
             { img: appScreens.flower, tag: 'White Heaven vršički · od 11,90 €' },
             { img: appScreens.prerolls, tag: 'NOVO: CBD Pre-Rolls (3 kosi) · 11,00 €' },
-            { img: appScreens.petOil, tag: 'NOVO: CBD za živali 5 % · 31,00 €' }
+            { img: appScreens.petOil, tag: 'NOVO: CBD za živali 5 % · 27,00 €' }
           ];
           const idx = Math.min(3, Math.floor(lt / 0.9));
           const subT = lt - idx * 0.9;
@@ -5475,9 +5485,9 @@ Ste iz drugega konca Slovenije?
         ]
       },
       reel3: {
-        coverTime: 4.4,
+        coverTime: 8.2,
         defaultVoiceUrl: '/ig-assets/audio/reel3-petra.mp3',
-        voiceScript: 'Naravna nega za tvojega psa ali mačko. Petodstotni izvleček konoplje v hladno stiskanem lososovem olju, brez eteričnih olj, za vsakodnevno zunanjo nego.',
+        voiceScript: 'Petodstotni CBD v hladno stiskanem lososovem olju za sedemindvajset evrov. Do konca leta kar petindvajset odstotkov božičnega popusta s kodo BOŽIČ petindvajset na herbagallus pika com.',
         sfxCues: [
           { t: 0.05, type: 'whoosh' },
           { t: 3.0, type: 'whoosh' },
