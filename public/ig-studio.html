@@ -4717,14 +4717,26 @@ Ste iz drugega konca Slovenije?
 
       drawFloatingGoldDust(ctx, localT + 5);
 
-      // Official stacked logo (white inverted on dark emerald)
+      // Official brand emblem (white inverted) + crisp native serif wordmark (fixes filled-in PNG letter counters)
       ctx.save();
       ctx.globalAlpha = p;
-      const logoW = 480;
-      const logoH = logoW * (stackedLogoImg.height / stackedLogoImg.width);
       const lift = (1 - p) * 40;
-      ctx.filter = 'brightness(0) invert(1) opacity(0.95)';
-      ctx.drawImage(stackedLogoImg, W / 2 - logoW / 2, 540 + lift, logoW, logoH);
+      const emblemImg = (REEL_ASSETS && REEL_ASSETS.markImg) || null;
+      if (emblemImg) {
+        const markH = 148;
+        const markW = Math.round(markH * (emblemImg.width / emblemImg.height));
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.filter = 'brightness(0) invert(1) opacity(0.95)';
+        ctx.drawImage(emblemImg, W / 2 - markW / 2, 530 + lift, markW, markH);
+        ctx.restore();
+      }
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '700 94px "Playfair Display", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('HerbaGallus', W / 2, 792 + lift);
+      ctx.textAlign = 'left';
       ctx.restore();
 
       // Gold divider line expanding
