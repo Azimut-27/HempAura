@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HerbaGallus · Facebook Naslovna Fotografija (1640 × 924 px)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d1a14;
+      color: #f4eee1;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 28px 18px 80px;
+      line-height: 1.5;
+    }
+    body.render-only {
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      background: #0c1d16;
+    }
+    body.render-only .studio-ui { display: none !important; }
+    body.render-only #render-target-wrap {
+      display: block !important;
+      width: 1640px;
+      height: 924px;
+    }
+    body.render-only #render-target-wrap canvas {
+      display: block;
+      width: 1640px;
+      height: 924px;
+    }
+    #render-target-wrap { display: none; }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: rgba(24, 119, 242, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(26px, 4vw, 40px);
+      color: #fffaf1;
+      margin-bottom: 10px;
+    }
+    .lead {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #b7c9be;
+      font-size: 14.5px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 30px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.14);
+      color: #f0dda8;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .nav-pills a:hover { background: rgba(212, 175, 55, 0.25); transform: translateY(-1px); }
+
+    /* Live Preview Card */
+    .preview-panel {
+      background: #13251d;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    .preview-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .preview-top h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: #fffaf1;
+    }
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toggle-btn {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #0e1e17;
+      color: #cfe0d6;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .toggle-btn.active {
+      background: linear-gradient(135deg, #f3e1ac, #d4af37);
+      color: #0e2017;
+      border-color: transparent;
+    }
+
+    /* Facebook Mockup */
+    .fb-mock {
+      background: #ffffff;
+      color: #1c1e21;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 0 auto;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+      transition: max-width 0.25s ease;
+    }
+    .fb-mock.desktop { max-width: 860px; }
+    .fb-mock.mobile { max-width: 390px; }
+    .fb-cover-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #0c1d16;
+    }
+    .fb-mock.desktop .fb-cover-viewport { aspect-ratio: 820 / 312; }
+    .fb-mock.mobile .fb-cover-viewport { aspect-ratio: 16 / 9; }
+    .fb-cover-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+    .fb-profile-bar {
+      position: relative;
+      padding: 14px 24px 20px;
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+    }
+    .fb-mock.mobile .fb-profile-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 18px 18px;
+      gap: 8px;
+    }
+    .fb-avatar {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: #fbf6ec;
+      margin-top: -66px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .fb-mock.mobile .fb-avatar {
+      width: 96px;
+      height: 96px;
+      margin-top: -54px;
+    }
+    .fb-avatar img { width: 72%; height: auto; }
+    .fb-page-meta h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #050505;
+      line-height: 1.2;
+    }
+    .fb-page-meta p {
+      font-size: 13px;
+      color: #65676b;
+      margin-top: 2px;
+    }
+
+    /* Cover Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .card {
+      background: #13251d;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      color: #fffaf1;
+    }
+    .card-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f0dda8;
+    }
+    .canvas-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: #0c1d16;
+    }
+    .canvas-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .safe-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .safe-overlay.show { display: block; }
+    .safe-desktop-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 16.23%;
+      bottom: 16.23%;
+      border-top: 2px dashed rgba(96, 165, 250, 0.9);
+      border-bottom: 2px dashed rgba(96, 165, 250, 0.9);
+    }
+    .safe-desktop-band::after {
+      content: 'DESKTOP VIDNO POLJE (820 × 312)';
+      position: absolute;
+      top: 6px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f3e1ac, #d4af37);
+      color: #0e2017;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      background: rgba(255, 250, 241, 0.08);
+      color: #f0dda8;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary:hover, .btn-secondary:hover { filter: brightness(1.07); }
+    .card-note {
+      font-size: 12.5px;
+      color: #a9bdb2;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="render-target-wrap"></div>
+
+  <div class="container studio-ui">
+    <header class="header">
+      <span class="badge">📘 Facebook Stran · Naslovna Fotografija (1640 × 924 px)</span>
+      <h1>HerbaGallus Facebook Cover Studio</h1>
+      <p class="lead">
+        Optimizirano v ločljivosti <strong>1640 × 924 px (2× Retina 16:9)</strong> — vsa besedila, logotip in izdelki so znotraj <strong>varnega pasu za telefon in računalnik</strong>, tako da profilna slika nikoli ne prekrije vsebine.
+      </p>
+      <nav class="nav-pills">
+        <a href="/ig-studio.html">📸 Nazaj v IG Studio</a>
+        <a href="/x-studio.html">𝕏 X (Twitter) Studio</a>
+        <a href="/brand/herbagallus-facebook-cover.png" download="herbagallus-facebook-cover.png">⬇️ Direkt PNG (Klasična)</a>
+        <a href="/brand/herbagallus-facebook-cover-bozic.png" download="herbagallus-facebook-cover-bozic.png">🎄 Direkt PNG (Božična -25 %)</a>
+      </nav>
+    </header>
+
+    <!-- LIVE FACEBOOK MOCKUP PREVIEW -->
+    <section class="preview-panel">
+      <div class="preview-top">
+        <h2>Predogled v živo na Facebook strani</h2>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="mode-mobile" onclick="setPreviewMode('mobile')">📱 Telefon (16:9)</button>
+          <button class="toggle-btn" id="mode-desktop" onclick="setPreviewMode('desktop')">💻 Računalnik (820×312)</button>
+          <button class="toggle-btn" id="toggle-safe" onclick="toggleSafeZones()">📐 Pokaži Desktop varni pas</button>
+        </div>
+      </div>
+
+      <div class="fb-mock mobile" id="fb-mock">
+        <div class="fb-cover-viewport">
+          <img id="fb-mock-img" alt="Facebook Cover Preview" />
+        </div>
+        <div class="fb-profile-bar">
+          <div class="fb-avatar">
+            <img src="/brand/herbagallus-mark.png" alt="HerbaGallus avatar" />
+          </div>
+          <div class="fb-page-meta">
+            <h3>HerbaGallus</h3>
+            <p>Premium slovenski CBD izdelki · Vodnikov trg, Ljubljana · herbagallus.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 COVER OPTIONS -->
+    <section class="cards">
+      <!-- COVER 1 -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">1. Flagship · Temno Smaragdno-Zlata (Celotna kolekcija)</h3>
+          <span class="card-tag">Priporočeno · Brezčasna</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cv-fb1" width="1640" height="924"></canvas>
+          <div class="safe-overlay"><div class="safe-desktop-band"></div></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="downloadCover('cv-fb1', 'herbagallus-facebook-cover.png')">⬇️ Prenesi PNG (1640 × 924)</button>
+          <button class="btn-secondary" onclick="previewCover('cv-fb1')">👁️ Predoglej zgoraj</button>
+          <span class="card-note">Idealna stalna naslovnica za celo leto</span>
+        </div>
+      </article>
+
+      <!-- COVER 2 -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">2. Božična Akcija · -25 % s kodo BOZIC25 (do 31. 12.)</h3>
+          <span class="card-tag">🎄 Decembrska akcija</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cv-fb2" width="1640" height="924"></canvas>
+          <div class="safe-overlay"><div class="safe-desktop-band"></div></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="downloadCover('cv-fb2', 'herbagallus-facebook-cover-bozic25.png')">⬇️ Prenesi PNG (1640 × 924)</button>
+          <button class="btn-secondary" onclick="previewCover('cv-fb2')">👁️ Predoglej zgoraj</button>
+          <span class="card-note">Za maksimalno konverzijo do konca leta</span>
+        </div>
+      </article>
+
+      <!-- COVER 3 -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">3. Botanična Krem · Slovenski Outdoor Nasad</h3>
+          <span class="card-tag">Svetla · Naravna estetika</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cv-fb3" width="1640" height="924"></canvas>
+          <div class="safe-overlay"><div class="safe-desktop-band"></div></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="downloadCover('cv-fb3', 'herbagallus-facebook-cover-cream.png')">⬇️ Prenesi PNG (1640 × 924)</button>
+          <button class="btn-secondary" onclick="previewCover('cv-fb3')">👁️ Predoglej zgoraj</button>
+          <span class="card-note">Poudarek na domačem outdoor poreklu</span>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const W = 1640, H = 924;
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = (e) => reject(new Error('Failed to load ' + src));
+        img.src = src;
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawCoverImage(ctx, img, x, y, w, h, r, fx = 0.5, fy = 0.5) {
+      ctx.save();
+      roundRect(ctx, x, y, w, h, r);
+      ctx.clip();
+      const ir = img.width / img.height;
+      const tr = w / h;
+      let dw, dh, dx, dy;
+      if (ir > tr) {
+        dh = h;
+        dw = h * ir;
+        dx = x - (dw - w) * fx;
+        dy = y;
+      } else {
+        dw = w;
+        dh = w / ir;
+        dx = x;
+        dy = y - (dh - h) * fy;
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
+    }
+
+    function drawDust(ctx, count = 28) {
+      ctx.save();
+      for (let i = 0; i < count; i++) {
+        const px = ((i * 239 + 97) % (W - 80)) + 40;
+        const py = ((i * 157 + 61) % (H - 80)) + 40;
+        const rad = 1.6 + (i % 4) * 1.1;
+        ctx.fillStyle = `rgba(240, 221, 168, ${0.12 + (i % 5) * 0.05})`;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawProductTile(ctx, img, x, y, w, h, label, fy = 0.48, isLight = false) {
+      ctx.save();
+      ctx.shadowColor = isLight ? 'rgba(18, 42, 32, 0.18)' : 'rgba(0, 0, 0, 0.42)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      roundRect(ctx, x, y, w, h, 20);
+      ctx.fillStyle = '#0e2017';
+      ctx.fill();
+      ctx.restore();
+
+      drawCoverImage(ctx, img, x, y, w, h, 20, 0.5, fy);
+
+      // Subtle bottom scrim + micro-label
+      ctx.save();
+      roundRect(ctx, x, y, w, h, 20);
+      ctx.clip();
+      const sc = ctx.createLinearGradient(0, y + h - 78, 0, y + h);
+      sc.addColorStop(0, 'rgba(10, 24, 18, 0)');
+      sc.addColorStop(1, 'rgba(10, 24, 18, 0.88)');
+      ctx.fillStyle = sc;
+      ctx.fillRect(x, y + h - 78, w, 78);
+
+      ctx.fillStyle = '#f6e7c1';
+      ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, x + 16, y + h - 18);
+      ctx.restore();
+
+      // Gold rim
+      ctx.strokeStyle = isLight ? 'rgba(23, 56, 44, 0.22)' : 'rgba(212, 175, 55, 0.5)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, x, y, w, h, 20);
+      ctx.stroke();
+    }
+
+    function drawEmeraldCover(canvas, assets, holidayMode = false) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      // Deep botanical emerald radial background
+      const bg = ctx.createRadialGradient(540, H * 0.46, 60, W * 0.5, H * 0.5, 1180);
+      bg.addColorStop(0, '#225241');
+      bg.addColorStop(0.55, '#133126');
+      bg.addColorStop(1, '#091711');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft right-side golden glow behind products
+      const glow = ctx.createRadialGradient(1210, 462, 40, 1210, 462, 460);
+      glow.addColorStop(0, 'rgba(212, 175, 55, 0.16)');
+      glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(720, 0, 920, H);
+
+      // Subtle blended farm texture in outer top/bottom bleed for rich 16:9 mobile feel
+      ctx.save();
+      ctx.globalAlpha = 0.08;
+      drawCoverImage(ctx, assets.farmRows, 0, 0, W, H, 0, 0.5, 0.5);
+      ctx.restore();
+
+      drawDust(ctx, 32);
+
+      // Outer mobile frame (subtle) + inner desktop hairline corners
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.24)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 34, 34, W - 68, H - 68, 24);
+      ctx.stroke();
+
+      // LEFT CONTENT COLUMN (100 % inside Universal Mobile + Desktop Safe Zone: x 105..820, y 205..695)
+      const lx = 108;
+
+      // Eyebrow pill
+      const eyebrow = holidayMode
+        ? '🎄 BOŽIČNA AKCIJA · VELJA DO 31. 12.'
+        : '100 % SLOVENSKA OUTDOOR PRIDELAVA';
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      const ebW = ctx.measureText(eyebrow).width + 38;
+      roundRect(ctx, lx, 206, ebW, 38, 19);
+      ctx.fillStyle = holidayMode ? 'rgba(212, 175, 55, 0.24)' : 'rgba(212, 175, 55, 0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(240, 221, 168, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#f3e1ac';
+      ctx.fillText(eyebrow, lx + 19, 231);
+
+      // Official emblem (clean inverted white leaf + rooster) + crisp Playfair Display wordmark
+      const markH = 92;
+      const markW = Math.round(markH * (assets.markImg.width / assets.markImg.height));
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.filter = 'brightness(0) invert(1) opacity(0.96)';
+      ctx.drawImage(assets.markImg, lx - 4, 272, markW, markH);
+      ctx.restore();
+
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '700 88px "Playfair Display", Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('HerbaGallus', lx + markW + 18, 348);
+
+      // Gold divider
+      const divG = ctx.createLinearGradient(lx, 0, lx + 180, 0);
+      divG.addColorStop(0, '#f3e1ac');
+      divG.addColorStop(1, 'rgba(212, 175, 55, 0.2)');
+      ctx.fillStyle = divG;
+      ctx.fillRect(lx, 384, 180, 3.5);
+
+      // Tagline
+      ctx.fillStyle = '#f5ebd6';
+      ctx.font = '600 35px "Playfair Display", Georgia, serif';
+      ctx.fillText('Premium CBD izdelki s slovenskega sonca.', lx, 446);
+
+      // Product categories line
+      ctx.fillStyle = '#c2d8cc';
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('CBD kapljice 5 %  ·  Vršički  ·  Pre-Rolls  ·  CBD za živali', lx, 498);
+
+      // Action / Promo Row (y = 548..636 — cleanly above both Mobile & Desktop avatar zones!)
+      if (holidayMode) {
+        // Big Gold BOZIC25 Banner
+        const bW = 684, bH = 96;
+        const bG = ctx.createLinearGradient(lx, 542, lx + bW, 542 + bH);
+        bG.addColorStop(0, '#f4e3b2');
+        bG.addColorStop(0.5, '#d7b043');
+        bG.addColorStop(1, '#b68c32');
+        roundRect(ctx, lx, 542, bW, bH, 20);
+        ctx.fillStyle = bG;
+        ctx.fill();
+
+        ctx.fillStyle = '#0e2017';
+        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('🎄 -25 % NA VSE S KODO: BOZIC25', lx + 26, 583);
+        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('herbagallus.com  ·  GLS dostava 1–2 dni  ·  Velja do 31. 12.', lx + 26, 618);
+      } else {
+        // Gold CTA Pill + Secondary Trust Pill
+        const ctaW = 296, ctaH = 68;
+        const ctaG = ctx.createLinearGradient(lx, 552, lx + ctaW, 552);
+        ctaG.addColorStop(0, '#f4e3b2');
+        ctaG.addColorStop(0.5, '#d7b043');
+        ctaG.addColorStop(1, '#b68c32');
+        roundRect(ctx, lx, 552, ctaW, ctaH, 34);
+        ctx.fillStyle = ctaG;
+        ctx.fill();
+
+        ctx.fillStyle = '#0e2017';
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('herbagallus.com  →', lx + ctaW / 2, 594);
+        ctx.textAlign = 'left';
+
+        // Secondary info pill
+        const infoX = lx + ctaW + 18;
+        roundRect(ctx, infoX, 552, 374, ctaH, 34);
+        ctx.fillStyle = 'rgba(255, 250, 241, 0.08)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(240, 221, 168, 0.42)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = '#f0dda8';
+        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('📍 Vodnikov trg, LJ  ·  GLS 1–2 dni', infoX + 187, 593);
+        ctx.textAlign = 'left';
+      }
+
+      // RIGHT 2x2 REAL HERBAGALLUS PRODUCT BENTO (x: 868..1536, y: 196..726 — 100% inside Desktop Safe Band!)
+      const rx = 868, ry = 196, tw = 324, th = 254, gap = 20;
+      drawProductTile(ctx, assets.prodOil, rx, ry, tw, th, 'CBD KAPLJICE 5 %', 0.46);
+      drawProductTile(ctx, assets.prodPreRolls, rx + tw + gap, ry, tw, th, 'CBD PRE-ROLLS', 0.5);
+      drawProductTile(ctx, assets.prodFlower, rx, ry + th + gap, tw, th, 'WHITE HEAVEN VRŠIČKI', 0.48);
+      drawProductTile(ctx, assets.prodPetOil, rx + tw + gap, ry + th + gap, tw, th, 'CBD ZA ŽIVALI 5 %', 0.44);
+    }
+
+    function drawCreamCover(canvas, assets) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      // Warm organic cream background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#fcf8f0');
+      bg.addColorStop(0.55, '#f4ead8');
+      bg.addColorStop(1, '#e8dac1');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle botanical frame
+      ctx.strokeStyle = 'rgba(23, 56, 44, 0.16)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 34, 34, W - 68, H - 68, 24);
+      ctx.stroke();
+
+      const lx = 108;
+
+      // Eyebrow
+      const eyebrow = 'SLOVENSKA OUTDOOR KONOPLJA · BIO PRISTOP';
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      const ebW = ctx.measureText(eyebrow).width + 36;
+      roundRect(ctx, lx, 206, ebW, 38, 19);
+      ctx.fillStyle = 'rgba(23, 56, 44, 0.09)';
+      ctx.fill();
+      ctx.fillStyle = '#17382c';
+      ctx.fillText(eyebrow, lx + 18, 231);
+
+      // Uninverted crisp dark-emerald emblem + dark-emerald wordmark
+      const markH = 92;
+      const markW = Math.round(markH * (assets.markImg.width / assets.markImg.height));
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(assets.markImg, lx - 4, 272, markW, markH);
+
+      ctx.fillStyle = '#17382c';
+      ctx.font = '700 88px "Playfair Display", Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('HerbaGallus', lx + markW + 18, 348);
+
+      // Terracotta / Gold accent divider
+      ctx.fillStyle = '#b68c32';
+      ctx.fillRect(lx, 384, 165, 3.5);
+
+      ctx.fillStyle = '#1f4436';
+      ctx.font = '600 35px "Playfair Display", Georgia, serif';
+      ctx.fillText('S slovenskega sonca do tvojega miru.', lx, 446);
+
+      ctx.fillStyle = 'rgba(23, 56, 44, 0.78)';
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Kapljice 5 %  ·  Vršički  ·  Pre-Rolls  ·  CBD za živali', lx, 498);
+
+      // Dark forest CTA pill
+      const ctaW = 304, ctaH = 68;
+      roundRect(ctx, lx, 552, ctaW, ctaH, 34);
+      ctx.fillStyle = '#17382c';
+      ctx.fill();
+      ctx.fillStyle = '#f5e6bf';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('herbagallus.com  →', lx + ctaW / 2, 594);
+      ctx.textAlign = 'left';
+
+      // Trust text pill
+      const infoX = lx + ctaW + 18;
+      roundRect(ctx, infoX, 552, 360, ctaH, 34);
+      ctx.fillStyle = 'rgba(23, 56, 44, 0.08)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(23, 56, 44, 0.22)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.fillStyle = '#17382c';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('📍 Vodnikov trg, LJ · GLS dostava', infoX + 180, 593);
+      ctx.textAlign = 'left';
+
+      // Right editorial collage: large sunlit farm backdrop + 2 overlapping product cards
+      const fx = 866, fy = 196, fw = 670, fh = 328;
+      ctx.save();
+      ctx.shadowColor = 'rgba(18, 42, 32, 0.16)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      roundRect(ctx, fx, fy, fw, fh, 22);
+      ctx.fillStyle = '#17382c';
+      ctx.fill();
+      ctx.restore();
+      drawCoverImage(ctx, assets.farmRows, fx, fy, fw, fh, 22, 0.5, 0.45);
+      ctx.strokeStyle = 'rgba(23, 56, 44, 0.2)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, fx, fy, fw, fh, 22);
+      ctx.stroke();
+
+      // Bottom 3 mini product cards neatly aligned inside safe band (y = 544..726)
+      const my = 544, mh = 182, mw = 212, mgap = 17;
+      drawProductTile(ctx, assets.prodOil, fx, my, mw, mh, 'KAPLJICE 5 %', 0.46, true);
+      drawProductTile(ctx, assets.prodPreRolls, fx + mw + mgap, my, mw, mh, 'PRE-ROLLS', 0.5, true);
+      drawProductTile(ctx, assets.prodPetOil, fx + (mw + mgap) * 2, my, mw, mh, 'ZA ŽIVALI', 0.44, true);
+    }
+
+    function previewCover(canvasId) {
+      const cv = document.getElementById(canvasId);
+      const img = document.getElementById('fb-mock-img');
+      if (cv && img) {
+        img.src = cv.toDataURL('image/png');
+        document.getElementById('fb-mock').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function setPreviewMode(mode) {
+      const mock = document.getElementById('fb-mock');
+      mock.classList.remove('mobile', 'desktop');
+      mock.classList.add(mode);
+      document.getElementById('mode-mobile').classList.toggle('active', mode === 'mobile');
+      document.getElementById('mode-desktop').classList.toggle('active', mode === 'desktop');
+    }
+
+    function toggleSafeZones() {
+      const btn = document.getElementById('toggle-safe');
+      const active = btn.classList.toggle('active');
+      document.querySelectorAll('.safe-overlay').forEach((el) => el.classList.toggle('show', active));
+    }
+
+    function downloadCover(canvasId, filename) {
+      const cv = document.getElementById(canvasId);
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    }
+
+    async function init() {
+      await document.fonts.ready;
+      const [markImg, prodOil, prodPreRolls, prodFlower, prodPetOil, farmRows] = await Promise.all([
+        loadImage('/brand/herbagallus-mark.png'),
+        loadImage('/products/herbagallus-cbd-oil-premium.jpg'),
+        loadImage('/products/herbagallus-cbd-prerolls-front-back.jpg'),
+        loadImage('/products/herbagallus-cbd-flower-premium.jpg'),
+        loadImage('/products/herbagallus-cbd-pet-oil-premium.jpg'),
+        loadImage('/farm/farm-rows-golden.jpg')
+      ]);
+
+      const assets = { markImg, prodOil, prodPreRolls, prodFlower, prodPetOil, farmRows };
+      const params = new URLSearchParams(window.location.search);
+      const renderParam = params.get('render');
+
+      if (renderParam) {
+        document.body.classList.add('render-only');
+        const wrap = document.getElementById('render-target-wrap');
+        const cv = document.createElement('canvas');
+        cv.width = W;
+        cv.height = H;
+        wrap.appendChild(cv);
+        if (renderParam === 'cover2') drawEmeraldCover(cv, assets, true);
+        else if (renderParam === 'cover3') drawCreamCover(cv, assets);
+        else drawEmeraldCover(cv, assets, false);
+        window.__RENDER_DONE = true;
+        return;
+      }
+
+      drawEmeraldCover(document.getElementById('cv-fb1'), assets, false);
+      drawEmeraldCover(document.getElementById('cv-fb2'), assets, true);
+      drawCreamCover(document.getElementById('cv-fb3'), assets);
+      previewCover('cv-fb1');
+      window.__RENDER_DONE = true;
+    }
+
+    init().catch((err) => console.error('FB Cover init error:', err));
+  </script>
+</body>
+</html>
