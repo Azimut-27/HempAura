@@ -5379,10 +5379,10 @@ Ste iz drugega konca Slovenije?
           ctx.fillRect(0, 0, W, H);
 
           const screens = [
-            { img: appScreens.oil, tag: 'CBD kapljice 5 % · 31,00 €' },
+            { img: appScreens.oil, tag: 'CBD kapljice 5 % · 25,00 € (-25 %: BOZIC25)' },
             { img: appScreens.flower, tag: 'White Heaven vršički · od 11,90 €' },
-            { img: appScreens.prerolls, tag: 'NOVO: CBD Pre-Rolls (3 kosi) · 11,00 €' },
-            { img: appScreens.petOil, tag: 'NOVO: CBD za živali 5 % · 27,00 €' }
+            { img: appScreens.prerolls, tag: 'CBD Pre-Rolls · 11 € (ali 2+1 GRATIS)' },
+            { img: appScreens.petOil, tag: 'CBD za živali 5 % · 27,00 € (-25 %: BOZIC25)' }
           ];
           const idx = Math.min(3, Math.floor(lt / 0.9));
           const subT = lt - idx * 0.9;
@@ -5395,18 +5395,18 @@ Ste iz drugega konca Slovenije?
           ctx.fillText('Vsi izdelki na enem mestu', W / 2, 345);
 
           // Highlighted product pill
-          roundRect(ctx, 130, 395, W - 260, 74, 37);
+          roundRect(ctx, 100, 395, W - 200, 74, 37);
           ctx.fillStyle = '#17382c';
           ctx.fill();
           ctx.fillStyle = '#f0dda8';
-          ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+          ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
           ctx.fillText(cur.tag, W / 2, 443);
           ctx.textAlign = 'left';
 
           const slideX = (1 - sp) * 70;
           drawPhoneMockup(ctx, cur.img, W / 2 - 285 + slideX, 535, 570, 1090, { bezel: 15, radius: 50 });
         } else if (t < 8.8) {
-          label = '03 · HITRA KOŠARICA & GLS DOSTAVA';
+          label = '03 · KOŠARICA · -25 % BOZIC25';
           const lt = t - 6.2;
           const bg = ctx.createRadialGradient(W / 2, 860, 80, W / 2, H / 2, 1160);
           bg.addColorStop(0, '#1e4637');
@@ -5418,14 +5418,14 @@ Ste iz drugega konca Slovenije?
           ctx.fillStyle = '#fffaf1';
           ctx.font = '700 62px "Playfair Display", Georgia, serif';
           ctx.textAlign = 'center';
-          ctx.fillText('Dodaj v košarico & zaključi.', W / 2, 345);
+          ctx.fillText('Dodaj v košarico & zaključi.', W / 2, 340);
           ctx.fillStyle = '#f0dda8';
-          ctx.font = '700 29px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('📦 GLS 1–2 dni  ·  💳 Kartica, UPN ali povzetje', W / 2, 420);
+          ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('📦 GLS 1–2 dni  ·  💳 Kartica, UPN ali povzetje', W / 2, 412);
           ctx.textAlign = 'left';
 
           const p = easeOutCubic(lt / 0.55);
-          drawPhoneMockup(ctx, appScreens.cart, W / 2 - 285, 515 + (1 - p) * 60, 570, 1090, { bezel: 15, radius: 50 });
+          drawPhoneMockup(ctx, appScreens.cart, W / 2 - 275, 470 + (1 - p) * 55, 550, 1055, { bezel: 15, radius: 48 });
 
           // Animated golden tap ripple over "Odpri košarico" button near bottom of phone
           if (lt > 0.7) {
@@ -5434,12 +5434,40 @@ Ste iz drugega konca Slovenije?
             ctx.strokeStyle = `rgba(240, 221, 168, ${(1 - rp) * 0.9})`;
             ctx.lineWidth = 6;
             ctx.beginPath();
-            ctx.arc(W / 2, 1515, 24 + rp * 76, 0, Math.PI * 2);
+            ctx.arc(W / 2, 1440, 24 + rp * 76, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
           }
+
+          // Prominent BOZIC25 -25 % promo banner below phone
+          const bp = easeOutCubic((lt - 0.25) / 0.5);
+          ctx.save();
+          ctx.globalAlpha = bp;
+          const by = 1580 + (1 - bp) * 24, bh = 136;
+          const bgCard = ctx.createLinearGradient(88, by, W - 88, by + bh);
+          bgCard.addColorStop(0, '#f3e1ac');
+          bgCard.addColorStop(0.5, '#d7b043');
+          bgCard.addColorStop(1, '#b68c32');
+          roundRect(ctx, 88, by, W - 176, bh, 22);
+          ctx.fillStyle = bgCard;
+          ctx.fill();
+          ctx.fillStyle = '#0e2017';
+          ctx.textAlign = 'center';
+          ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('🎄 KODA BOZIC25  ·  -25 % POPUSTA', W / 2, by + 58);
+          ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Božična akcija na celoten nakup · velja do 31. 12.', W / 2, by + 104);
+          ctx.textAlign = 'left';
+          ctx.restore();
         } else {
-          drawReelOutro(ctx, t - 8.8, stackedLogoImg, 'Obišči herbagallus.com', 'Brezplačna GLS dostava nad 50 €');
+          drawReelOutro(
+            ctx,
+            t - 8.8,
+            stackedLogoImg,
+            'Obišči herbagallus.com',
+            'Brezplačna GLS dostava nad 50 € · -25 % do 31. 12.',
+            '🎄 BOŽIČNI POPUST -25 %: BOZIC25'
+          );
         }
         drawReelFrameChrome(ctx, t, dur, label);
       }
