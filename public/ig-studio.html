@@ -1148,17 +1148,21 @@ Vsako rastlino spremljamo na prostem, zrelost ročno preverimo s povečevalnim s
           <button class="reel-play-btn" id="play-reel2" onclick="toggleReelPreview('reel2')">▶️ Predvajaj</button>
           <button class="reel-export-btn" id="exp-reel2" onclick="exportReelVideo('reel2', 'herbagallus-reel-02-prerolls')">🎬 Izvozi Video</button>
         </div>
-        <div class="reel-status" id="stat-reel2">Makro cvet → Žetev → Pre-Rolls 11 €</div>
+        <div class="reel-status" id="stat-reel2">Makro cvet → Žetev → Pre-Rolls 11 € · 2+1 GRATIS · BOZIC25 (-25 %)</div>
         <div class="caption-box">
           <div class="caption-header"><span>Reel opis #2</span><button class="copy-btn" onclick="copyCaption('rcap2', this)">📋 Kopiraj</button></div>
           <div class="caption-text" id="rcap2">NOVO: HerbaGallus CBD Pre-Rolls — White Heaven! 🌿🖤
 
-100 % celi slovenski outdoor cvetovi (6–9 % CBD, THC &lt; 0,3 %), brez tobaka in brez nikotina. 3 kosi v mat črni vrečki s prosojnim oknom za samo 11,00 €.
+100 % celi slovenski outdoor cvetovi (6–9 % CBD, THC &lt; 0,3 %), brez tobaka in brez nikotina.
+✔️ 3 kosi (1 paket): 11,00 €
+🎁 2 + 1 GRATIS (9 kosov / 3 paketi): 22,00 €
 
-📦 GLS dostava v 1–2 dneh (tudi po povzetju) · koda DOMA15 za -15 %.
+🎄 BOŽIČNA AKCIJA DO 31. 12.: uporabi kodo BOZIC25 za dodatnih -25 % popusta (3 kosi samo 8,25 €, 2+1 GRATIS samo 16,50 €)!
+
+📦 GLS dostava v 1–2 dneh (tudi po povzetju) · herbagallus.com
 *Izdelek iz industrijske konoplje (18+). Za aromatiziranje prostorov / zbirateljske namene.
 
-#herbagallus #cbdprerolls #whiteheaven #sungrown #breztobaka #slovenskizdelki</div>
+#herbagallus #cbdprerolls #whiteheaven #sungrown #breztobaka #slovenskizdelki #bozicnipopust</div>
         </div>
       </div>
 
@@ -4969,7 +4973,7 @@ Ste iz drugega konca Slovenije?
             ctx.restore();
           });
         } else if (t < 8.8) {
-          label = '03 · 3 KOSI ZA 11,00 €';
+          label = '03 · 11 € · 2+1 GRATIS · -25 %';
           const lt = t - 5.6;
           const bg = ctx.createLinearGradient(0, 0, 0, H);
           bg.addColorStop(0, '#142b22');
@@ -4978,42 +4982,118 @@ Ste iz drugega konca Slovenije?
           ctx.fillRect(0, 0, W, H);
           drawFloatingGoldDust(ctx, t);
 
-          const ip = easeOutCubic(lt / 0.7);
-          const zoom = 1 + (lt / 3.2) * 0.05;
+          const ip = easeOutCubic(lt / 0.65);
+          const zoom = 1 + (lt / 3.2) * 0.045;
           ctx.save();
           ctx.globalAlpha = ip;
-          ctx.translate(W / 2, 760);
+          ctx.translate(W / 2, 665);
           ctx.scale(zoom, zoom);
-          drawRoundedImage(ctx, prodPreRolls, -470, -352, 940, 705, 28, 0.5);
-          ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+          drawRoundedImage(ctx, prodPreRolls, -445, -334, 890, 668, 28, 0.5);
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.48)';
           ctx.lineWidth = 2.5;
-          roundRect(ctx, -470, -352, 940, 705, 28);
+          roundRect(ctx, -445, -334, 890, 668, 28);
           ctx.stroke();
           ctx.restore();
 
-          const tp = easeOutCubic((lt - 0.35) / 0.6);
+          const tp = easeOutCubic((lt - 0.28) / 0.55);
           ctx.save();
           ctx.globalAlpha = tp;
           ctx.fillStyle = '#fffaf1';
-          ctx.font = '700 66px "Playfair Display", Georgia, serif';
+          ctx.font = '700 62px "Playfair Display", Georgia, serif';
           ctx.textAlign = 'center';
-          ctx.fillText('CBD Pre-Rolls · 3 kosi', W / 2, 1265 + (1 - tp) * 28);
+          ctx.fillText('CBD Pre-Rolls · White Heaven', W / 2, 1118 + (1 - tp) * 24);
 
           ctx.fillStyle = '#cfe0d6';
-          ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('Spredaj logotip · Zadaj prosojno okno z zvitki', W / 2, 1335);
+          ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Spredaj logotip · Zadaj prosojno okno z zvitki', W / 2, 1176);
 
-          // Price badge
-          roundRect(ctx, W / 2 - 260, 1410, 520, 112, 22);
-          ctx.fillStyle = '#d4af37';
+          // Option 1 (Left): 3 kosi · 11,00 €
+          const cardY = 1236, cardH = 186, cardW = 446;
+          const leftX = 78, rightX = 556;
+
+          roundRect(ctx, leftX, cardY, cardW, cardH, 22);
+          ctx.fillStyle = 'rgba(20, 44, 34, 0.92)';
           ctx.fill();
+          ctx.strokeStyle = 'rgba(240, 221, 168, 0.42)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('OSNOVNI PAKET', leftX + cardW / 2, cardY + 46);
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('11,00 €', leftX + cardW / 2, cardY + 114);
+          ctx.fillStyle = '#cfe0d6';
+          ctx.font = '600 25px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('3 kosi · 1 paket', leftX + cardW / 2, cardY + 158);
+
+          // Option 2 (Right): 2 + 1 GRATIS · 22,00 € (Gold highlight)
+          const gCard = ctx.createLinearGradient(rightX, cardY, rightX + cardW, cardY + cardH);
+          gCard.addColorStop(0, '#f3e1ac');
+          gCard.addColorStop(0.5, '#d7b043');
+          gCard.addColorStop(1, '#b68c32');
+          roundRect(ctx, rightX, cardY, cardW, cardH, 22);
+          ctx.fillStyle = gCard;
+          ctx.fill();
+
+          // Top floating badge on 2+1 GRATIS card
+          roundRect(ctx, rightX + cardW / 2 - 148, cardY - 22, 296, 44, 22);
           ctx.fillStyle = '#0e2017';
-          ctx.font = '800 48px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('11,00 €  ·  3 kosi', W / 2, 1482);
+          ctx.fill();
+          ctx.strokeStyle = '#f0dda8';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('🎁  2 + 1 GRATIS', rightX + cardW / 2, cardY + 7);
+
+          ctx.fillStyle = '#0e2017';
+          ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('22,00 €', rightX + cardW / 2, cardY + 108);
+          ctx.fillStyle = '#17382c';
+          ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('9 kosov (3 paketi)', rightX + cardW / 2, cardY + 154);
+
+          // Christmas Extra -25 % Promo Banner (BOZIC25)
+          const bp = easeOutCubic((lt - 0.52) / 0.5);
+          ctx.save();
+          ctx.globalAlpha = tp * bp;
+          const bY = 1456 + (1 - bp) * 20, bH = 210;
+          const bGrad = ctx.createLinearGradient(78, bY, W - 78, bY + bH);
+          bGrad.addColorStop(0, 'rgba(30, 62, 46, 0.96)');
+          bGrad.addColorStop(1, 'rgba(17, 37, 28, 0.96)');
+          roundRect(ctx, 78, bY, W - 156, bH, 24);
+          ctx.fillStyle = bGrad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.78)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '800 23px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('🎄 BOŽIČNA AKCIJA · VELJA DO 31. 12.', W / 2, bY + 50);
+
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '800 37px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Dodatnih -25 % s kodo BOZIC25', W / 2, bY + 114);
+
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('3 kosi samo 8,25 €   ·   2+1 GRATIS samo 16,50 €', W / 2, bY + 168);
+          ctx.restore();
+
           ctx.textAlign = 'left';
           ctx.restore();
         } else {
-          drawReelOutro(ctx, t - 8.8, stackedLogoImg, 'Preizkusi White Heaven Pre-Rolls.', 'GLS dostava 1–2 dni · Tudi po povzetju');
+          drawReelOutro(
+            ctx,
+            t - 8.8,
+            stackedLogoImg,
+            'Preizkusi White Heaven Pre-Rolls.',
+            '3 kosi 11 € · 2+1 GRATIS 22 € · Dodatnih -25 % do 31. 12.',
+            '🎄 BOŽIČNI POPUST -25 %: BOZIC25'
+          );
         }
         drawReelFrameChrome(ctx, t, dur, label);
       }
@@ -5487,7 +5567,7 @@ Ste iz drugega konca Slovenije?
       reel2: {
         coverTime: 6.8,
         defaultVoiceUrl: '/ig-assets/audio/reel2-petra.mp3',
-        voiceScript: 'Novo pri HerbaGallus: White Heaven CBD Pre-Rolls. Celi slovenski cvetovi, brez tobaka in nikotina. Trije kosi za enajst evrov na herbagallus pika com.',
+        voiceScript: 'HerbaGallus CBD Pre-Rolls iz celih slovenskih cvetov. Trije kosi ali dva plus ena gratis, s kodo BOŽIČ petindvajset pa do konca leta še petindvajset odstotkov ceneje.',
         sfxCues: [
           { t: 0.05, type: 'whoosh' },
           { t: 2.8, type: 'whoosh' },
