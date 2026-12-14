@@ -85,8 +85,12 @@
       gap: 30px;
     }
 
-    body[data-variant="a"] #option-b { display: none !important; }
-    body[data-variant="b"] #option-a { display: none !important; }
+    body[data-variant="a"] #option-b,
+    body[data-variant="a"] #option-c { display: none !important; }
+    body[data-variant="b"] #option-a,
+    body[data-variant="b"] #option-c { display: none !important; }
+    body[data-variant="c"] #option-a,
+    body[data-variant="c"] #option-b { display: none !important; }
 
     .print-btn {
       background: linear-gradient(135deg, #f0dda8, #d4af37, #b99552);
@@ -934,6 +938,73 @@
 
     .b-qr-copy strong { color: #f0dda8; }
 
+    /* ========================================================
+       OPTION C — PAGE 1: LARGE FULL-BLEED PHOTOS ON FRONT
+       ======================================================== */
+    .c-front {
+      background: #fffdf9;
+      padding: 4.2mm 4.8mm 3.8mm;
+      justify-content: space-between;
+    }
+
+    .c-front::before {
+      content: "";
+      position: absolute;
+      inset: 2.6mm;
+      border: 1px solid rgba(185, 149, 82, 0.35);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .c-headline-row {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin: 0.4mm 0 0.2mm;
+    }
+
+    .c-headline-row h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #17382c;
+      line-height: 1.15;
+    }
+
+    .c-headline-row h1 em {
+      font-style: italic;
+      color: #8e6128;
+    }
+
+    .c-big-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.2mm;
+      margin: 0.6mm 0;
+    }
+
+    .c-big-grid .b-photo-frame {
+      height: 35.5mm;
+    }
+
+    .c-big-grid .b-photo-info {
+      padding: 1.4mm 1.8mm 1.6mm;
+    }
+
+    .c-discount {
+      padding: 2.4mm 3.2mm;
+    }
+
+    .c-discount .discount-heading {
+      font-size: 10.5px;
+    }
+
+    .c-discount .discount-code-pill {
+      padding: 1.6mm 3mm;
+    }
+
     /* Print Overrides */
     @media print {
       body {
@@ -955,7 +1026,7 @@
     }
   </style>
 </head>
-<body data-variant="b">
+<body data-variant="c">
 
   <!-- Screen Action Bar -->
   <div class="no-print-bar">
@@ -963,8 +1034,9 @@
       <strong>HerbaGallus Letak A6</strong> (105 × 148 mm)
     </div>
     <div class="variant-tabs" role="tablist" aria-label="Izbira dizajna letaka">
-      <button class="variant-btn" id="btn-var-a" onclick="setVariant('a')">Opcija A · Izdelki spredaj</button>
-      <button class="variant-btn active" id="btn-var-b" onclick="setVariant('b')">Opcija B · Brand naslovnica + Velike fotke</button>
+      <button class="variant-btn" id="btn-var-a" onclick="setVariant('a')">Opcija A · Klasična</button>
+      <button class="variant-btn" id="btn-var-b" onclick="setVariant('b')">Opcija B · Brand + Fotke zadaj</button>
+      <button class="variant-btn active" id="btn-var-c" onclick="setVariant('c')">Opcija C · Velike fotke spredaj</button>
     </div>
     <button class="print-btn" onclick="window.print()">
       🖨️ Natisni izbrano (PDF)
@@ -1264,12 +1336,155 @@
     </article>
   </div> <!-- /#option-b -->
 
+  <!-- ==========================================
+       OPCIJA C: VELIKE FOTKE SPREDAJ + PREDNOSTI & QR ZADAJ
+       ========================================== -->
+  <div class="variant-group" id="option-c">
+    <!-- OPCIJA C · STRAN 1: VELIKE FOTKE IZDELKOV SPREDAJ -->
+    <article class="flyer-page c-front" id="c-front">
+      <header class="brand-header" style="padding-bottom: 1.5mm;">
+        <div class="brand-logo-wrap">
+          <img src="/brand/herbagallus-mark.png" alt="HerbaGallus" class="brand-logo-img" style="height: 17px;">
+          <span class="brand-title" style="font-size: 13.5px;">HerbaGallus</span>
+        </div>
+        <span class="badge-origin" style="font-size: 6.8px; padding: 2.5px 6px;">100 % Slovensko · Gojeno na prostem</span>
+      </header>
+
+      <div class="c-headline-row">
+        <h1>Za večerni mir in <em>naravno sprostitev.</em></h1>
+      </div>
+
+      <div class="c-big-grid">
+        <!-- 1. CBD Kapljice 5 % -->
+        <div class="b-photo-card">
+          <div class="b-photo-frame">
+            <img src="/products/herbagallus-cbd-oil-premium.jpg" alt="HerbaGallus CBD kapljice 5 %">
+            <span class="b-photo-badge">KAPLJICE · 10 ML</span>
+          </div>
+          <div class="b-photo-info">
+            <h3>CBD Olje 5 %</h3>
+            <p>500 mg CBD · Bio olivno olje</p>
+          </div>
+        </div>
+
+        <!-- 2. White Heaven Vršički -->
+        <div class="b-photo-card">
+          <div class="b-photo-frame">
+            <img src="/products/herbagallus-cbd-flower-premium.jpg" alt="HerbaGallus CBD vršički White Heaven">
+            <span class="b-photo-badge">VRŠIČKI</span>
+          </div>
+          <div class="b-photo-info">
+            <h3>White Heaven</h3>
+            <p>6–9 % CBD · 100 % naravni cvet</p>
+          </div>
+        </div>
+
+        <!-- 3. CBD Pre-Rolls -->
+        <div class="b-photo-card">
+          <div class="b-photo-frame">
+            <img src="/products/herbagallus-cbd-prerolls-front-back.jpg" alt="HerbaGallus CBD Pre-Rolls White Heaven">
+            <span class="b-photo-badge">2+1 GRATIS</span>
+          </div>
+          <div class="b-photo-info">
+            <h3>CBD Pre-Rolls</h3>
+            <p>3 kosi (2,1 g) · Brez tobaka</p>
+          </div>
+        </div>
+
+        <!-- 4. CBD za živali 5 % -->
+        <div class="b-photo-card">
+          <div class="b-photo-frame">
+            <img src="/products/herbagallus-cbd-pet-oil-premium.jpg" alt="HerbaGallus CBD olje za živali 5 %">
+            <span class="b-photo-badge">ZA ŽIVALI</span>
+          </div>
+          <div class="b-photo-info">
+            <h3>CBD za živali 5 %</h3>
+            <p>500 mg CBD · Lososovo olje</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="discount-callout c-discount">
+        <div class="discount-text-left">
+          <span class="discount-label">Darilo za sosesko</span>
+          <p class="discount-heading">-15 % popust na celoten nakup</p>
+        </div>
+        <div class="discount-code-pill">
+          <span>Vpiši kodo</span>
+          <strong>DOMA15</strong>
+        </div>
+      </div>
+
+      <footer class="front-footer" style="padding-top: 1.5mm;">
+        <span>Naročila na <strong>herbagallus.com</strong></span>
+        <span>GLS dostava v 1–2 dneh</span>
+      </footer>
+    </article>
+
+    <!-- OPCIJA C · STRAN 2: PREDNOSTI + QR + PRAVNO OBVESTILO -->
+    <article class="flyer-page back-page" id="c-back">
+      <header class="back-header">
+        <p class="back-eyebrow">Zakaj izbrati HerbaGallus?</p>
+        <h3 class="back-title">Naravno pridelano.<br>Kakovost na prvem mestu.</h3>
+      </header>
+
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="benefit-icon">🌿</div>
+          <div class="benefit-content">
+            <h4>Gojeno na prostem &amp; Bio sestavine</h4>
+            <p>Konoplja, gojena pod naravnim soncem, hladno stiskano bio olivno olje ter lososovo olje za živali, brez umetnih dodatkov.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">🔬</div>
+          <div class="benefit-content">
+            <h4>Laboratorijsko testirano</h4>
+            <p>Zagotovljena vsebnost 6–9 % naravnega CBD, vsebnost THC pa ne presega zakonske meje 0,3 %.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">📦</div>
+          <div class="benefit-content">
+            <h4>Zanesljiva GLS dostava</h4>
+            <p>Paket prejmete v 1–2 dneh na dom ali paketomat. Možno plačilo po povzetju (z gotovino ali kartico).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-order-card">
+        <div class="qr-frame">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fherbagallus.com%2F%3Fref%3DDOMA15&color=17382c&bgcolor=ffffff"
+            alt="QR koda za naročilo s kodo DOMA15"
+          >
+        </div>
+        <div class="qr-order-text">
+          <span class="qr-badge">Skeniraj s kamero</span>
+          <h4 class="qr-heading">Prihrani 15 % takoj</h4>
+          <p class="qr-instructions">
+            Skenirajte QR kodo z vašim telefonom — koda <strong>DOMA15</strong> se avtomatsko upošteva v košarici!
+          </p>
+          <span class="web-link">herbagallus.com</span>
+        </div>
+      </div>
+
+      <footer class="legal-footer">
+        Izdelki iz industrijske konoplje so skladni z EU zakonodajo. Namenjeno osebam, starejšim od 18 let.<br>
+        Prideluje in proizvaja: Herba Gallus, Stanislav Bregar s.p., Prvomajska cesta 11, 8310 Šentjernej · herbagallus@gmail.com
+      </footer>
+    </article>
+  </div> <!-- /#option-c -->
+
   <script>
     function setVariant(v) {
-      const val = (v === 'a') ? 'a' : 'b';
+      const val = (v === 'a' || v === 'b' || v === 'c') ? v : 'c';
       document.body.setAttribute('data-variant', val);
       document.getElementById('btn-var-a').classList.toggle('active', val === 'a');
       document.getElementById('btn-var-b').classList.toggle('active', val === 'b');
+      document.getElementById('btn-var-c').classList.toggle('active', val === 'c');
       try {
         const url = new URL(window.location.href);
         url.searchParams.set('v', val);
@@ -1278,8 +1493,8 @@
     }
     (function initVariant() {
       const params = new URLSearchParams(window.location.search);
-      const v = (params.get('v') || 'b').toLowerCase();
-      setVariant(v === 'a' ? 'a' : 'b');
+      const v = (params.get('v') || 'c').toLowerCase();
+      setVariant(v);
     })();
   </script>
 
