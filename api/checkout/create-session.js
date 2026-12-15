@@ -68,7 +68,7 @@ export default async function handler(request, response) {
       0
     );
     const shippingCents = calculateShipping({
-      country: serverConfig.businessCountry,
+      country: parsed.data.country || serverConfig.businessCountry,
       subtotalCents,
     });
     const referralCode = normalizeReferralCode(parsed.data.referralCode || "");

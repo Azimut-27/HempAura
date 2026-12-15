@@ -27,7 +27,13 @@ export class StripePaymentProvider extends PaymentProvider {
       customer_email: orderDraft.customerEmail || undefined,
       phone_number_collection: { enabled: true },
       billing_address_collection: "required",
-      shipping_address_collection: { allowed_countries: ["SI"] },
+      shipping_address_collection: {
+        allowed_countries: [
+          "SI", "HR", "AT", "DE", "IT", "HU", "CZ", "SK", "PL", "NL",
+          "BE", "FR", "ES", "PT", "DK", "SE", "FI", "IE", "LU", "RO",
+          "BG", "GR", "CH", "EE", "LV", "LT", "CY", "MT",
+        ],
+      },
       line_items: orderDraft.items.map((item) => ({
         quantity: item.quantity,
         price_data: {

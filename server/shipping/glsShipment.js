@@ -72,8 +72,8 @@ export function getDeliveryAddress(order) {
     address.country,
     "Delivery country"
   ).toUpperCase();
-  if (country !== "SI") {
-    throw new Error("Only Slovenian GLS deliveries are enabled.");
+  if (!/^[A-Z]{2}$/.test(country)) {
+    throw new Error("Invalid delivery country ISO code for GLS.");
   }
 
   return {

@@ -130,11 +130,19 @@ export default async function handler(request, response) {
     return;
   }
 
-  // Validate postal code for Slovenia
+  const country = String(shippingAddress.country || "SI").trim().toUpperCase();
+
+  // Validate postal code (strict 4 digits for Slovenia, international format for outside SI)
   const postalCode = shippingAddress.postalCode.trim();
-  if (!/^\d{4}$/.test(postalCode)) {
+  if (country === "SI" && !/^\d{4}$/.test(postalCode)) {
     sendJson(response, 400, {
       message: "Vnesite veljavno 4-mestno poštno številko v Sloveniji (npr. 1000).",
+    });
+    return;
+  }
+  if (country !== "SI" && !/^[A-Za-z0-9\s-]{3,12}$/.test(postalCode)) {
+    sendJson(response, 400, {
+      message: "Vnesite veljavno poštno številko za izbrano državo.",
     });
     return;
   }
@@ -165,7 +173,7 @@ export default async function handler(request, response) {
     );
 
     const shippingCents = calculateShipping({
-      country: "SI",
+      country,
       subtotalCents,
     });
 
@@ -209,7 +217,7 @@ export default async function handler(request, response) {
       line2: (shippingAddress.line2 || "").trim(),
       postal_code: postalCode,
       city: shippingAddress.city.trim(),
-      country: "SI",
+      country,
       phone: customer.phone.trim(),
       notes: (notes || "").trim(),
     };
@@ -220,7 +228,7 @@ export default async function handler(request, response) {
       line2: (shippingAddress.line2 || "").trim(),
       postal_code: postalCode,
       city: shippingAddress.city.trim(),
-      country: "SI",
+      country,
       phone: customer.phone.trim(),
     };
 
@@ -273,11 +281,15 @@ export default async function handler(request, response) {
     // Format strings for email notification
     const formattedAddress = `${shippingAddressJson.line1}${
       shippingAddressJson.line2 ? `, ${shippingAddressJson.line2}` : ""
-    }, ${shippingAddressJson.postal_code} ${shippingAddressJson.city}`;
+    }, ${shippingAddressJson.postal_code} ${shippingAddressJson.city}${
+      country !== "SI" ? `, ${country}` : ""
+    }`;
     const formattedShipping =
       shippingCents === 0
         ? "Brezplačna dostava (GLS)"
-        : `${(shippingCents / 100).toFixed(2).replace(".", ",")} € (GLS)`;
+        : `${(shippingCents / 100).toFixed(2).replace(".", ",")} € (${
+            country === "SI" ? "GLS" : `GLS EU · ${country}`
+          })`;
     const formattedTotal = `${(totalCents / 100).toFixed(2).replace(".", ",")} €`;
 
     let xmoneyData = null;
@@ -295,7 +307,7 @@ export default async function handler(request, response) {
             identifier: customer.email,
             firstName,
             lastName,
-            country: "SI",
+            country,
             city: shippingAddress.city || "Ljubljana",
             email: customer.email,
           },

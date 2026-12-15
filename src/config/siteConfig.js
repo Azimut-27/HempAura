@@ -26,6 +26,8 @@ const shippingSiStandardCents =
   import.meta.env.VITE_SHIPPING_SI_STANDARD_CENTS || "390";
 const shippingSiFreeThresholdCents =
   import.meta.env.VITE_SHIPPING_SI_FREE_THRESHOLD_CENTS || "5000";
+const shippingIntlStandardCents =
+  import.meta.env.VITE_SHIPPING_INTL_STANDARD_CENTS || "550";
 const shippingSiDeliveryEstimate =
   import.meta.env.VITE_SHIPPING_SI_DELIVERY_ESTIMATE ||
   "predvidoma 1–3 delovne dni";
@@ -70,7 +72,41 @@ export const siteConfig = {
   paymentsEnabled:
     import.meta.env.VITE_PAYMENTS_ENABLED === "true" &&
     publicLegalConfigurationComplete,
-  supportedCountries: ["SI"],
+  supportedCountries: [
+    "SI", "HR", "AT", "DE", "IT", "HU", "CZ", "SK", "PL", "NL",
+    "BE", "FR", "ES", "PT", "DK", "SE", "FI", "IE", "LU", "RO",
+    "BG", "GR", "CH", "EE", "LV", "LT", "CY", "MT",
+  ],
+  shippingCountries: [
+    { code: "SI", name: "Slovenija" },
+    { code: "HR", name: "Hrvaška (Croatia)" },
+    { code: "AT", name: "Avstrija (Austria)" },
+    { code: "DE", name: "Nemčija (Germany)" },
+    { code: "IT", name: "Italija (Italy)" },
+    { code: "HU", name: "Madžarska (Hungary)" },
+    { code: "CZ", name: "Češka (Czechia)" },
+    { code: "SK", name: "Slovaška (Slovakia)" },
+    { code: "PL", name: "Poljska (Poland)" },
+    { code: "CH", name: "Švica (Switzerland)" },
+    { code: "NL", name: "Nizozemska (Netherlands)" },
+    { code: "BE", name: "Belgija (Belgium)" },
+    { code: "FR", name: "Francija (France)" },
+    { code: "ES", name: "Španija (Spain)" },
+    { code: "PT", name: "Portugalska (Portugal)" },
+    { code: "DK", name: "Danska (Denmark)" },
+    { code: "SE", name: "Švedska (Sweden)" },
+    { code: "FI", name: "Finska (Finland)" },
+    { code: "IE", name: "Irska (Ireland)" },
+    { code: "LU", name: "Luksemburg (Luxembourg)" },
+    { code: "RO", name: "Romunija (Romania)" },
+    { code: "BG", name: "Bolgarija (Bulgaria)" },
+    { code: "GR", name: "Grčija (Greece)" },
+    { code: "EE", name: "Estonija (Estonia)" },
+    { code: "LV", name: "Latvija (Latvia)" },
+    { code: "LT", name: "Litva (Lithuania)" },
+    { code: "CY", name: "Ciper (Cyprus)" },
+    { code: "MT", name: "Malta" },
+  ],
   announcement: {
     enabled: false,
     text: "",
@@ -88,6 +124,11 @@ export const siteConfig = {
     )
       ? Number.parseInt(shippingSiFreeThresholdCents, 10)
       : 5000,
+    intlStandardCents: Number.isFinite(
+      Number.parseInt(shippingIntlStandardCents, 10)
+    )
+      ? Number.parseInt(shippingIntlStandardCents, 10)
+      : 550,
     deliveryEstimate: shippingSiDeliveryEstimate,
     returnPeriodDays: 14,
   },

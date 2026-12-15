@@ -125,6 +125,7 @@ export const serverConfig = {
   shipping: {
     siStandardCents: integerEnv("SHIPPING_SI_STANDARD_CENTS", 390),
     siFreeThresholdCents: integerEnv("SHIPPING_SI_FREE_THRESHOLD_CENTS", 5000),
+    intlStandardCents: integerEnv("SHIPPING_INTL_STANDARD_CENTS", 550),
     siMinDays: integerEnv("SHIPPING_SI_MIN_DAYS", 1),
     siMaxDays: integerEnv("SHIPPING_SI_MAX_DAYS", 3),
   },

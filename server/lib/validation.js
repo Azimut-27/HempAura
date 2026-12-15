@@ -61,6 +61,13 @@ export const checkoutSchema = z
       .regex(/^[A-Z0-9][A-Z0-9_-]{2,31}$/)
       .optional(),
     language: z.enum(["sl", "en", "de"]).optional().default("sl"),
+    country: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{2}$/, "Neveljavna koda države.")
+      .optional()
+      .default("SI"),
   })
   .strict();
 
@@ -96,9 +103,14 @@ export const directOrderSchema = z
         name: z.string().trim().min(2).max(120).optional(),
         line1: z.string().trim().min(3).max(160),
         line2: z.string().trim().max(160).optional().default(""),
-        postalCode: z.string().trim().min(4).max(10),
+        postalCode: z.string().trim().min(3).max(12),
         city: z.string().trim().min(2).max(100),
-        country: z.literal("SI").default("SI"),
+        country: z
+          .string()
+          .trim()
+          .toUpperCase()
+          .regex(/^[A-Z]{2}$/, "Izberite veljavno državo dostave.")
+          .default("SI"),
       })
       .strict(),
     notes: z.string().trim().max(500).optional().default(""),

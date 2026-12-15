@@ -50,6 +50,7 @@ export default function CartPage() {
     line2: "",
     postalCode: "",
     city: "",
+    country: "SI",
     notes: "",
     paymentMethod: "cod", // "cod" | "proforma"
   });
@@ -92,7 +93,17 @@ export default function CartPage() {
       ? referralPreview.data.discountCents
       : 0;
 
-  const estimatedTotalCents = Math.max(0, totals.totalCents - referralDiscountCents);
+  const isSlovenia = formData.country === "SI";
+  const selectedCountryName =
+    siteConfig.shippingCountries.find((c) => c.code === formData.country)?.name ||
+    formData.country;
+  const activeShippingCents = isSlovenia
+    ? totals.shippingCents
+    : siteConfig.shipping.intlStandardCents;
+  const estimatedTotalCents = Math.max(
+    0,
+    totals.subtotalCents - referralDiscountCents + (activeShippingCents ?? 0)
+  );
 
   function applyPromoCode(event) {
     event.preventDefault();
@@ -150,8 +161,13 @@ export default function CartPage() {
     } else if (!/\d+/.test(formData.line1)) {
       errors.line1 = "Naslov mora vsebovati tudi hišno številko (npr. Slovenska cesta 15).";
     }
-    if (!formData.postalCode.trim() || !/^\d{4}$/.test(formData.postalCode.trim())) {
-      errors.postalCode = "Vnesite 4-mestno poštno številko (npr. 1000).";
+    const trimmedPostal = formData.postalCode.trim();
+    if (formData.country === "SI") {
+      if (!trimmedPostal || !/^\d{4}$/.test(trimmedPostal)) {
+        errors.postalCode = "Vnesite 4-mestno poštno številko (npr. 1000).";
+      }
+    } else if (!trimmedPostal || !/^[A-Za-z0-9\s-]{3,12}$/.test(trimmedPostal)) {
+      errors.postalCode = "Vnesite veljavno poštno številko za izbrano državo.";
     }
     if (!formData.city.trim() || formData.city.trim().length < 2) {
       errors.city = "Vnesite kraj oz. mesto.";
@@ -187,7 +203,7 @@ export default function CartPage() {
           line2: formData.line2.trim(),
           postalCode: formData.postalCode.trim(),
           city: formData.city.trim(),
-          country: "SI",
+          country: formData.country,
         },
         notes: formData.notes.trim(),
         referralCode: referralCode || undefined,
@@ -335,14 +351,37 @@ export default function CartPage() {
                   <div className="border-b border-forest/10 pb-4">
                     <h2 className="font-display text-2xl font-semibold text-forest flex items-center gap-2">
                       <Truck size={22} className="text-gold" />
-                      <span>1. Podatki za dostavo (GLS Slovenija)</span>
+                      <span>1. Podatki za dostavo (GLS)</span>
                     </h2>
                     <p className="mt-1 text-xs text-forest/65">
-                      Vnesite naslov v Sloveniji, kamor vam kurir GLS dostavi paket.
+                      Slovenija: {formatPrice(siteConfig.shipping.standardCents)} (brezplačno nad {formatPrice(siteConfig.shipping.freeThresholdCents)}) · Izven Slovenije (EU): {formatPrice(siteConfig.shipping.intlStandardCents)}.
                     </p>
                   </div>
 
                   <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
+                    {/* Država dostave */}
+                    <div>
+                      <label
+                        className="block text-xs font-bold uppercase tracking-wider text-forest/75"
+                        htmlFor="shipping-country"
+                      >
+                        Država dostave *
+                      </label>
+                      <select
+                        id="shipping-country"
+                        value={formData.country}
+                        onChange={(e) => handleFieldChange("country", e.target.value)}
+                        className="mt-1.5 min-h-11 w-full rounded-xl border border-forest/20 bg-white px-3.5 text-sm font-medium text-forest outline-none focus:border-forest transition-colors"
+                      >
+                        {siteConfig.shippingCountries.map((countryOption) => (
+                          <option key={countryOption.code} value={countryOption.code}>
+                            {countryOption.code === "SI"
+                              ? `${countryOption.name} — ${formatPrice(siteConfig.shipping.standardCents)} (brezplačno nad ${formatPrice(siteConfig.shipping.freeThresholdCents)})`
+                              : `${countryOption.name} — ${formatPrice(siteConfig.shipping.intlStandardCents)}`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                     {/* Ime in priimek */}
                     <div>
                       <label
@@ -490,8 +529,8 @@ export default function CartPage() {
                           type="text"
                           value={formData.postalCode}
                           onChange={(e) => handleFieldChange("postalCode", e.target.value)}
-                          placeholder="npr. 1000"
-                          maxLength={4}
+                          placeholder={isSlovenia ? "npr. 1000" : "npr. 1010 / 80331"}
+                          maxLength={isSlovenia ? 4 : 12}
                           className={`mt-1.5 min-h-11 w-full rounded-xl border px-3.5 text-sm font-medium text-forest outline-none transition-colors ${
                             formErrors.postalCode
                               ? "border-red-500 bg-red-50/20"
@@ -698,21 +737,32 @@ export default function CartPage() {
                     <div className="flex justify-between text-porcelain/85">
                       <dt className="flex items-center gap-1.5">
                         <Truck size={15} className="text-gold" />
-                        <span>Dostava (GLS Slovenija)</span>
+                        <span>
+                          {isSlovenia
+                            ? "Dostava (GLS Slovenija)"
+                            : `Dostava (${selectedCountryName})`}
+                        </span>
                       </dt>
                       <dd className="font-semibold">
-                        {totals.shippingCents === 0 ? (
+                        {activeShippingCents === 0 ? (
                           <span className="text-gold">Brezplačna dostava</span>
                         ) : (
-                          formatPrice(totals.shippingCents)
+                          formatPrice(activeShippingCents)
                         )}
                       </dd>
                     </div>
 
-                    {totals.subtotalCents < 5000 && (
+                    {isSlovenia ? (
+                      totals.subtotalCents < siteConfig.shipping.freeThresholdCents && (
+                        <p className="text-[11px] text-porcelain/65">
+                          💡 Naročite še za {formatPrice(siteConfig.shipping.freeThresholdCents - totals.subtotalCents)} in prejmete{" "}
+                          <strong className="text-gold">brezplačno dostavo</strong> v Sloveniji!
+                        </p>
+                      )
+                    ) : (
                       <p className="text-[11px] text-porcelain/65">
-                        💡 Naročite še za {formatPrice(5000 - totals.subtotalCents)} in prejmete{" "}
-                        <strong className="text-gold">brezplačno dostavo</strong>!
+                        🌍 Mednarodna dostava izven Slovenije: fiksno{" "}
+                        <strong className="text-gold">{formatPrice(siteConfig.shipping.intlStandardCents)}</strong>.
                       </p>
                     )}
 
