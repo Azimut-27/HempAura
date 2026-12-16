@@ -16,8 +16,8 @@ export default function FaqPage() {
   return (
     <>
       <Seo
-        title="Pogosta vprašanja"
-        description="Odgovori o izdelkih, laboratorijskih poročilih, naročilih in odgovorni uporabi HerbaGallus."
+        title="Pogosta vprašanja o CBD"
+        description="Odgovori o CBD izdelkih HerbaGallus, polnem spektru, zakonitosti v Sloveniji in EU, laboratorijskih poročilih, CBD olju za živali ter GLS dostavi."
         path="/faq"
         jsonLd={jsonLd}
       />
