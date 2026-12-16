@@ -576,12 +576,16 @@
     <section class="card">
       <div class="card-top">
         <div>
-          <h2 class="card-title">1. CBD Oil for Pets 5% (Salmon Oil · External Use) — 10 ml Dropper Bottle Wrap</h2>
+          <h2 class="card-title">1. CBD Oil for Pets 5% / 2% (Salmon Oil · External Use) — 10 ml Dropper Bottle Wrap</h2>
           <p class="card-sub">
-            Matches your existing <strong>HerbaGallus CBD Oil 5%</strong> bottle with <strong>FOR PETS</strong>, refined gold <strong>dog &amp; cat illustration</strong>, <strong>93.4% cold-pressed salmon oil (Omega-3 &amp; 6)</strong>, exact official stacked logo &amp; gold hemp stalk, plus <strong>FOR EXTERNAL USE ONLY</strong> (no dosing claims) &amp; writable LOT/EXP box.
+            Matches your existing <strong>HerbaGallus CBD Oil</strong> bottle with <strong>FOR PETS</strong>, refined gold <strong>dog &amp; cat illustration</strong>, <strong>cold-pressed salmon oil (Omega-3 &amp; 6)</strong>, exact official stacked logo &amp; gold hemp stalk, plus <strong>FOR EXTERNAL USE ONLY</strong> &amp; LOT/EXP box. Switch between <strong>5% (500 mg · LOT 1220262)</strong> and <strong>2% (200 mg · LOT 1220269)</strong> below.
           </p>
         </div>
         <div class="controls">
+          <select id="petStrength" class="size-select" onchange="setPetStrength(this.value)">
+            <option value="5" selected>🐾 5% · 500 mg (Serija 1220262)</option>
+            <option value="2">🐾 2% · 200 mg (Serija 1220269)</option>
+          </select>
           <select id="petPreset" class="size-select" onchange="applyPreset('pet')">
             <option value="75x32" selected>75 × 32 mm (Standard 10 ml DIN18)</option>
             <option value="75x35">75 × 35 mm (Tall 10 ml wrap)</option>
@@ -597,8 +601,8 @@
             Serija <input type="text" id="petBatch" value="1220262" style="width:74px;" oninput="renderAll()" />
             · Rok <input type="text" id="petExp" value="15.10.2028" style="width:82px;" oninput="renderAll()" />
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-300dpi.png`)">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-pet', `herbagallus-label-cbd-for-pets-salmon-${getPetStrength().pct}pct-${currentLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('pet', `herbagallus-label-cbd-for-pets-salmon-${getPetStrength().pct}pct-${currentLang}-vector.svg`)">📐 SVG</button>
           <button class="ghost-btn" onclick="printFullA4Sheet('pet')">🖨️ Full A4 Sheet</button>
         </div>
       </div>
@@ -713,12 +717,16 @@
     <section class="card">
       <div class="card-top">
         <div>
-          <h2 class="card-title">4. CBD olje 5 % z eteričnim oljem janeža — Deklaracijska nalepka (6 slogov)</h2>
+          <h2 class="card-title">4. CBD olje 5 % / 2 % z eteričnim oljem janeža — Deklaracijska nalepka (6 slogov)</h2>
           <p class="card-sub">
             Compare all <strong>6 HerbaGallus designs</strong> (5 designs matched 1:1 to your official drops palette + your original Classic White PDF) — all featuring <em>Prideluje in proizvaja: Herba Gallus</em>. Click any tile below to preview it on the carton or download PNG/SVG directly.
           </p>
         </div>
         <div class="controls">
+          <select id="aniseStrength" class="size-select" onchange="setAniseStrength(this.value)">
+            <option value="5" selected>5 % · 500 mg (Serija 1220261)</option>
+            <option value="2">2 % · 200 mg (Serija 1220269)</option>
+          </select>
           <select id="aniseStyleSelect" class="size-select" onchange="setAniseStyle(this.value)">
             <option value="opt1" selected>1. Text-Focused Two-Tone (No Logo)</option>
             <option value="opt2">2. Signature Crest Two-Tone (With Logo)</option>
@@ -743,8 +751,8 @@
             Serija <input type="text" id="aniseBatch" value="1220261" style="width:74px;" oninput="renderAll()" />
             · Rok <input type="text" id="aniseExp" value="01.07.2028" style="width:82px;" oninput="renderAll()" />
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-anise', `herbagallus-label-cbd-${getAniseStrength().pct}pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('anise', `herbagallus-label-cbd-${getAniseStrength().pct}pct-janez-${aniseStyle}-${getSize('anise').w}x${getSize('anise').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
           <button class="gold-btn" onclick="printFullA4Sheet('anise')">🖨️ Full A4 Sheet (40×)</button>
         </div>
       </div>
@@ -864,6 +872,10 @@
           </p>
         </div>
         <div class="controls">
+          <select id="boxStripStrength" class="size-select" onchange="setAniseStrength(this.value)">
+            <option value="5" selected>5 % · 500 mg (Serija 1220261)</option>
+            <option value="2">2 % · 200 mg (Serija 1220269)</option>
+          </select>
           <select id="boxStripStyle" class="size-select" onchange="renderAll()">
             <option value="boxTwin" selected>A. Box Twin (Gold Stalk &amp; 5% Pill · No Crest)</option>
             <option value="boxCrest">B. Box Twin With Crest Logo (Full Front Match)</option>
@@ -885,8 +897,8 @@
             Serija <input type="text" id="boxStripBatch" value="1220261" style="width:74px;" oninput="renderAll()" />
             · Rok <input type="text" id="boxStripExp" value="01.07.2028" style="width:82px;" oninput="renderAll()" />
           </span>
-          <button class="gold-btn" onclick="downloadLabel('cv-box-strip', `herbagallus-external-box-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
-          <button class="ghost-btn" onclick="downloadSvg('boxStrip', `herbagallus-external-box-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
+          <button class="gold-btn" onclick="downloadLabel('cv-box-strip', `herbagallus-external-box-${getAniseStrength().pct}pct-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
+          <button class="ghost-btn" onclick="downloadSvg('boxStrip', `herbagallus-external-box-${getAniseStrength().pct}pct-${document.getElementById('boxStripStyle').value}-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-vector.svg`)">📐 SVG</button>
           <button class="gold-btn" onclick="printFullA4Sheet('boxStrip')">🖨️ Full A4 Sheet (30×)</button>
         </div>
       </div>
@@ -899,8 +911,8 @@
           <span class="stage-tag" id="boxstrip-white-tag">Basic White Print (Easy Print) · 25 × 50 mm</span>
           <canvas id="cv-box-strip-white" style="max-height:480px;cursor:pointer;" title="Click to preview on carton" onclick="document.getElementById('boxStripStyle').value='boxWhite'; renderAll();"></canvas>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center;">
-            <button class="mini-btn primary" onclick="downloadLabel('cv-box-strip-white', `herbagallus-external-box-white-basic-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
-            <button class="mini-btn" onclick="downloadSvg('boxStrip', `herbagallus-external-box-white-basic-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-vector.svg`, 'cv-box-strip-white')">📐 SVG</button>
+            <button class="mini-btn primary" onclick="downloadLabel('cv-box-strip-white', `herbagallus-external-box-${getAniseStrength().pct}pct-white-basic-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-300dpi.png`)">⬇️ PNG</button>
+            <button class="mini-btn" onclick="downloadSvg('boxStrip', `herbagallus-external-box-${getAniseStrength().pct}pct-white-basic-${getSize('boxStrip').w}x${getSize('boxStrip').h}mm-${aniseLang}-vector.svg`, 'cv-box-strip-white')">📐 SVG</button>
             <button class="mini-btn primary" onclick="printFullA4Sheet('boxStripWhite')">🖨️ Full A4 (30×)</button>
           </div>
         </div>
@@ -1463,11 +1475,67 @@
       return { c, ctx, trimX, trimY, trimW, trimH, bleedPx, totalW, totalH, wMm, hMm, padMm };
     }
 
+    const PET_STRENGTHS = {
+      '5': { pct: '5', mg: 500, salmonEn: '93.4%', salmonSl: '93,4 %', batch: '1220262' },
+      '2': { pct: '2', mg: 200, salmonEn: '97.4%', salmonSl: '97,4 %', batch: '1220269' }
+    };
+
+    function getPetStrength() {
+      const key = document.getElementById('petStrength')?.value || '5';
+      return PET_STRENGTHS[key] || PET_STRENGTHS['5'];
+    }
+
+    function setPetStrength(key) {
+      const s = PET_STRENGTHS[key] || PET_STRENGTHS['5'];
+      const sel = document.getElementById('petStrength');
+      const bInput = document.getElementById('petBatch');
+      if (sel) sel.value = s.pct;
+      if (bInput) bInput.value = s.batch;
+      renderAll();
+    }
+
+    const ANISE_STRENGTHS = {
+      '5': { pct: '5', mg: 500, batch: '1220261' },
+      '2': { pct: '2', mg: 200, batch: '1220269' }
+    };
+
+    function getAniseStrength() {
+      const key = document.getElementById('aniseStrength')?.value || document.getElementById('boxStripStrength')?.value || '5';
+      return ANISE_STRENGTHS[key] || ANISE_STRENGTHS['5'];
+    }
+
+    function setAniseStrength(key) {
+      const s = ANISE_STRENGTHS[key] || ANISE_STRENGTHS['5'];
+      const aSel = document.getElementById('aniseStrength');
+      const bSel = document.getElementById('boxStripStrength');
+      const aBatch = document.getElementById('aniseBatch');
+      const bBatch = document.getElementById('boxStripBatch');
+      if (aSel) aSel.value = s.pct;
+      if (bSel) bSel.value = s.pct;
+      if (aBatch) aBatch.value = s.batch;
+      if (bBatch) bBatch.value = s.batch;
+      renderAll();
+    }
+
+    function getAniseLocale() {
+      const base = LABELS_I18N[aniseLang].anise;
+      const st = getAniseStrength();
+      if (st.pct === '5') return base;
+      const isSl = aniseLang === 'sl';
+      return {
+        ...base,
+        title: isSl ? `CBD OLJE ${st.pct} %` : `CBD OIL ${st.pct}%`,
+        spec1Top: isSl ? `${st.pct} % CBD` : `${st.pct}% CBD`,
+        spec1Sub: `${st.mg} mg / 10 ml`
+      };
+    }
+
     // =========================================================================
-    // 1. CBD OIL FOR PETS 5% — 10 ML WRAP-AROUND BOTTLE LABEL
+    // 1. CBD OIL FOR PETS 5% / 2% — 10 ML WRAP-AROUND BOTTLE LABEL
     //    Exact 1:1 twin of EMBALAŽA KAPLJICE ENGLISH.png
     // =========================================================================
     function renderPetLabel(showBleed) {
+      const petSt = getPetStrength();
       const { w, h } = getSize('pet');
       const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setupCanvas('cv-pet', w, h, showBleed);
 
@@ -1527,7 +1595,14 @@
         ctx.drawImage(markImg, cx - logoW / 2, trimY + trimH * 0.042, logoW, logoH);
       }
 
-      const L = LABELS_I18N[currentLang].pet;
+      const basePetL = LABELS_I18N[currentLang].pet;
+      const L = petSt.pct === '5' ? basePetL : {
+        ...basePetL,
+        spec2: `${petSt.mg}MG CBD`,
+        ingBody: currentLang === 'sl'
+          ? `Hladno stiskano lososovo olje (${petSt.salmonSl}, Omega-3 & 6), izvleček konoplje Cannabis sativa L. (${petSt.mg} mg CBD). Naravno, brez GSO. THC\u00A0<\u00A00,2 %.`
+          : `Cold-pressed salmon oil (${petSt.salmonEn}, Omega-3 & 6), Cannabis sativa L. extract (${petSt.mg} mg CBD). Full spectrum, natural, GMO free. THC\u00A0<\u00A00.2%.`
+      };
 
       // Left-aligned Product Title: CBD OIL / CBD OLJE + FOR PETS / ZA ŽIVALI + refined gold Dog & Cat emblem
       ctx.textAlign = 'left';
@@ -1576,7 +1651,7 @@
       ctx.fillStyle = COLORS.cream;
       ctx.font = `700 ${Math.round(bH * 0.70)}px "Montserrat", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('5%', fx + bW / 2, bY + bH * 0.75);
+      ctx.fillText(`${petSt.pct}%`, fx + bW / 2, bY + bH * 0.75);
 
       // Lower Green Band — Left-aligned crisp white specs (exact match to official bottle!)
       ctx.textAlign = 'left';
@@ -2456,7 +2531,8 @@
       const { w, h } = getSize('anise');
       const setup = setupCanvas(canvasId, w, h, showBleed);
       const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setup;
-      const L = LABELS_I18N[aniseLang].anise;
+      const L = getAniseLocale();
+      const anSt = getAniseStrength();
       const batchVal = (document.getElementById('aniseBatch')?.value || '1220261').trim();
       const expVal = (document.getElementById('aniseExp')?.value || '01.07.2028').trim();
 
@@ -3079,11 +3155,11 @@
         ctx.font = `700 ${brandSize}px "Cormorant Garamond", Georgia, serif`;
         ctx.fillText('HerbaGallus', cx, trimY + trimH * 0.145);
 
-        // 2. Bold Black "CBD olje 5 %"
+        // 2. Bold Black "CBD olje 5 % / 2 %"
         const titleSize = Math.round(Math.min(trimH * 0.078, contentW * 0.135));
         ctx.fillStyle = '#0a0a0a';
         ctx.font = `700 ${titleSize}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText(isSl ? 'CBD olje 5 %' : 'CBD Oil 5%', cx, trimY + trimH * 0.236);
+        ctx.fillText(isSl ? `CBD olje ${anSt.pct} %` : `CBD Oil ${anSt.pct}%`, cx, trimY + trimH * 0.236);
 
         // 3. Italic Forest-Green "z eteričnim oljem janeža"
         const subSize = Math.round(Math.min(trimH * 0.048, contentW * 0.075));
@@ -3097,10 +3173,10 @@
         ctx.font = `500 ${ingSize}px "Plus Jakarta Sans", sans-serif`;
         const ingEndY = drawWrapped(ctx, L.ingLabel + L.ingBody, cx, trimY + trimH * 0.358, contentW, ingSize * 1.32, 'center');
 
-        // 5. Inline "CBD: 5 % (500 mg / 10 ml)   THC: < 0,2 %"
+        // 5. Inline "CBD: X % (XXX mg / 10 ml)   THC: < 0,2 %"
         const cbdLine = isSl
-          ? 'CBD: 5 % (500 mg / 10 ml)    THC: < 0,2 %'
-          : 'CBD: 5% (500 mg / 10 ml)    THC: < 0.2%';
+          ? `CBD: ${anSt.pct} % (${anSt.mg} mg / 10 ml)    THC: < 0,2 %`
+          : `CBD: ${anSt.pct}% (${anSt.mg} mg / 10 ml)    THC: < 0.2%`;
         let cbdFont = Math.round(Math.min(trimH * 0.039, contentW * 0.048));
         ctx.font = `700 ${cbdFont}px "Plus Jakarta Sans", sans-serif`;
         while (ctx.measureText(cbdLine).width > contentW && cbdFont > 8.5) {
@@ -3291,7 +3367,8 @@
     function renderBoxStripToCanvas(canvasId, style, showBleed) {
       const { w, h } = getSize('boxStrip');
       const { c, ctx, trimX, trimY, trimW, trimH, bleedPx } = setupCanvas(canvasId, w, h, showBleed);
-      const L = LABELS_I18N[aniseLang].anise;
+      const L = getAniseLocale();
+      const anSt = getAniseStrength();
       const isSl = aniseLang === 'sl';
       const batchVal = (document.getElementById('boxStripBatch')?.value || '1220261').trim();
       const expVal = (document.getElementById('boxStripExp')?.value || '01.07.2028').trim();
@@ -3373,8 +3450,8 @@
         ctx.textAlign = 'center';
         ctx.fillText('HerbaGallus', cx, trimY + trimH * 0.095);
 
-        // 2. Bold Black Title ("CBD olje 5 %")
-        const basicTitle = isSl ? 'CBD olje 5 %' : 'CBD oil 5%';
+        // 2. Bold Black Title ("CBD olje 5 % / 2 %")
+        const basicTitle = isSl ? `CBD olje ${anSt.pct} %` : `CBD oil ${anSt.pct}%`;
         let titleSz = Math.round(Math.min(trimH * 0.055, contentW * 0.16));
         ctx.fillStyle = '#0D0D0D';
         ctx.font = `800 ${titleSz}px "Plus Jakarta Sans", sans-serif`;
@@ -3410,7 +3487,7 @@
 
         // 5. CBD & THC lines
         const cbdY = ingEndY + trimH * 0.042;
-        const cbdVal = isSl ? '5 % (500 mg / 10 ml)' : '5% (500 mg / 10 ml)';
+        const cbdVal = isSl ? `${anSt.pct} % (${anSt.mg} mg / 10 ml)` : `${anSt.pct}% (${anSt.mg} mg / 10 ml)`;
         const thcVal = isSl ? '< 0,2 %' : '< 0.2%';
         drawCenteredBoldPrefixLine('CBD: ', cbdVal, cbdY, bodyF);
         const thcY = cbdY + trimH * 0.032;
@@ -3625,14 +3702,14 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = COLORS.cream;
         ctx.font = `700 ${Math.round(pillH * 0.56)}px "Montserrat", sans-serif`;
-        ctx.fillText('5 %', leftX + pillW / 2, pillY + pillH * 0.70);
+        ctx.fillText(`${anSt.pct} %`, leftX + pillW / 2, pillY + pillH * 0.70);
 
         ctx.textAlign = 'left';
         const pillMetaX = leftX + pillW + mm(1.4);
         const pillMetaFont = Math.round(Math.min(pillH * 0.34, contentW * 0.043));
         ctx.fillStyle = COLORS.green;
         ctx.font = `700 ${pillMetaFont}px "Montserrat", sans-serif`;
-        ctx.fillText('500 mg CBD', pillMetaX, pillY + pillH * 0.43);
+        ctx.fillText(`${anSt.mg} mg CBD`, pillMetaX, pillY + pillH * 0.43);
         ctx.fillStyle = COLORS.muted;
         ctx.font = `600 ${Math.round(pillMetaFont * 0.92)}px "Plus Jakarta Sans", sans-serif`;
         ctx.fillText(isSl ? '10 ml · polni spekter' : '10 ml · full spectrum', pillMetaX, pillY + pillH * 0.84);
@@ -3923,11 +4000,11 @@
       const an = getSize('anise');
       const bs = getSize('boxStrip');
       const list = [
-        ['cv-pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-300dpi.png`],
+        ['cv-pet', `herbagallus-label-cbd-for-pets-salmon-${getPetStrength().pct}pct-${currentLang}-300dpi.png`],
         ['cv-pr-front', `herbagallus-label-prerolls-front-${prF.w}x${prF.h}mm-${currentLang}-300dpi.png`],
         ['cv-pr-back', `herbagallus-label-prerolls-back-${prB.w}x${prB.h}mm-${currentLang}-300dpi.png`],
-        ['cv-anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${an.w}x${an.h}mm-${aniseLang}-300dpi.png`],
-        ['cv-box-strip', `herbagallus-external-box-${bs.w}x${bs.h}mm-${aniseLang}-300dpi.png`]
+        ['cv-anise', `herbagallus-label-cbd-${getAniseStrength().pct}pct-janez-${aniseStyle}-${an.w}x${an.h}mm-${aniseLang}-300dpi.png`],
+        ['cv-box-strip', `herbagallus-external-box-${getAniseStrength().pct}pct-${bs.w}x${bs.h}mm-${aniseLang}-300dpi.png`]
       ];
       list.forEach(([id, name], i) => setTimeout(() => downloadLabel(id, name), i * 350));
     }
@@ -3938,11 +4015,11 @@
       const an = getSize('anise');
       const bs = getSize('boxStrip');
       const list = [
-        ['pet', `herbagallus-label-cbd-for-pets-salmon-5pct-${currentLang}-vector.svg`],
+        ['pet', `herbagallus-label-cbd-for-pets-salmon-${getPetStrength().pct}pct-${currentLang}-vector.svg`],
         ['prFront', `herbagallus-label-prerolls-front-${prF.w}x${prF.h}mm-${currentLang}-vector.svg`],
         ['prBack', `herbagallus-label-prerolls-back-${prB.w}x${prB.h}mm-${currentLang}-vector.svg`],
-        ['anise', `herbagallus-label-cbd-5pct-janez-${aniseStyle}-${an.w}x${an.h}mm-${aniseLang}-vector.svg`],
-        ['boxStrip', `herbagallus-external-box-${bs.w}x${bs.h}mm-${aniseLang}-vector.svg`]
+        ['anise', `herbagallus-label-cbd-${getAniseStrength().pct}pct-janez-${aniseStyle}-${an.w}x${an.h}mm-${aniseLang}-vector.svg`],
+        ['boxStrip', `herbagallus-external-box-${getAniseStrength().pct}pct-${bs.w}x${bs.h}mm-${aniseLang}-vector.svg`]
       ];
       list.forEach(([kind, name], i) => setTimeout(() => downloadSvg(kind, name), i * 350));
     }
@@ -3988,10 +4065,10 @@
       const map = {
         prFront: { id: 'cv-pr-front', title: 'HerbaGallus CBD Pre-Rolls — Front' },
         prBack: { id: 'cv-pr-back', title: 'HerbaGallus CBD Pre-Rolls — Back Compliance Strip' },
-        anise: { id: 'cv-anise', title: `HerbaGallus CBD olje 5 % z janežem (${ANISE_STYLE_META[aniseStyle]?.label || aniseStyle})` },
-        boxStrip: { id: 'cv-box-strip', sizeKind: 'boxStrip', title: 'HerbaGallus External Box Packaging Strip' },
-        boxStripWhite: { id: 'cv-box-strip-white', sizeKind: 'boxStrip', title: 'HerbaGallus External Box Strip — Basic White Print' },
-        pet: { id: 'cv-pet', title: 'HerbaGallus CBD Oil for Pets 5%' }
+        anise: { id: 'cv-anise', title: `HerbaGallus CBD olje ${getAniseStrength().pct} % z janežem (${ANISE_STYLE_META[aniseStyle]?.label || aniseStyle})` },
+        boxStrip: { id: 'cv-box-strip', sizeKind: 'boxStrip', title: `HerbaGallus External Box Packaging Strip (${getAniseStrength().pct} %)` },
+        boxStripWhite: { id: 'cv-box-strip-white', sizeKind: 'boxStrip', title: `HerbaGallus External Box Strip — Basic White Print (${getAniseStrength().pct} %)` },
+        pet: { id: 'cv-pet', title: `HerbaGallus CBD Oil for Pets ${getPetStrength().pct}%` }
       };
       const entry = map[kind];
       if (!entry) return;
@@ -4063,7 +4140,7 @@
           <strong>Finish &amp; Stock:</strong> Matte Waterproof PP (10 ml Bottle) / Matte Uncoated or Matte Vinyl (Matte Black Pouch &amp; Box) · <strong>Bleed:</strong> ${showBleed ? '2 mm + crop marks' : 'None'} · Print at <strong>100% Actual Size</strong> (do not scale to fit).
         </div>
         <div class="ps-section">
-          <div class="ps-title">1. HerbaGallus CBD Oil for Pets 5% (Salmon Oil · External Use Only) — ${pet.w} × ${pet.h} mm</div>
+          <div class="ps-title">1. HerbaGallus CBD Oil for Pets ${getPetStrength().pct}% (Salmon Oil · External Use Only) — ${pet.w} × ${pet.h} mm</div>
           <div class="ps-row">
             <img src="${petUrl}" style="width:${pet.w + padMm}mm;height:${pet.h + padMm}mm;" />
             <img src="${petUrl}" style="width:${pet.w + padMm}mm;height:${pet.h + padMm}mm;" />
