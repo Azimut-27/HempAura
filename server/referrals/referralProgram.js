@@ -89,6 +89,7 @@ export const PROMOTIONAL_DISCOUNT_CODES = {
   AMBASADOR20: { percent: 20, description: "20% partnerski popust" },
   POPUST20: { percent: 20, description: "20% popust na celoten nakup" },
   HERBA20: { percent: 20, description: "20% HerbaGallus popust" },
+  SKRK: { percent: 20, description: "20% popust za člane Sindikata Krka (SKRK)" },
   SKRKA: { percent: 20, description: "20% popust na celoten nakup (SKRKA)" },
   SKNG: { percent: 20, description: "20% popust na celoten nakup (SKNG)" },
 
