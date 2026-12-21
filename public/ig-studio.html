@@ -902,6 +902,7 @@
   </div>
 
   <nav class="quick-nav" aria-label="Hitri skoki">
+    <a href="#bozic-story-danas" style="background:linear-gradient(135deg,rgba(243,225,172,0.34),rgba(212,175,55,0.28));border-color:#f3e1ac;color:#fffaf1;font-weight:800;">🎄 DANES: Božični Story -25 % (BOZIC25)</a>
     <a href="#cbd-ucinki-post" style="background:rgba(212,175,55,0.32);border-color:rgba(240,221,168,0.9);color:#fff8e6;font-weight:800;">💚 NOVO: Post "Zdravilni učinki CBD" (+ Story)</a>
     <a href="#cbd-benefits-carousel" style="background:rgba(212,175,55,0.22);border-color:rgba(240,221,168,0.75);color:#fff8e6;font-weight:700;">🌿 Karusel "Zakaj CBD?" (6 slajdov + Story)</a>
     <a href="/x-studio.html" style="background:rgba(29,155,240,0.18);border-color:rgba(29,155,240,0.55);color:#7dd3fc;">𝕏 Preklopi na X (Twitter) Studio →</a>
@@ -915,6 +916,48 @@
     <a href="#daily-stories">📅 8 Dnevnih Storyjev + 14-dnevni načrt</a>
     <a href="#feed-posts">📸 9 Feed objav (3×3)</a>
   </nav>
+
+  <!-- SECTION TODAY'S CHRISTMAS STORY: BOZIC25 (-25 %) "ZA TRENUTKE, KO POTREBUJETE SPROSTITEV." -->
+  <section class="section-wrap" id="bozic-story-danas">
+    <div class="ig-grid-banner">
+      <span class="ig-grid-label">🎄 DANAŠNJI STORY (1080 × 1920) · »Za trenutke, ko potrebujete sprostitev.« · -25 % BOZIC25</span>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <button class="dl-all-btn" onclick="downloadCanvas('story-bozic25-sprostitev', 'herbagallus-story-bozic25-sprostitev.png')">⬇️ Prenesi Story PNG (1080×1920)</button>
+        <a href="/ig-studio/story-bozic25-sprostitev.png" download="herbagallus-story-bozic25-sprostitev.png" style="text-decoration:none;background:rgba(255,250,241,0.1);border:1px solid rgba(240,221,168,0.5);color:#f3e1ac;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;">📱 Direkt PNG za telefon</a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:22px;align-items:start;">
+      <div class="story-card" style="margin:0;">
+        <div class="story-canvas-wrap"><canvas id="story-bozic25-sprostitev" width="1080" height="1920"></canvas></div>
+        <span class="story-label">🎄 Story · Božični popust -25 % (BOZIC25)</span>
+        <p class="story-tip">Na spodnji črtkani zlati okvir prilepi IG <strong>Link nalepko</strong>: <em>herbagallus.com/?ref=BOZIC25</em></p>
+        <button class="dl-btn" onclick="downloadCanvas('story-bozic25-sprostitev', 'herbagallus-story-bozic25-sprostitev.png')">⬇️ Prenesi Story (1080×1920)</button>
+      </div>
+
+      <div class="post-card" style="padding:22px;">
+        <div class="post-meta-top" style="margin-bottom:14px;">
+          <span class="post-num">📌 Navodila &amp; besedilo za današnjo objavo (IG + FB Story)</span>
+          <span class="post-dim">25 % popust do 31. 12.</span>
+        </div>
+
+        <div class="caption-box" style="margin-top:0;margin-bottom:14px;">
+          <div class="caption-header"><span>🔗 Povezava za IG Link nalepko (popust se vpiše sam!)</span><button class="copy-btn" onclick="copyCaption('bozic-story-link', this)">📋 Kopiraj</button></div>
+          <div class="caption-text" id="bozic-story-link">https://herbagallus.com/?ref=BOZIC25</div>
+        </div>
+
+        <div class="caption-box" style="margin-top:0;">
+          <div class="caption-header"><span>💬 Kratko besedilo (če deliš tudi na FB / WhatsApp)</span><button class="copy-btn" onclick="copyCaption('bozic-story-copy', this)">📋 Kopiraj</button></div>
+          <div class="caption-text" id="bozic-story-copy">Za trenutke, ko potrebujete sprostitev. 🌿✨
+
+Ob praznikih smo za vas pripravili 25 % božični popust na celotno kolekcijo slovenskih CBD izdelkov (kapljice 5 %, vršički White Heaven, Pre-Rolls in CBD olje za živali).
+
+🎄 V košarici vpiši kodo: BOZIC25 (velja do 31. 12.)
+👉 https://herbagallus.com/?ref=BOZIC25</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- SECTION NEW SINGLE POST + STORY: "ZDRAVILNI UČINKI CBD" -->
   <section class="section-wrap" id="cbd-ucinki-post">
@@ -2179,6 +2222,9 @@ Ste iz drugega konca Slovenije?
         markImg,
         stackedLogoImg
       });
+
+      // Render Today's Christmas Story (-25 % BOZIC25: "Za trenutke, ko potrebujete sprostitev.")
+      renderBozicStorySprostitev(prodOil, farm, markImg);
 
       // Cache refs for interactive CBD Učinki title toggle & render initial Post + Story
       window.__cbdUcinkiAssets = { prodOil, markImg };
@@ -7887,6 +7933,227 @@ Ste iz drugega konca Slovenije?
       }
     }
 
+    function renderBozicStorySprostitev(prodOil, farm, markImg) {
+      const c = document.getElementById('story-bozic25-sprostitev');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = 1080, H = 1920;
+
+      // Deep festive botanical emerald radial backdrop
+      const bg = ctx.createRadialGradient(W / 2, 760, 80, W / 2, H / 2, 1240);
+      bg.addColorStop(0, '#225241');
+      bg.addColorStop(0.55, '#133025');
+      bg.addColorStop(1, '#091711');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle farm texture wash at 8 %
+      if (farm && farm.rows) {
+        ctx.save();
+        ctx.globalAlpha = 0.08;
+        drawCover(ctx, farm.rows, 0, 0, W, H, 0.5);
+        ctx.restore();
+      }
+
+      // Warm golden bokeh glow behind product
+      const aura = ctx.createRadialGradient(W / 2, 920, 60, W / 2, 920, 520);
+      aura.addColorStop(0, 'rgba(240, 221, 168, 0.22)');
+      aura.addColorStop(1, 'rgba(240, 221, 168, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 360, W, 1100);
+
+      // Floating warm gold festive dust & subtle stars
+      for (let i = 0; i < 34; i++) {
+        const px = ((i * 197 + 73) % (W - 100)) + 50;
+        const py = ((i * 251 + 115) % (H - 220)) + 90;
+        const rad = 2 + (i % 4) * 1.4;
+        ctx.fillStyle = `rgba(243, 225, 172, ${0.14 + (i % 5) * 0.07})`;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Luxury hairline gold double frame
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.34)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 36, 40, W - 72, H - 80, 32);
+      ctx.stroke();
+
+      // Top Brand Header (safely below IG Story profile header at y ~ 125)
+      if (markImg) {
+        const mh = 76;
+        const mw = Math.round(mh * (markImg.width / markImg.height));
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.filter = 'brightness(0) invert(1) opacity(0.96)';
+        ctx.drawImage(markImg, W / 2 - mw / 2, 118, mw, mh);
+        ctx.restore();
+      }
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '700 44px "Playfair Display", Georgia, serif';
+      ctx.fillText('HerbaGallus', W / 2, 246);
+
+      // Holiday Eyebrow Pill
+      const pillText = '🎄  BOŽIČNA AKCIJA · VELJA DO 31. 12.';
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      const pillW = ctx.measureText(pillText).width + 54;
+      roundRect(ctx, W / 2 - pillW / 2, 276, pillW, 48, 24);
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.2)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(243, 225, 172, 0.65)';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.fillStyle = '#f5e4b5';
+      ctx.fillText(pillText, W / 2, 308);
+
+      // Main Hero Headline ("Za trenutke, ko / potrebujete sprostitev.")
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '700 74px "Playfair Display", Georgia, serif';
+      ctx.fillText('Za trenutke, ko', W / 2, 412);
+      ctx.fillStyle = '#f3e1ac';
+      ctx.font = 'italic 700 76px "Playfair Display", Georgia, serif';
+      ctx.fillText('potrebujete sprostitev.', W / 2, 496);
+
+      // Subheadline
+      ctx.fillStyle = '#cbe0d4';
+      ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('100 % slovenski CBD s sonca · Popolno praznično darilo', W / 2, 558);
+
+      // Hero Real Product Photo Card (900 x 620)
+      const imgX = 90, imgY = 602, imgW = 900, imgH = 620;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
+      ctx.shadowBlur = 42;
+      ctx.shadowOffsetY = 18;
+      roundRect(ctx, imgX, imgY, imgW, imgH, 34);
+      ctx.fillStyle = '#0e2017';
+      ctx.fill();
+      ctx.restore();
+
+      if (prodOil) {
+        drawRoundedImage(ctx, prodOil, imgX, imgY, imgW, imgH, 34, 0.5);
+      }
+
+      // Subtle bottom glass scrim on photo listing all 4 products
+      ctx.save();
+      roundRect(ctx, imgX, imgY, imgW, imgH, 34);
+      ctx.clip();
+      const scrim = ctx.createLinearGradient(0, imgY + imgH - 120, 0, imgY + imgH);
+      scrim.addColorStop(0, 'rgba(10, 24, 18, 0)');
+      scrim.addColorStop(1, 'rgba(10, 24, 18, 0.88)');
+      ctx.fillStyle = scrim;
+      ctx.fillRect(imgX, imgY + imgH - 120, imgW, 120);
+      ctx.fillStyle = '#f4e3b2';
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('CBD kapljice 5 %  ·  Vršički  ·  Pre-Rolls  ·  CBD za živali', W / 2, imgY + imgH - 28);
+      ctx.restore();
+
+      // Gold rim around product frame
+      ctx.strokeStyle = 'rgba(240, 221, 168, 0.65)';
+      ctx.lineWidth = 3;
+      roundRect(ctx, imgX, imgY, imgW, imgH, 34);
+      ctx.stroke();
+
+      // Floating Metallic Gold "-25 %" Seal overlapping top-right corner of product photo
+      const bx = imgX + imgW - 44, by = imgY + 46, br = 94;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      const sealG = ctx.createLinearGradient(bx - br, by - br, bx + br, by + br);
+      sealG.addColorStop(0, '#faf0cf');
+      sealG.addColorStop(0.5, '#d9b247');
+      sealG.addColorStop(1, '#b38629');
+      ctx.fillStyle = sealG;
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = '#122b20';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(bx, by, br - 9, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0e2017';
+      ctx.font = '900 54px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('-25 %', bx, by + 10);
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('NA VSE', bx, by + 40);
+
+      // Prominent Gold Promo Card (BOZIC25)
+      const cardX = 90, cardY = 1262, cardW = 900, cardH = 264;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 12;
+      const cg = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+      cg.addColorStop(0, '#f6e7bb');
+      cg.addColorStop(0.52, '#d8b044');
+      cg.addColorStop(1, '#b68a2e');
+      roundRect(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.fillStyle = cg;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#143326';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('BOŽIČNI POPUST NA CELOTEN NAKUP', W / 2, cardY + 52);
+
+      // Dark Emerald Inner Code Pill
+      const cpW = 540, cpH = 98, cpX = W / 2 - cpW / 2, cpY = cardY + 76;
+      roundRect(ctx, cpX, cpY, cpW, cpH, 18);
+      ctx.fillStyle = '#0f241c';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(246, 231, 187, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#cfe0d6';
+      ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('KODA:', W / 2 - 60, cpY + 60);
+      ctx.fillStyle = '#f5e4b5';
+      ctx.font = '900 46px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('BOZIC25', W / 2 - 44, cpY + 64);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#11291f';
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Velja do 31. 12.  ·  GLS dostava 1–2 dni (tudi po povzetju)', W / 2, cardY + 224);
+
+      // Instagram Link Sticker Guide Box (safe above IG reply bar)
+      const lkX = 165, lkY = 1566, lkW = 750, lkH = 122;
+      roundRect(ctx, lkX, lkY, lkW, lkH, 26);
+      ctx.fillStyle = 'rgba(255, 250, 241, 0.08)';
+      ctx.fill();
+      ctx.save();
+      ctx.setLineDash([10, 8]);
+      ctx.strokeStyle = 'rgba(243, 225, 172, 0.65)';
+      ctx.lineWidth = 2.5;
+      roundRect(ctx, lkX, lkY, lkW, lkH, 26);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('🔗  herbagallus.com', W / 2, lkY + 58);
+      ctx.fillStyle = '#f0dda8';
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('👆 Klikni povezavo · Popust -25 % velja do konca leta', W / 2, lkY + 98);
+
+      // Footer Brand Signature
+      ctx.fillStyle = 'rgba(240, 221, 168, 0.72)';
+      ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('HERBAGALLUS  ·  100 % SLOVENSKO  ·  VODNIKOV TRG, LJ', W / 2, 1775);
+      ctx.textAlign = 'left';
+    }
+
     function downloadCbdBenefitsPack() {
       const items = [
         ['car-cbd-1', 'herbagallus-karusel-01-zakaj-cbd-naslovnica.png'],
@@ -7910,7 +8177,18 @@ Ste iz drugega konca Slovenije?
       });
     }
 
-    renderAll();
+    renderAll().then(() => {
+      const soloId = new URLSearchParams(window.location.search).get('solo');
+      if (soloId) {
+        const cv = document.getElementById(soloId);
+        if (cv) {
+          document.body.style.cssText = 'margin:0;padding:0;overflow:hidden;background:#091711;';
+          document.body.innerHTML = '';
+          cv.style.cssText = 'display:block;width:100vw;height:100vh;';
+          document.body.appendChild(cv);
+        }
+      }
+    });
   </script>
 </body>
 </html>
