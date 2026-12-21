@@ -9,6 +9,7 @@ import PartnerApplicationModal from "../components/PartnerApplicationModal.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ReviewsSection from "../components/ReviewsSection.jsx";
 import Seo from "../components/Seo.jsx";
+import TrustSealsBand from "../components/TrustSealsBand.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { faqs } from "../data/faqs.js";
 import { products } from "../data/products.js";
@@ -161,6 +162,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <TrustSealsBand />
 
       <ReviewsSection />
 
