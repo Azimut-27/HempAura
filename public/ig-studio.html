@@ -902,6 +902,7 @@
   </div>
 
   <nav class="quick-nav" aria-label="Hitri skoki">
+    <a href="#ig-nagradna-igra" style="background:linear-gradient(135deg,rgba(243,225,172,0.42),rgba(212,175,55,0.34));border-color:#f6e7bb;color:#fffaf1;font-weight:800;">🎁 NOVO: IG Nagradna igra (2 slajda + Story)</a>
     <a href="#bozic-story-danas" style="background:linear-gradient(135deg,rgba(243,225,172,0.34),rgba(212,175,55,0.28));border-color:#f3e1ac;color:#fffaf1;font-weight:800;">🎄 DANES: Božični Story -25 % (BOZIC25)</a>
     <a href="#cbd-ucinki-post" style="background:rgba(212,175,55,0.32);border-color:rgba(240,221,168,0.9);color:#fff8e6;font-weight:800;">💚 NOVO: Post "Zdravilni učinki CBD" (+ Story)</a>
     <a href="#cbd-benefits-carousel" style="background:rgba(212,175,55,0.22);border-color:rgba(240,221,168,0.75);color:#fff8e6;font-weight:700;">🌿 Karusel "Zakaj CBD?" (6 slajdov + Story)</a>
@@ -916,6 +917,92 @@
     <a href="#daily-stories">📅 8 Dnevnih Storyjev + 14-dnevni načrt</a>
     <a href="#feed-posts">📸 9 Feed objav (3×3)</a>
   </nav>
+
+  <!-- SECTION NEW: INSTAGRAM GIVEAWAY KIT (2-SLIDE CAROUSEL 1080x1350 + STORY 1080x1920) -->
+  <section class="section-wrap" id="ig-nagradna-igra">
+    <div class="ig-grid-banner">
+      <span class="ig-grid-label">🎁 IG NAGRADNA IGRA · 2-slajdni Karusel (1080×1350) + Story (1080×1920) · 6 zmagovalcev (Žrebanje 28. 12.)</span>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <button class="dl-all-btn" onclick="downloadGiveawayPack()">⬇️ Prenesi vse 3 PNG-je (Karusel + Story)</button>
+        <a href="/ig-studio/nagradna-igra-slajd1.png" download="herbagallus-nagradna-igra-slajd1.png" style="text-decoration:none;background:rgba(255,250,241,0.1);border:1px solid rgba(240,221,168,0.5);color:#f3e1ac;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;">📱 Slajd 1</a>
+        <a href="/ig-studio/nagradna-igra-slajd2.png" download="herbagallus-nagradna-igra-slajd2.png" style="text-decoration:none;background:rgba(255,250,241,0.1);border:1px solid rgba(240,221,168,0.5);color:#f3e1ac;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;">📱 Slajd 2</a>
+        <a href="/ig-studio/nagradna-igra-story.png" download="herbagallus-nagradna-igra-story.png" style="text-decoration:none;background:rgba(255,250,241,0.1);border:1px solid rgba(240,221,168,0.5);color:#f3e1ac;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;">📱 Story</a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px;align-items:start;">
+      <!-- Slide 1 -->
+      <div class="post-card">
+        <div class="post-meta-top">
+          <span class="post-num">🎁 SLAJD 1 / 2 · Nagrade (6 paketov)</span>
+          <span class="post-dim">1080 × 1350</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="giveaway-slide-1" width="1080" height="1350"></canvas></div>
+        <button class="dl-btn" onclick="downloadCanvas('giveaway-slide-1', 'herbagallus-nagradna-igra-01-nagrade.png')">⬇️ Prenesi Slajd 1</button>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="post-card">
+        <div class="post-meta-top">
+          <span class="post-num">📋 SLAJD 2 / 2 · Pravila sodelovanja</span>
+          <span class="post-dim">1080 × 1350</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="giveaway-slide-2" width="1080" height="1350"></canvas></div>
+        <button class="dl-btn" onclick="downloadCanvas('giveaway-slide-2', 'herbagallus-nagradna-igra-02-pravila.png')">⬇️ Prenesi Slajd 2</button>
+      </div>
+
+      <!-- Story -->
+      <div class="story-card" style="margin:0;">
+        <div class="story-canvas-wrap"><canvas id="giveaway-story" width="1080" height="1920"></canvas></div>
+        <span class="story-label">🎄 IG Story · Opomnik za nagradno igro</span>
+        <p class="story-tip">Dodaj nalepko <strong>Countdown</strong> do 28. 12. ob 20.00 + delitev objave!</p>
+        <button class="dl-btn" onclick="downloadCanvas('giveaway-story', 'herbagallus-nagradna-igra-story.png')">⬇️ Prenesi Story (1080×1920)</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px;">
+      <div class="post-card" style="padding:20px;">
+        <div class="caption-box" style="margin-top:0;">
+          <div class="caption-header"><span>✍️ IG Opis za objavo Nagradne igre (Meta-varno)</span><button class="copy-btn" onclick="copyCaption('giveaway-ig-caption', this)">📋 Kopiraj</button></div>
+          <div class="caption-text" id="giveaway-ig-caption">🎄 PRAZNIČNA NAGRADNA IGRA · Podarjamo 6 paketov! 🎁🌿
+
+Prazniki so čas za umiritev — zato želimo 6 srečnežem podariti trenutek pristne slovenske sprostitve!
+
+🏆 KAJ PODARJAMO?
+✨ 1× GLAVNI PAKET MIRU: HerbaGallus CBD kapljice 5 % (10 ml) + vršički White Heaven (5 g) + CBD Pre-Rolls (3 kosi)
+🎁 5× TESTER PAKET: HerbaGallus CBD Pre-Rolls — White Heaven (3 kosi, 100 % celi cvetovi brez tobaka)
+
+📌 KAKO SODELUJEŠ?
+1️⃣ Sledi profilu @herbagallus
+2️⃣ Všečkaj to objavo ❤️
+3️⃣ V komentar označi 1 osebo, ki si zasluži trenutek sprostitve 🌿 (več komentarjev z različnimi osebami = več možnosti!)
+
+🔥 BONUS: Deli objavo na svoj Story in označi @herbagallus!
+
+📅 Žrebanje bo v ponedeljek, 28. 12. 2026 ob 20.00 na našem Storyju.
+Srečno vsem! 🍀
+
+*Sodelujejo lahko polnoletne osebe (18+) s prebivališčem v Sloveniji. Nagradna igra ni na noben način povezana s podjetjem Meta / Instagram.
+
+#herbagallus #nagradnaigra #nagradnaigraslovenija #slovenskizdelki #naravnasprostitev #praznicnodarilo #darilozabožič</div>
+        </div>
+      </div>
+
+      <div class="post-card" style="padding:20px;">
+        <div class="caption-box" style="margin-top:0;">
+          <div class="caption-header"><span>🚀 Story besedilo TAKOJ PO ŽREBANJU (28. 12. — pretvorba v prodajo!)</span><button class="copy-btn" onclick="copyCaption('giveaway-after-copy', this)">📋 Kopiraj</button></div>
+          <div class="caption-text" id="giveaway-after-copy">Hvala vsem za neverjeten odziv na nagradno igro! 🌿❤️
+
+Če tokrat niste bili izžrebani, smo za vse sodelujoče odprli posebno praznično zahvalo:
+🎄 -25 % NA CELOTNO PONUDBO s kodo BOZIC25 (velja samo še do 31. 12.!)
+📦 + BREZPLAČNA GLS DOSTAVA že pri naročilu nad 30 €!
+
+👉 Klikni spodnjo povezavo in popust se vpiše samodejno:
+https://herbagallus.com/?ref=BOZIC25</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- SECTION TODAY'S CHRISTMAS STORY: BOZIC25 (-25 %) "ZA TRENUTKE, KO POTREBUJETE SPROSTITEV." -->
   <section class="section-wrap" id="bozic-story-danas">
@@ -2222,6 +2309,9 @@ Ste iz drugega konca Slovenije?
         markImg,
         stackedLogoImg
       });
+
+      // Render Instagram Giveaway Kit (2 Carousel Slides + Story)
+      renderGiveawayPack(prodOil, prodPreRolls, prodFlower, farm, markImg);
 
       // Render Today's Christmas Story (-25 % BOZIC25: "Za trenutke, ko potrebujete sprostitev.")
       renderBozicStorySprostitev(prodOil, farm, markImg);
@@ -7931,6 +8021,428 @@ Ste iz drugega konca Slovenije?
         ctx.fillText('👆 Klikni zgoraj · GLS dostava 1–2 dni', W / 2, 1738);
         ctx.textAlign = 'left';
       }
+    }
+
+    function renderGiveawayPack(prodOil, prodPreRolls, prodFlower, farm, markImg) {
+      // Shared backdrop helper for cohesive luxury holiday giveaway
+      function drawGiveawayBg(ctx, W, H) {
+        const bg = ctx.createRadialGradient(W / 2, H * 0.42, 80, W / 2, H / 2, Math.max(W, H) * 0.72);
+        bg.addColorStop(0, '#225241');
+        bg.addColorStop(0.56, '#133025');
+        bg.addColorStop(1, '#091711');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        if (farm && farm.rows) {
+          ctx.save();
+          ctx.globalAlpha = 0.08;
+          drawCover(ctx, farm.rows, 0, 0, W, H, 0.5);
+          ctx.restore();
+        }
+
+        const aura = ctx.createRadialGradient(W / 2, H * 0.52, 60, W / 2, H * 0.52, 520);
+        aura.addColorStop(0, 'rgba(240, 221, 168, 0.18)');
+        aura.addColorStop(1, 'rgba(240, 221, 168, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, W, H);
+
+        for (let i = 0; i < 30; i++) {
+          const px = ((i * 211 + 67) % (W - 90)) + 45;
+          const py = ((i * 193 + 95) % (H - 120)) + 60;
+          const rad = 1.8 + (i % 4) * 1.25;
+          ctx.fillStyle = `rgba(243, 225, 172, ${0.14 + (i % 5) * 0.06})`;
+          ctx.beginPath();
+          ctx.arc(px, py, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.36)';
+        ctx.lineWidth = 2;
+        roundRect(ctx, 32, 32, W - 64, H - 64, 28);
+        ctx.stroke();
+      }
+
+      // -------------------------------------------------------------
+      // SLIDE 1 (1080 x 1350): PRIZES COVER (1x Main + 5x Tester)
+      // -------------------------------------------------------------
+      {
+        const c = document.getElementById('giveaway-slide-1');
+        if (c) {
+          const ctx = c.getContext('2d');
+          const W = 1080, H = 1350;
+          drawGiveawayBg(ctx, W, H);
+
+          // Top compact brand lockup
+          if (markImg) {
+            const mh = 56;
+            const mw = Math.round(mh * (markImg.width / markImg.height));
+            ctx.save();
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.filter = 'brightness(0) invert(1) opacity(0.96)';
+            ctx.drawImage(markImg, W / 2 - mw / 2, 68, mw, mh);
+            ctx.restore();
+          }
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '700 34px "Playfair Display", Georgia, serif';
+          ctx.fillText('HerbaGallus', W / 2, 162);
+
+          // Holiday Giveaway Pill
+          const pill = '🎄  PRAZNIČNA NAGRADNA IGRA  ·  6 ZMAGOVALCEV';
+          ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+          const pw = ctx.measureText(pill).width + 48;
+          roundRect(ctx, W / 2 - pw / 2, 188, pw, 44, 22);
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.22)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(243, 225, 172, 0.68)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.fillStyle = '#f5e4b5';
+          ctx.fillText(pill, W / 2, 217);
+
+          // Hero Headline
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '700 72px "Playfair Display", Georgia, serif';
+          ctx.fillText('Podarjamo 6', W / 2, 314);
+          ctx.fillStyle = '#f3e1ac';
+          ctx.font = 'italic 700 72px "Playfair Display", Georgia, serif';
+          ctx.fillText('naravnih paketov.', W / 2, 392);
+
+          // 2 Prize Cards Side-by-Side (y: 446..1094)
+          const gap = 26, cardW = 445, cardH = 636, cardY = 446;
+          const leftX = 82, rightX = leftX + cardW + gap;
+
+          const drawPrizeCard = (x, img, badgeText, title, line1, line2, highlight) => {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.42)';
+            ctx.shadowBlur = 28;
+            ctx.shadowOffsetY = 12;
+            roundRect(ctx, x, cardY, cardW, cardH, 26);
+            ctx.fillStyle = highlight ? '#163a2c' : '#122e23';
+            ctx.fill();
+            ctx.restore();
+
+            // Outer gold border (drawn BEFORE floating top badge so line never crosses badge)
+            ctx.strokeStyle = highlight ? 'rgba(243, 225, 172, 0.85)' : 'rgba(212, 175, 55, 0.48)';
+            ctx.lineWidth = highlight ? 3 : 2;
+            roundRect(ctx, x, cardY, cardW, cardH, 26);
+            ctx.stroke();
+
+            // Photo area
+            if (img) {
+              drawRoundedImage(ctx, img, x + 16, cardY + 16, cardW - 32, 392, 20, 0.5);
+            }
+
+            // Gold badge overlapping top of photo
+            ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+            const bw = ctx.measureText(badgeText).width + 36;
+            roundRect(ctx, x + cardW / 2 - bw / 2, cardY - 20, bw, 42, 21);
+            const bgG = ctx.createLinearGradient(x, cardY - 20, x + cardW, cardY + 22);
+            bgG.addColorStop(0, '#f7e9be');
+            bgG.addColorStop(0.5, '#d8b044');
+            bgG.addColorStop(1, '#b5882a');
+            ctx.fillStyle = highlight ? bgG : '#0e2017';
+            ctx.fill();
+            if (!highlight) {
+              ctx.strokeStyle = '#f0dda8';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+            ctx.fillStyle = highlight ? '#0e2017' : '#f3e1ac';
+            ctx.fillText(badgeText, x + cardW / 2, cardY + 8);
+
+            // Text below photo
+            ctx.fillStyle = '#fffaf1';
+            ctx.font = '700 32px "Playfair Display", Georgia, serif';
+            ctx.fillText(title, x + cardW / 2, cardY + 462);
+
+            ctx.fillStyle = '#f0dda8';
+            ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(line1, x + cardW / 2, cardY + 512);
+
+            ctx.fillStyle = '#cbe0d4';
+            ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(line2, x + cardW / 2, cardY + 556);
+          };
+
+          drawPrizeCard(
+            leftX,
+            prodOil,
+            '🏆  1× GLAVNA NAGRADA',
+            'Praznični paket miru',
+            'CBD olje 5 % + Vršički 5 g',
+            '+ CBD Pre-Rolls (vrednost 55 €)',
+            true
+          );
+
+          drawPrizeCard(
+            rightX,
+            prodPreRolls,
+            '🎁  5× TESTER PAKET',
+            'CBD Pre-Rolls (3 kosi)',
+            '100 % White Heaven cvet',
+            'Slovenski outdoor · Brez tobaka',
+            false
+          );
+
+          // Bottom Gold CTA Bar (Swipe to Slide 2)
+          const barY = 1138, barH = 118;
+          const barG = ctx.createLinearGradient(82, barY, W - 82, barY + barH);
+          barG.addColorStop(0, '#f6e7bb');
+          barG.addColorStop(0.5, '#d8b044');
+          barG.addColorStop(1, '#b68a2e');
+          roundRect(ctx, 82, barY, W - 164, barH, 22);
+          ctx.fillStyle = barG;
+          ctx.fill();
+
+          ctx.fillStyle = '#0e2017';
+          ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Podrsaj za pravila sodelovanja  →', W / 2, barY + 54);
+          ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#18372a';
+          ctx.fillText('Žrebanje: ponedeljek, 28. 12. ob 20.00  ·  @herbagallus', W / 2, barY + 94);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      // -------------------------------------------------------------
+      // SLIDE 2 (1080 x 1350): 3 SIMPLE STEPS + BONUS
+      // -------------------------------------------------------------
+      {
+        const c = document.getElementById('giveaway-slide-2');
+        if (c) {
+          const ctx = c.getContext('2d');
+          const W = 1080, H = 1350;
+          drawGiveawayBg(ctx, W, H);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('KAKO SODELUJEŠ?  ·  30 SEKUND', W / 2, 128);
+
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '700 68px "Playfair Display", Georgia, serif';
+          ctx.fillText('3 preprosti koraki do', W / 2, 224);
+          ctx.fillStyle = '#f3e1ac';
+          ctx.font = 'italic 700 68px "Playfair Display", Georgia, serif';
+          ctx.fillText('prazničnega paketa.', W / 2, 300);
+
+          const steps = [
+            { num: '01', title: 'Sledi profilu @herbagallus', desc: 'Klikni »Sledi« na našem profilu, da bo tvoja prijava veljavna.' },
+            { num: '02', title: 'Všečkaj to objavo ❤️', desc: 'In jo shrani, da ne zamudiš razglasitve zmagovalcev.' },
+            { num: '03', title: 'Označi 1 osebo v komentar', desc: 'Kdo si zasluži sprostitev? Več komentarjev = več možnosti!' }
+          ];
+
+          steps.forEach((st, i) => {
+            const y = 374 + i * 204;
+            const h = 176;
+            roundRect(ctx, 84, y, W - 168, h, 24);
+            ctx.fillStyle = 'rgba(255, 250, 241, 0.08)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(240, 221, 168, 0.36)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Gold number circle
+            const cx = 166, cy = y + h / 2;
+            const ng = ctx.createLinearGradient(cx - 42, cy - 42, cx + 42, cy + 42);
+            ng.addColorStop(0, '#f7e9be');
+            ng.addColorStop(1, '#c49833');
+            ctx.fillStyle = ng;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 44, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#0e2017';
+            ctx.font = '900 34px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(st.num, cx, cy + 12);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#fffaf1';
+            ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(st.title, 238, y + 76);
+
+            ctx.fillStyle = '#cfe0d6';
+            ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+            drawWrappedText(ctx, st.desc, 238, y + 118, W - 360, 34, 'left');
+          });
+
+          // Gold Bonus Box
+          const by = 1002, bh = 154;
+          const bgCard = ctx.createLinearGradient(84, by, W - 84, by + bh);
+          bgCard.addColorStop(0, '#f6e7bb');
+          bgCard.addColorStop(0.5, '#d8b044');
+          bgCard.addColorStop(1, '#b68a2e');
+          roundRect(ctx, 84, by, W - 168, bh, 24);
+          ctx.fillStyle = bgCard;
+          ctx.fill();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#143225';
+          ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('🔥  DODATNA MOŽNOST ZA ZMAGO', W / 2, by + 48);
+          ctx.fillStyle = '#0c1c15';
+          ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Deli objavo na Story & označi @herbagallus', W / 2, by + 102);
+
+          // Bottom draw info
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('📅 Žrebanje: 28. 12. 2026 ob 20.00 na našem Storyju', W / 2, 1226);
+          ctx.fillStyle = 'rgba(207, 224, 214, 0.72)';
+          ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('18+ · Slovenija · Nagradna igra ni povezana z Instagramom / Meta', W / 2, 1272);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      // -------------------------------------------------------------
+      // STORY (1080 x 1920): GIVEAWAY ANNOUNCEMENT + REMINDER
+      // -------------------------------------------------------------
+      {
+        const c = document.getElementById('giveaway-story');
+        if (c) {
+          const ctx = c.getContext('2d');
+          const W = 1080, H = 1920;
+          drawGiveawayBg(ctx, W, H);
+
+          if (markImg) {
+            const mh = 72;
+            const mw = Math.round(mh * (markImg.width / markImg.height));
+            ctx.save();
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.filter = 'brightness(0) invert(1) opacity(0.96)';
+            ctx.drawImage(markImg, W / 2 - mw / 2, 118, mw, mh);
+            ctx.restore();
+          }
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '700 42px "Playfair Display", Georgia, serif';
+          ctx.fillText('HerbaGallus', W / 2, 240);
+
+          const pill = '🎄  PRAZNIČNA NAGRADNA IGRA  ·  6 ZMAGOVALCEV';
+          ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+          const pw = ctx.measureText(pill).width + 48;
+          roundRect(ctx, W / 2 - pw / 2, 272, pw, 48, 24);
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.22)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(243, 225, 172, 0.68)';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.fillStyle = '#f5e4b5';
+          ctx.fillText(pill, W / 2, 304);
+
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '700 76px "Playfair Display", Georgia, serif';
+          ctx.fillText('Podarjamo 6', W / 2, 412);
+          ctx.fillStyle = '#f3e1ac';
+          ctx.font = 'italic 700 76px "Playfair Display", Georgia, serif';
+          ctx.fillText('prazničnih paketov!', W / 2, 496);
+
+          // 2 Prize Cards
+          const gap = 24, cw = 446, ch = 590, cy = 564;
+          const lx = 82, rx = lx + cw + gap;
+
+          const drawStoryPrize = (x, img, badge, title, sub, highlight) => {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.42)';
+            ctx.shadowBlur = 26;
+            ctx.shadowOffsetY = 12;
+            roundRect(ctx, x, cy, cw, ch, 26);
+            ctx.fillStyle = highlight ? '#163a2c' : '#122e23';
+            ctx.fill();
+            ctx.restore();
+
+            ctx.strokeStyle = highlight ? 'rgba(243, 225, 172, 0.82)' : 'rgba(212, 175, 55, 0.45)';
+            ctx.lineWidth = highlight ? 3 : 2;
+            roundRect(ctx, x, cy, cw, ch, 26);
+            ctx.stroke();
+
+            if (img) drawRoundedImage(ctx, img, x + 16, cy + 16, cw - 32, 385, 20, 0.5);
+
+            ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+            const bw = ctx.measureText(badge).width + 34;
+            roundRect(ctx, x + cw / 2 - bw / 2, cy - 20, bw, 42, 21);
+            ctx.fillStyle = highlight ? '#e2bc57' : '#0e2017';
+            ctx.fill();
+            if (!highlight) {
+              ctx.strokeStyle = '#f0dda8';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+            ctx.fillStyle = highlight ? '#0e2017' : '#f3e1ac';
+            ctx.fillText(badge, x + cw / 2, cy + 8);
+
+            ctx.fillStyle = '#fffaf1';
+            ctx.font = '700 31px "Playfair Display", Georgia, serif';
+            ctx.fillText(title, x + cw / 2, cy + 462);
+            ctx.fillStyle = '#f0dda8';
+            ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(sub, x + cw / 2, cy + 510);
+          };
+
+          drawStoryPrize(lx, prodOil, '🏆  1× GLAVNI PAKET', 'CBD 5 % + Vršički', '+ Pre-Rolls (55 €)', true);
+          drawStoryPrize(rx, prodPreRolls, '🎁  5× TESTER', 'CBD Pre-Rolls', '3 kosi · White Heaven', false);
+
+          // Big Gold CTA Box
+          const by = 1206, bh = 250;
+          const cg = ctx.createLinearGradient(82, by, W - 82, by + bh);
+          cg.addColorStop(0, '#f6e7bb');
+          cg.addColorStop(0.5, '#d8b044');
+          cg.addColorStop(1, '#b68a2e');
+          roundRect(ctx, 82, by, W - 164, bh, 28);
+          ctx.fillStyle = cg;
+          ctx.fill();
+
+          ctx.fillStyle = '#0e2017';
+          ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Sodeluj na zadnji objavi! 👇', W / 2, by + 68);
+          ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#173629';
+          ctx.fillText('1. Sledi @herbagallus  ·  2. Všečkaj', W / 2, by + 130);
+          ctx.fillText('3. Označi prijatelja v komentar 🌿', W / 2, by + 174);
+          ctx.font = '800 23px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#0e2017';
+          ctx.fillText('📅 Žrebanje: 28. 12. ob 20.00', W / 2, by + 224);
+
+          // Countdown / Link Sticker Zone
+          const szY = 1510, szH = 152;
+          roundRect(ctx, 150, szY, W - 300, szH, 26);
+          ctx.fillStyle = 'rgba(255, 250, 241, 0.08)';
+          ctx.fill();
+          ctx.save();
+          ctx.setLineDash([10, 8]);
+          ctx.strokeStyle = 'rgba(243, 225, 172, 0.65)';
+          ctx.lineWidth = 2.5;
+          roundRect(ctx, 150, szY, W - 300, szH, 26);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#fffaf1';
+          ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('⏰ Prostor za Countdown / Objavo', W / 2, szY + 68);
+          ctx.fillStyle = '#f0dda8';
+          ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Sodeluj v 30 sekundah · @herbagallus', W / 2, szY + 114);
+
+          ctx.fillStyle = 'rgba(240, 221, 168, 0.72)';
+          ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('HERBAGALLUS  ·  100 % SLOVENSKO  ·  18+', W / 2, 1768);
+          ctx.textAlign = 'left';
+        }
+      }
+    }
+
+    function downloadGiveawayPack() {
+      const items = [
+        ['giveaway-slide-1', 'herbagallus-nagradna-igra-01-nagrade.png'],
+        ['giveaway-slide-2', 'herbagallus-nagradna-igra-02-pravila.png'],
+        ['giveaway-story', 'herbagallus-nagradna-igra-story.png']
+      ];
+      items.forEach(([id, fn], i) => setTimeout(() => downloadCanvas(id, fn), i * 320));
     }
 
     function renderBozicStorySprostitev(prodOil, farm, markImg) {
