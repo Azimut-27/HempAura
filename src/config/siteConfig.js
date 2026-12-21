@@ -24,8 +24,12 @@ const irpsProvider =
   "Ponudnik ne priznava nobenega izvajalca IRPS kot pristojnega za reševanje potrošniških sporov.";
 const shippingSiStandardCents =
   import.meta.env.VITE_SHIPPING_SI_STANDARD_CENTS || "390";
+const rawShippingSiFreeThresholdCents =
+  import.meta.env.VITE_SHIPPING_SI_FREE_THRESHOLD_CENTS;
 const shippingSiFreeThresholdCents =
-  import.meta.env.VITE_SHIPPING_SI_FREE_THRESHOLD_CENTS || "5000";
+  !rawShippingSiFreeThresholdCents || rawShippingSiFreeThresholdCents === "5000"
+    ? "3000"
+    : rawShippingSiFreeThresholdCents;
 const shippingIntlStandardCents =
   import.meta.env.VITE_SHIPPING_INTL_STANDARD_CENTS || "550";
 const shippingSiDeliveryEstimate =
@@ -123,7 +127,7 @@ export const siteConfig = {
       Number.parseInt(shippingSiFreeThresholdCents, 10)
     )
       ? Number.parseInt(shippingSiFreeThresholdCents, 10)
-      : 5000,
+      : 3000,
     intlStandardCents: Number.isFinite(
       Number.parseInt(shippingIntlStandardCents, 10)
     )

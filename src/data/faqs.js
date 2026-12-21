@@ -37,6 +37,6 @@ export const faqs = [
   {
     question: "Kako potekajo dostava (GLS), plačilo in kontakt za podporo?",
     answer:
-      "V Sloveniji dostavljamo z GLS v 1–2 delovnih dneh (3,90 €, nad 50 € brezplačno) z možnostjo plačila po povzetju (gotovina ali kartica) ali po UPN predračunu. Dostavljamo tudi izven Slovenije po EU in Švici za fiksno 5,50 €. Osebno nas najdete na Vodnikovem trgu v Ljubljani, za vprašanja pa nam pišite na herbagallus@gmail.com.",
+      "V Sloveniji dostavljamo z GLS v 1–2 delovnih dneh (3,90 €, nad 30 € brezplačno) z možnostjo plačila po povzetju (gotovina ali kartica) ali po UPN predračunu. Dostavljamo tudi izven Slovenije po EU in Švici za fiksno 5,50 €. Osebno nas najdete na Vodnikovem trgu v Ljubljani, za vprašanja pa nam pišite na herbagallus@gmail.com.",
   },
 ];

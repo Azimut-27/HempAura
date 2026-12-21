@@ -39,7 +39,7 @@ describe("server catalogue and checkout validation", () => {
 
   it("charges 5.50 EUR for deliveries outside Slovenia and rejects invalid country codes", () => {
     expect(calculateShipping({ country: "SI", subtotalCents: 2500 })).toBe(390);
-    expect(calculateShipping({ country: "SI", subtotalCents: 5000 })).toBe(0);
+    expect(calculateShipping({ country: "SI", subtotalCents: 3000 })).toBe(0);
     expect(calculateShipping({ country: "AT", subtotalCents: 1000 })).toBe(550);
     expect(calculateShipping({ country: "DE", subtotalCents: 8000 })).toBe(550);
     expect(calculateShipping({ country: "HR", subtotalCents: 2500 })).toBe(550);

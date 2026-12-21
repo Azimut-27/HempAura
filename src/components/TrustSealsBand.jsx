@@ -26,7 +26,7 @@ const SEALS = [
     arcTop: "HITRA DOSTAVA",
     arcBottom: "GLS SLOVENIJA & EU",
     title: "Brezplačna dostava",
-    description: "GLS 1–2 dni · nad 50 € brezplačno (EU 5,50 €).",
+    description: "GLS 1–2 dni · nad 30 € brezplačno (EU 5,50 €).",
     icon: Truck,
     to: "/shipping-and-returns",
   },

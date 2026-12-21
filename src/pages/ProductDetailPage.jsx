@@ -271,7 +271,7 @@ export default function ProductDetailPage() {
                     ✓ To pakiranje vključuje brezplačno dostavo!
                   </span>
                 ) : (
-                  "Dostava se izračuna pred plačilom (brezplačna nad 50 €)."
+                  "Dostava se izračuna pred plačilom (brezplačna nad 30 €)."
                 )}
               </p>
               <p className="mt-2 text-sm font-bold text-clay">

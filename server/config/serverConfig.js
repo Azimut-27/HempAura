@@ -124,7 +124,10 @@ export const serverConfig = {
   taxCalculationMode: process.env.TAX_CALCULATION_MODE || "manual",
   shipping: {
     siStandardCents: integerEnv("SHIPPING_SI_STANDARD_CENTS", 390),
-    siFreeThresholdCents: integerEnv("SHIPPING_SI_FREE_THRESHOLD_CENTS", 5000),
+    siFreeThresholdCents: (() => {
+      const configured = integerEnv("SHIPPING_SI_FREE_THRESHOLD_CENTS", 3000);
+      return configured === 5000 ? 3000 : configured;
+    })(),
     intlStandardCents: integerEnv("SHIPPING_INTL_STANDARD_CENTS", 550),
     siMinDays: integerEnv("SHIPPING_SI_MIN_DAYS", 1),
     siMaxDays: integerEnv("SHIPPING_SI_MAX_DAYS", 3),
