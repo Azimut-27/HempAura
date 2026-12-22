@@ -2,7 +2,11 @@ const REFERRAL_CODE_PATTERN = /^[A-Z0-9][A-Z0-9_-]{2,31}$/;
 
 export function normalizeReferralCode(value) {
   if (typeof value !== "string") return "";
-  const normalized = value.trim().toUpperCase();
+  const normalized = value
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase();
   return REFERRAL_CODE_PATTERN.test(normalized) ? normalized : "";
 }
 
@@ -92,6 +96,8 @@ export const PROMOTIONAL_DISCOUNT_CODES = {
   SKRK: { percent: 20, description: "20% popust za člane Sindikata Krka (SKRK)" },
   SKRKA: { percent: 20, description: "20% popust na celoten nakup (SKRKA)" },
   SKNG: { percent: 20, description: "20% popust na celoten nakup (SKNG)" },
+  WALDORF: { percent: 20, description: "20% partnerski popust (WALDORF)" },
+  DUSTJ: { percent: 20, description: "20% partnerski popust (DUŠTJ)" },
 
   // -25% božični popust (velja do konca leta 2026)
   BOZIC25: {
