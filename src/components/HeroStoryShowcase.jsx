@@ -96,7 +96,7 @@ const UI_COPY = {
   de: { from: "ab", view: "Ansehen", prev: "Vorheriges Produkt", next: "Nächstes Produkt", pause: "Story pausieren", play: "Story abspielen" },
 };
 
-export default function HeroStoryShowcase() {
+export default function HeroStoryShowcase({ onSelectProduct }) {
   const { language } = useLanguage();
   const lang = language === "en" || language === "de" ? language : "sl";
   const copy = UI_COPY[lang];
@@ -348,14 +348,28 @@ export default function HeroStoryShowcase() {
           </div>
         </div>
 
-        <Link
-          to={`/products/${activeSlide.slug}`}
-          onClick={(e) => e.stopPropagation()}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-forest px-4 py-2.5 text-xs font-semibold text-porcelain shadow-sm transition-colors hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4.5 sm:text-[13px]"
-        >
-          {copy.view}
-          <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        {onSelectProduct ? (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectProduct(activeSlide.productId);
+            }}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-forest px-4 py-2.5 text-xs font-semibold text-porcelain shadow-sm transition-colors hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4.5 sm:text-[13px]"
+          >
+            {copy.view}
+            <ArrowRight size={14} aria-hidden="true" />
+          </button>
+        ) : (
+          <Link
+            to={`/products/${activeSlide.slug}`}
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-forest px-4 py-2.5 text-xs font-semibold text-porcelain shadow-sm transition-colors hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4.5 sm:text-[13px]"
+          >
+            {copy.view}
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </div>
   );

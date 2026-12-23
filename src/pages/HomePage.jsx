@@ -1,5 +1,5 @@
 import { ArrowRight, Crown, FileSearch, Leaf, PackageCheck, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ContactCta from "../components/ContactCta.jsx";
 import FaqList from "../components/FaqList.jsx";
@@ -54,6 +54,20 @@ const trustItems = [
 export default function HomePage() {
   const { t } = useLanguage();
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
+  const [highlightedProductId, setHighlightedProductId] = useState(null);
+  const highlightTimerRef = useRef(null);
+
+  const handleHeroProductSelect = (productId) => {
+    const el = document.getElementById(`product-card-${productId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      setHighlightedProductId(productId);
+      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+      highlightTimerRef.current = setTimeout(() => {
+        setHighlightedProductId(null);
+      }, 1800);
+    }
+  };
 
   return (
     <>
@@ -102,7 +116,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <HeroStoryShowcase />
+          <HeroStoryShowcase onSelectProduct={handleHeroProductSelect} />
         </div>
       </section>
 
@@ -147,9 +161,22 @@ export default function HomePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {products
               .filter((product) => product.featured)
-              .map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              .map((product) => {
+                const isHighlighted = highlightedProductId === product.id;
+                return (
+                  <div
+                    key={product.id}
+                    id={`product-card-${product.id}`}
+                    className={`h-full scroll-mt-24 rounded-2xl transition-all duration-500 ${
+                      isHighlighted
+                        ? "ring-2 ring-gold ring-offset-4 ring-offset-cream"
+                        : ""
+                    }`}
+                  >
+                    <ProductCard product={product} />
+                  </div>
+                );
+              })}
           </div>
         </div>
       </section>
