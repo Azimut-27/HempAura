@@ -200,7 +200,7 @@ export default function HeroStoryShowcase() {
 
   return (
     <div
-      className="hero-media-frame group relative aspect-[4/3] min-w-0 select-none overflow-hidden rounded-2xl bg-cream sm:aspect-[16/11] lg:aspect-[4/3]"
+      className="hero-media-frame group min-w-0 select-none overflow-hidden rounded-2xl border border-forest/10 bg-porcelain shadow-[0_18px_45px_rgba(23,56,44,0.09)]"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => {
         setIsHovering(false);
@@ -216,149 +216,146 @@ export default function HeroStoryShowcase() {
       aria-roledescription="carousel"
       aria-label="HerbaGallus izdelki"
     >
-      {/* Cross-fading editorial slides */}
-      {slides.map((slide, idx) => {
-        const isActive = idx === activeIndex;
-        return (
-          <img
-            key={slide.productId}
-            src={slide.image}
-            alt={slide.altText}
-            width="1200"
-            height="900"
-            fetchPriority={idx === 0 ? "high" : "auto"}
-            loading={idx === 0 ? "eager" : "lazy"}
-            aria-hidden={!isActive}
-            className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-700 ease-out ${
-              isActive
-                ? "scale-[1.03] opacity-100"
-                : "pointer-events-none scale-100 opacity-0"
-            }`}
-          />
-        );
-      })}
-
-      {/* Subtle top & bottom gradient scrims for crisp readability */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-ink/45 via-ink/15 to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/55 via-ink/18 to-transparent"
-        aria-hidden="true"
-      />
-
-      {/* Instagram-Story style progress bars along top */}
-      <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-1.5 px-3.5 pt-3.5 sm:px-4 sm:pt-4">
+      {/* Unobstructed Story Photo Frame */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream sm:aspect-[16/11] lg:aspect-[4/3]">
+        {/* Cross-fading editorial slides */}
         {slides.map((slide, idx) => {
-          const fillPercent =
-            idx < activeIndex ? 100 : idx === activeIndex ? progress * 100 : 0;
+          const isActive = idx === activeIndex;
           return (
-            <button
+            <img
               key={slide.productId}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                goToSlide(idx);
-              }}
-              aria-label={`${idx + 1}/${slides.length}: ${slide.titleText}`}
-              aria-current={idx === activeIndex ? "true" : undefined}
-              className="group/bar relative flex h-5 flex-1 items-center focus-visible:outline-none"
-            >
-              <span className="block h-[3.5px] w-full overflow-hidden rounded-full bg-porcelain/40 shadow-[0_1px_4px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-all group-hover/bar:h-[4.5px]">
-                <span
-                  className="block h-full rounded-full bg-gradient-to-r from-porcelain via-[#f7e7ba] to-[#e6c46a]"
-                  style={{ width: `${fillPercent}%` }}
-                />
-              </span>
-            </button>
+              src={slide.image}
+              alt={slide.altText}
+              width="1200"
+              height="900"
+              fetchPriority={idx === 0 ? "high" : "auto"}
+              loading={idx === 0 ? "eager" : "lazy"}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-700 ease-out ${
+                isActive
+                  ? "scale-[1.03] opacity-100"
+                  : "pointer-events-none scale-100 opacity-0"
+              }`}
+            />
           );
         })}
 
-        {/* Quiet pause/play toggle */}
+        {/* Subtle top gradient scrim only for the story progress bars */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/40 via-ink/12 to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Instagram-Story style progress bars along top */}
+        <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-1.5 px-3.5 pt-3 sm:px-4 sm:pt-3.5">
+          {slides.map((slide, idx) => {
+            const fillPercent =
+              idx < activeIndex ? 100 : idx === activeIndex ? progress * 100 : 0;
+            return (
+              <button
+                key={slide.productId}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToSlide(idx);
+                }}
+                aria-label={`${idx + 1}/${slides.length}: ${slide.titleText}`}
+                aria-current={idx === activeIndex ? "true" : undefined}
+                className="group/bar relative flex h-5 flex-1 items-center focus-visible:outline-none"
+              >
+                <span className="block h-[3.5px] w-full overflow-hidden rounded-full bg-porcelain/45 shadow-[0_1px_4px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-all group-hover/bar:h-[4.5px]">
+                  <span
+                    className="block h-full rounded-full bg-gradient-to-r from-porcelain via-[#f7e7ba] to-[#e6c46a]"
+                    style={{ width: `${fillPercent}%` }}
+                  />
+                </span>
+              </button>
+            );
+          })}
+
+          {/* Quiet pause/play toggle */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsManuallyPaused((p) => !p);
+            }}
+            aria-label={isManuallyPaused ? copy.play : copy.pause}
+            className="ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink/35 text-porcelain/90 backdrop-blur-sm transition-colors hover:bg-ink/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            {isManuallyPaused ? (
+              <Play size={11} className="translate-x-[0.5px]" aria-hidden="true" />
+            ) : (
+              <Pause size={11} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        {/* Tap zones (Left 32% = Previous, Right 68% = Next) */}
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label={copy.prev}
+          className="absolute inset-x-0 bottom-0 top-10 z-10 w-[32%] cursor-pointer focus-visible:outline-none"
+        />
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label={copy.next}
+          className="absolute bottom-0 right-0 top-10 z-10 w-[68%] cursor-pointer focus-visible:outline-none"
+        />
+
+        {/* Quiet left/right circular arrows on desktop hover */}
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            setIsManuallyPaused((p) => !p);
+            goPrev();
           }}
-          aria-label={isManuallyPaused ? copy.play : copy.pause}
-          className="ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink/35 text-porcelain/90 backdrop-blur-sm transition-colors hover:bg-ink/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          aria-label={copy.prev}
+          className="absolute left-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-porcelain/20 bg-forest/65 text-porcelain opacity-0 shadow-md backdrop-blur-md transition-all duration-200 hover:bg-forest group-hover:opacity-100 focus-visible:opacity-100 sm:flex"
         >
-          {isManuallyPaused ? (
-            <Play size={11} className="translate-x-[0.5px]" aria-hidden="true" />
-          ) : (
-            <Pause size={11} aria-hidden="true" />
-          )}
+          <ChevronLeft size={18} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            goNext();
+          }}
+          aria-label={copy.next}
+          className="absolute right-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-porcelain/20 bg-forest/65 text-porcelain opacity-0 shadow-md backdrop-blur-md transition-all duration-200 hover:bg-forest group-hover:opacity-100 focus-visible:opacity-100 sm:flex"
+        >
+          <ChevronRight size={18} aria-hidden="true" />
         </button>
       </div>
 
-      {/* Tap zones (Left 32% = Previous, Right 68% = Next) */}
-      <button
-        type="button"
-        onClick={goPrev}
-        aria-label={copy.prev}
-        className="absolute inset-y-12 left-0 z-10 w-[32%] cursor-pointer focus-visible:outline-none"
-      />
-      <button
-        type="button"
-        onClick={goNext}
-        aria-label={copy.next}
-        className="absolute inset-y-12 right-0 z-10 w-[68%] cursor-pointer focus-visible:outline-none"
-      />
-
-      {/* Quiet left/right circular arrows on desktop hover */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          goPrev();
-        }}
-        aria-label={copy.prev}
-        className="absolute left-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-porcelain/20 bg-forest/65 text-porcelain opacity-0 shadow-md backdrop-blur-md transition-all duration-200 hover:bg-forest group-hover:opacity-100 focus-visible:opacity-100 sm:flex"
-      >
-        <ChevronLeft size={18} aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          goNext();
-        }}
-        aria-label={copy.next}
-        className="absolute right-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-porcelain/20 bg-forest/65 text-porcelain opacity-0 shadow-md backdrop-blur-md transition-all duration-200 hover:bg-forest group-hover:opacity-100 focus-visible:opacity-100 sm:flex"
-      >
-        <ChevronRight size={18} aria-hidden="true" />
-      </button>
-
-      {/* Luxury frosted bottom product bar */}
-      <div className="absolute inset-x-3 bottom-3 z-20 sm:inset-x-4 sm:bottom-4">
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-porcelain/20 bg-forest/80 px-3.5 py-2.5 text-porcelain shadow-[0_10px_28px_rgba(12,28,21,0.28)] backdrop-blur-md sm:px-4 sm:py-3">
-          <div className="min-w-0">
-            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f0dda8] sm:text-[11px]">
-              {activeSlide.subtitleText}
+      {/* Docked product info bar BELOW the image (zero overlap on mobile & desktop) */}
+      <div className="flex items-center justify-between gap-3 border-t border-forest/10 bg-porcelain px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="min-w-0">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold sm:text-[11px]">
+            {activeSlide.subtitleText}
+          </p>
+          <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <p className="font-display text-lg font-semibold leading-snug text-forest sm:text-xl">
+              {activeSlide.titleText}
             </p>
-            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2.5">
-              <p className="truncate font-display text-lg font-semibold leading-tight text-porcelain sm:text-xl">
-                {activeSlide.titleText}
-              </p>
-              {activeSlide.priceLabel && (
-                <span className="text-xs font-semibold text-porcelain/85 sm:text-sm">
-                  {activeSlide.priceLabel}
-                </span>
-              )}
-            </div>
+            {activeSlide.priceLabel && (
+              <span className="text-xs font-semibold text-forest/70 sm:text-sm">
+                {activeSlide.priceLabel}
+              </span>
+            )}
           </div>
-
-          <Link
-            to={`/products/${activeSlide.slug}`}
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-porcelain px-3.5 py-2 text-xs font-semibold text-forest shadow-sm transition-colors hover:bg-[#f3e1ac] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4 sm:text-[13px]"
-          >
-            {copy.view}
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
         </div>
+
+        <Link
+          to={`/products/${activeSlide.slug}`}
+          onClick={(e) => e.stopPropagation()}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-forest px-4 py-2.5 text-xs font-semibold text-porcelain shadow-sm transition-colors hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4.5 sm:text-[13px]"
+        >
+          {copy.view}
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );
