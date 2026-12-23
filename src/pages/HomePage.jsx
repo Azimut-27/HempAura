@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import ContactCta from "../components/ContactCta.jsx";
 import FaqList from "../components/FaqList.jsx";
 import FarmGallery from "../components/FarmGallery.jsx";
+import HeroStoryShowcase from "../components/HeroStoryShowcase.jsx";
 import NewsletterForm from "../components/NewsletterForm.jsx";
 import PartnerApplicationModal from "../components/PartnerApplicationModal.jsx";
 import ProductCard from "../components/ProductCard.jsx";
@@ -14,7 +15,6 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 import { faqs } from "../data/faqs.js";
 import { products } from "../data/products.js";
 
-const lifestyleImage = "/hemp-lifestyle.png";
 const qualityShowcaseImage = "/farm/farm-loupe-check.jpg";
 
 const homeFarmPhotos = [
@@ -102,16 +102,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="hero-media-frame relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl bg-cream sm:aspect-[16/11] lg:aspect-[4/3]">
-            <img
-              src={lifestyleImage}
-              alt="HerbaGallus premium CBD olje v elegantni embalaži z zlato konopljino ilustracijo"
-              width="1536"
-              height="1024"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
+          <HeroStoryShowcase />
         </div>
       </section>
 
