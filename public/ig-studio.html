@@ -902,7 +902,8 @@
   </div>
 
   <nav class="quick-nav" aria-label="Hitri skoki">
-    <a href="#ig-nagradna-igra" style="background:linear-gradient(135deg,rgba(243,225,172,0.42),rgba(212,175,55,0.34));border-color:#f6e7bb;color:#fffaf1;font-weight:800;">🎁 NOVO: IG Nagradna igra (2 slajda + Story)</a>
+    <a href="#bozic-story-jelka" style="background:linear-gradient(135deg,rgba(243,225,172,0.48),rgba(212,175,55,0.38));border-color:#fff1c4;color:#fffaf1;font-weight:800;">🎄 NOVO: Božični Story pod jelko (1080×1920)</a>
+    <a href="#ig-nagradna-igra" style="background:linear-gradient(135deg,rgba(243,225,172,0.42),rgba(212,175,55,0.34));border-color:#f6e7bb;color:#fffaf1;font-weight:800;">🎁 IG Nagradna igra (2 slajda + Story)</a>
     <a href="#bozic-story-danas" style="background:linear-gradient(135deg,rgba(243,225,172,0.34),rgba(212,175,55,0.28));border-color:#f3e1ac;color:#fffaf1;font-weight:800;">🎄 DANES: Božični Story -25 % (BOZIC25)</a>
     <a href="#cbd-ucinki-post" style="background:rgba(212,175,55,0.32);border-color:rgba(240,221,168,0.9);color:#fff8e6;font-weight:800;">💚 NOVO: Post "Zdravilni učinki CBD" (+ Story)</a>
     <a href="#cbd-benefits-carousel" style="background:rgba(212,175,55,0.22);border-color:rgba(240,221,168,0.75);color:#fff8e6;font-weight:700;">🌿 Karusel "Zakaj CBD?" (6 slajdov + Story)</a>
@@ -917,6 +918,46 @@
     <a href="#daily-stories">📅 8 Dnevnih Storyjev + 14-dnevni načrt</a>
     <a href="#feed-posts">📸 9 Feed objav (3×3)</a>
   </nav>
+
+  <!-- SECTION NEW: BOZICNI STORY POD JELKO (1080x1920) -->
+  <section class="section-wrap" id="bozic-story-jelka">
+    <div class="ig-grid-banner">
+      <span class="ig-grid-label">🎄 BOŽIČNI STORY · Izdelki pod jelko (1080 × 1920) · Vesel božič + BOZIC25 (-25 %)</span>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <button class="dl-all-btn" onclick="downloadCanvas('story-bozic-pod-jelko', 'herbagallus-bozicni-story-pod-jelko.png')">⬇️ Prenesi Story PNG (1080×1920)</button>
+        <a href="/ig-studio/story-bozic-pod-jelko.png" download="herbagallus-bozicni-story-pod-jelko.png" style="text-decoration:none;background:rgba(255,250,241,0.12);border:1px solid rgba(240,221,168,0.55);color:#f3e1ac;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;">📱 Direkt PNG za telefon</a>
+        <a href="/ig-studio/bozic-jelka-bg.jpg" download="herbagallus-bozic-pod-jelko-brez-teksta.jpg" style="text-decoration:none;background:rgba(255,250,241,0.08);border:1px solid rgba(240,221,168,0.35);color:#dce8e0;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;">📷 Čista slika (brez teksta)</a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:22px;align-items:start;">
+      <div class="story-card" style="margin:0;">
+        <div class="story-canvas-wrap"><canvas id="story-bozic-pod-jelko" width="1080" height="1920"></canvas></div>
+        <span class="story-label">🎄 Božični Story · Izdelki pod jelko</span>
+        <p class="story-tip">Dodaj Instagram nalepko <strong>Link</strong> → <code>https://herbagallus.com/?ref=BOZIC25</code></p>
+        <button class="dl-btn" onclick="downloadCanvas('story-bozic-pod-jelko', 'herbagallus-bozicni-story-pod-jelko.png')">⬇️ Prenesi Story PNG</button>
+      </div>
+
+      <div class="post-card" style="padding:22px;">
+        <div class="caption-box" style="margin-top:0;">
+          <div class="caption-header"><span>🔗 Link nalepka za Instagram Story (samodejno vpiše -25 %!)</span><button class="copy-btn" onclick="copyCaption('bozic-jelka-link', this)">📋 Kopiraj link</button></div>
+          <div class="caption-text" id="bozic-jelka-link">https://herbagallus.com/?ref=BOZIC25</div>
+        </div>
+        <div class="caption-box" style="margin-top:16px;">
+          <div class="caption-header"><span>✍️ Praznično voščilo (za opis objave ali FB Story)</span><button class="copy-btn" onclick="copyCaption('bozic-jelka-caption', this)">📋 Kopiraj</button></div>
+          <div class="caption-text" id="bozic-jelka-caption">Vesel božič in čarobne, mirne praznike vam želi ekipa HerbaGallus! 🎄✨🌿
+
+Naj bodo prihajajoči dnevi polni topline, sprostitve in pristnih trenutkov z vašimi najbližjimi.
+
+🎁 Kot praznično darilo vam podarjamo -25 % na celotno ponudbo s kodo BOZIC25 (velja do 31. 12.) + brezplačno GLS dostavo nad 30 €!
+
+👉 https://herbagallus.com/?ref=BOZIC25
+
+#herbagallus #veselbozic #prazniki #slovenskizdelki #naravnasprostitev #bozicnodarilo</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- SECTION NEW: INSTAGRAM GIVEAWAY KIT (2-SLIDE CAROUSEL 1080x1350 + STORY 1080x1920) -->
   <section class="section-wrap" id="ig-nagradna-igra">
@@ -2256,7 +2297,8 @@ Ste iz drugega konca Slovenije?
         fRows, fHarvest, fFrost, fLoupe, fMacro,
         fPersp, fAutumn, fSpire, fTeam, fSunset,
         appHome, appPreRolls, appPetOil, appCart,
-        appFarm, appPartners, appOil, appFlower
+        appFarm, appPartners, appOil, appFlower,
+        bozicJelkaImg
       ] = await Promise.all([
         loadImage('/ig-studio/ai-post1-lifestyle.jpg'),
         loadImage('/ig-studio/ai-post2-dropper.jpg'),
@@ -2286,7 +2328,8 @@ Ste iz drugega konca Slovenije?
         loadImage('/ig-studio/app-screens/app-farm.jpg'),
         loadImage('/ig-studio/app-screens/app-partners.jpg'),
         loadImage('/ig-studio/app-screens/app-oil.jpg'),
-        loadImage('/ig-studio/app-screens/app-flower.jpg')
+        loadImage('/ig-studio/app-screens/app-flower.jpg'),
+        loadImage('/ig-studio/bozic-jelka-bg.jpg')
       ]);
 
       const farm = {
@@ -2311,6 +2354,9 @@ Ste iz drugega konca Slovenije?
         markImg,
         stackedLogoImg
       });
+
+      // Render Christmas Tree Story (Products under Christmas Tree)
+      renderBozicPodJelkoStory(bozicJelkaImg, markImg);
 
       // Render Instagram Giveaway Kit (2 Carousel Slides + Story)
       renderGiveawayPack(prodOil, prodPreRolls, prodFlower, prodPetOil, farm, markImg);
@@ -8023,6 +8069,143 @@ Ste iz drugega konca Slovenije?
         ctx.fillText('👆 Klikni zgoraj · GLS dostava 1–2 dni', W / 2, 1738);
         ctx.textAlign = 'left';
       }
+    }
+
+    function renderBozicPodJelkoStory(bozicJelkaImg, markImg) {
+      const c = document.getElementById('story-bozic-pod-jelko');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = 1080, H = 1920;
+
+      // Full-bleed vertical Christmas tree & products editorial photo
+      if (bozicJelkaImg) {
+        drawCover(ctx, bozicJelkaImg, 0, 0, W, H, 0.5);
+      } else {
+        ctx.fillStyle = '#0d2219';
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Soft top scrim for crisp gold/white holiday headline over evergreen bokeh
+      const topScrim = ctx.createLinearGradient(0, 0, 0, 680);
+      topScrim.addColorStop(0, 'rgba(7, 20, 14, 0.78)');
+      topScrim.addColorStop(0.55, 'rgba(9, 24, 17, 0.44)');
+      topScrim.addColorStop(1, 'rgba(9, 24, 17, 0)');
+      ctx.fillStyle = topScrim;
+      ctx.fillRect(0, 0, W, 680);
+
+      // Soft bottom scrim over dark wood planks (leaves y=680..1460 products 100% crisp!)
+      const botScrim = ctx.createLinearGradient(0, 1400, 0, H);
+      botScrim.addColorStop(0, 'rgba(8, 18, 13, 0)');
+      botScrim.addColorStop(0.35, 'rgba(8, 18, 13, 0.68)');
+      botScrim.addColorStop(1, 'rgba(6, 15, 11, 0.94)');
+      ctx.fillStyle = botScrim;
+      ctx.fillRect(0, 1400, W, H - 1400);
+
+      // Luxury hairline gold border
+      ctx.strokeStyle = 'rgba(243, 225, 172, 0.36)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 36, 40, W - 72, H - 80, 32);
+      ctx.stroke();
+
+      // Top Brand Logo (safely below IG Story profile header)
+      if (markImg) {
+        const mh = 66;
+        const mw = Math.round(mh * (markImg.width / markImg.height));
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.filter = 'brightness(0) invert(1) opacity(0.96)';
+        ctx.drawImage(markImg, W / 2 - mw / 2, 126, mw, mh);
+        ctx.restore();
+      }
+
+      ctx.textAlign = 'center';
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '700 40px "Playfair Display", Georgia, serif';
+      ctx.fillText('HerbaGallus', W / 2, 238);
+      ctx.restore();
+
+      // Delicate Holiday Eyebrow Pill
+      const pillText = '✨  VESEL BOŽIČ  ·  2026';
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      const pillW = ctx.measureText(pillText).width + 54;
+      roundRect(ctx, W / 2 - pillW / 2, 270, pillW, 48, 24);
+      ctx.fillStyle = 'rgba(14, 34, 24, 0.62)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(243, 225, 172, 0.72)';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.fillStyle = '#f6e4b2';
+      ctx.fillText(pillText, W / 2, 302);
+
+      // Main Holiday Headline
+      ctx.save();
+      ctx.shadowColor = 'rgba(4, 14, 9, 0.65)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '700 80px "Playfair Display", Georgia, serif';
+      ctx.fillText('Čarobne praznike', W / 2, 420);
+      ctx.fillStyle = '#f6e4b2';
+      ctx.font = 'italic 700 76px "Playfair Display", Georgia, serif';
+      ctx.fillText('in trenutke miru.', W / 2, 504);
+      ctx.restore();
+
+      // Warm Sub-caption
+      ctx.save();
+      ctx.shadowColor = 'rgba(4, 14, 9, 0.72)';
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = '#eef5f0';
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Slovenska naravna darila pod vašo jelko.', W / 2, 566);
+      ctx.restore();
+
+      // Bottom Frosted Emerald & Gold Holiday Offer Card (sits cleanly on dark wood below products)
+      const cardX = 76, cardY = 1498, cardW = W - 152, cardH = 228;
+      roundRect(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.fillStyle = 'rgba(11, 30, 22, 0.84)';
+      ctx.fill();
+
+      const borderG = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+      borderG.addColorStop(0, 'rgba(246, 228, 178, 0.85)');
+      borderG.addColorStop(0.5, 'rgba(216, 176, 68, 0.65)');
+      borderG.addColorStop(1, 'rgba(246, 228, 178, 0.85)');
+      ctx.strokeStyle = borderG;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.fillStyle = '#f5e2a8';
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('🎁  PRAZNIČNO DARILO ZA VAS  ·  -25 % DO 31. 12.', W / 2, cardY + 52);
+
+      // Gold Promo Code Pill
+      const codeW = 540, codeH = 74;
+      const codeX = W / 2 - codeW / 2, codeY = cardY + 76;
+      const goldG = ctx.createLinearGradient(codeX, codeY, codeX + codeW, codeY + codeH);
+      goldG.addColorStop(0, '#f8ebc2');
+      goldG.addColorStop(0.5, '#ddb54a');
+      goldG.addColorStop(1, '#ba8e30');
+      roundRect(ctx, codeX, codeY, codeW, codeH, 37);
+      ctx.fillStyle = goldG;
+      ctx.fill();
+
+      ctx.fillStyle = '#0d2017';
+      ctx.font = '900 36px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('KODA: BOZIC25', W / 2, codeY + 49);
+
+      // Bottom URL & Free Shipping note
+      ctx.fillStyle = '#f3ece0';
+      ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('🔗 herbagallus.com  ·  Brezplačna GLS dostava nad 30 €', W / 2, cardY + 194);
+
+      // Footer Signature (safely above IG Story bottom bar)
+      ctx.fillStyle = 'rgba(240, 221, 168, 0.78)';
+      ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('HERBAGALLUS  ·  100 % SLOVENSKO  ·  @herbagallus', W / 2, 1790);
+      ctx.textAlign = 'left';
     }
 
     function renderGiveawayPack(prodOil, prodPreRolls, prodFlower, prodPetOil, farm, markImg) {
